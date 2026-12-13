@@ -1,2 +1,17 @@
 # cache and other artifacts produced by Lean's Lake build tool
 .lake/
+
+# LaTeX by-products; paper/paper.pdf itself is committed
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# scratch files from scripts/check_boundary.py
+_palomar_axioms_*.lean
+__pycache__/

@@ -1,0 +1,100 @@
+% The paper. Read README.md in this folder first. Each comment says what goes in that place;
+% the placeholder text shows the style on the smallest possible result, 1 + 1 = 2.
+\documentclass[11pt]{amsart}
+\usepackage{style}
+
+\title{One plus one is two}
+\author{Author Name}
+\address{Placeholder address}
+\email{name@example.com}
+\subjclass[2020]{00A05}
+\keywords{placeholder}
+
+\begin{document}
+
+\begin{abstract}
+% Two or three sentences: the result, what was known before, the idea of the proof.
+We prove that $1+1=2$ in the real numbers. The proof is one line of arithmetic, checked by Lean.
+This placeholder shows the shape every paper made from this template follows.
+\end{abstract}
+
+\maketitle
+
+% Page one: the theorem, the idea of its proof in one paragraph with a picture, and one example
+% worked by hand.
+\section{The question}
+
+% The problem as a numbered Question, with who posed it and the best result before ours.
+\begin{question}\label{q:main}
+Does $1+1=2$ hold in $\R$?
+\end{question}
+
+Whitehead and Russell prepared the ground for it in Proposition~$\ast$54.43 of
+\emph{Principia Mathematica}~\cite{whitehead-russell-1910}.
+
+% Name the reader, and what they need.
+This note is for anyone who can add. No knowledge of Lean is needed.
+
+\begin{theorem}\label{thm:main}
+$1+1=2$ in $\R$. \lean{Solution.lean}
+\end{theorem}
+
+\subsection*{The idea}
+% One paragraph and one picture, before any machinery.
+Start at $0$ and take two steps of length one: you land on $2$.
+
+\begin{figure}[h]
+\input{figures/number-line.tex}
+\caption{Two unit steps from $0$ land on $2$.}
+\end{figure}
+
+% An example with numbers the reader can check by hand.
+\begin{example}
+On a ruler, the mark one centimetre past the $1$\,cm mark is the $2$\,cm mark.
+\end{example}
+
+\section{The proof}
+
+% One new idea per lemma, each opened by a sentence saying why it comes next.
+The theorem needs a single lemma: the arithmetic fact itself.
+
+\begin{lemma}[Example lemma]\label{lem:example}
+$1+1=2$ in $\R$. \lean{Proof/ExampleLemma.lean}
+\end{lemma}
+
+\begin{proof}
+% Show every computation: if a step takes four lines, write four lines.
+The numeral $2$ denotes $1+1$, so both sides are the same real number.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+This is Lemma~\ref{lem:example}.
+\end{proof}
+
+% Say why the punchline works, then what the proof does not give.
+\begin{remark}
+The proof uses nothing about $\R$ beyond its numerals, so the same line gives $1+1=2$ in every
+ring. It says nothing about whether $1+1\neq0$, which fails in $\mathbb{Z}/2\mathbb{Z}$.
+\end{remark}
+
+\section{Open questions}
+
+% What remains open, stated as precisely as Question~\ref{q:main}.
+\begin{question}
+Placeholder: the next question this result raises.
+\end{question}
+
+\section*{Acknowledgments}
+
+Placeholder.
+
+\section*{AI disclosure}
+
+% What the AI found, what the author checked, and who is responsible.
+Placeholder: which AI systems found and checked the argument, what the author verified, and that
+the author takes responsibility for the contents.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

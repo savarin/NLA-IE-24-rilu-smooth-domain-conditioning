@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+version: "v0.4"
+
+project:
+  name: "One plus one is two"
+  description: >-
+    Placeholder: one paragraph stating the result in words, and what the
+    formalization covers.
+  authors:
+    - "Ezzeri Esa"
+  responsible_maintainers:
+    - "Ezzeri Esa"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.GM"]
+  msc2020: ["00A05"]
+
+sources:
+  - title: "Principia Mathematica, Volume 1"
+    authors:
+      - "Alfred North Whitehead"
+      - "Bertrand Russell"
+    type: "other"
+    id: "Placeholder: an arXiv, DOI or catalog identifier"
+    location: "Proposition *54.43"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Placeholder: where the problem was posed, and how this source relates
+      to the formal statement.
+
+status:
+  scope: >-
+    Placeholder: exactly what is proved, and what remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Result.main_theorem"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Placeholder: model names"]
+      framework: "Placeholder: the agent framework"
+      tool_setup: >-
+        Placeholder: the tools the agents used.
+      prompting_notes: >-
+        Placeholder: what the agents were given.
+  notes: >-
+    Placeholder: who did what, human and AI.
+
+fidelity:
+  divergences: >-
+    Placeholder: every way the Lean statement differs from the source
+    statement, or "none".
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Placeholder"
+  notes: >-
+    Placeholder: what was reviewed, by whom, and which checks passed.
+
+alignment:
+  namespace: "Result"
+  statements:
+    - source: "Placeholder: the source statement"
+      lean: "Result.main_theorem"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Placeholder: how the Lean theorem matches the source.

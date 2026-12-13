@@ -1,0 +1,37 @@
+name: Build
+
+# Builds the statement, the proof library and the Solution, then checks the trust boundary and the
+# axioms. One job is enough for a small result; split the build into jobs if it outgrows 6 hours.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Lean and fetch the Mathlib build cache
+        uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596 # v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+          use-github-cache: false
+      - name: Build the statement, the proof library and the Solution
+        run: lake build
+      - name: Check the trust boundary and the axioms
+        run: python3 scripts/check_boundary.py comparator.json
