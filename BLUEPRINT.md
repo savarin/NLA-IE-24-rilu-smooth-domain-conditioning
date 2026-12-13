@@ -21,6 +21,9 @@ Placeholder: the argument in the paper's order, one paragraph per lemma.
 | Lemma 2.1, *Example lemma* | `lean/Proof/ExampleLemma.lean` | `Proof.example_lemma` | proved |
 | Theorem 1.2 | `lean/Proof/Main.lean` | `Proof.main_theorem` | proved |
 | The statement | `lean/Challenge.lean`, restated in `lean/Solution.lean` | `Result.main_theorem` | proved |
+| Shared definitions | `lean/Proof/Defs.lean` | none needed here | |
+
+Facts that are not paper lemmas get rows too, marked "supporting" in the Paper column.
 
 ## Pitfalls
 

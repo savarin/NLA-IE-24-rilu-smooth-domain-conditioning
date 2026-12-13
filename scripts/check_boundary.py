@@ -28,6 +28,34 @@ AXIOMS_RE = re.compile(r"'([^']+)' depends on axioms: \[(.*)\]")
 NO_AXIOMS_RE = re.compile(r"'([^']+)' does not depend on any axioms")
 
 
+def strip_comments(text: str) -> str:
+    """Remove Lean comments, including nested block comments and docstrings; keep string literals."""
+    out, i, n, depth = [], 0, len(text), 0
+    while i < n:
+        if depth:
+            if text.startswith("/-", i):
+                depth, i = depth + 1, i + 2
+            elif text.startswith("-/", i):
+                depth, i = depth - 1, i + 2
+            else:
+                i += 1
+        elif text.startswith("/-", i):
+            depth, i = 1, i + 2
+        elif text.startswith("--", i):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        elif text[i] == '"':
+            j = i + 1
+            while j < n and text[j] != '"':
+                j += 2 if text[j] == "\\" else 1
+            out.append(text[i:j + 1])
+            i = j + 1
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 def fail(message: str) -> None:
     print(f"FAIL: {message}")
     raise SystemExit(1)
@@ -122,7 +150,7 @@ def main() -> None:
     if disallowed:
         fail(f"Challenge has disallowed direct imports: {disallowed}")
 
-    sorry_count = len(re.findall(r"\bsorry\b", raw))
+    sorry_count = len(re.findall(r"\bsorry\b", strip_comments(raw)))
     if sorry_count != len(theorems):
         fail(f"Challenge has {sorry_count} sorry tokens for "
              f"{len(theorems)} selected theorems")

@@ -51,4 +51,4 @@ paragraph against its Lean proof.
 - [ ] every definition has an example; every lemma has a why-next sentence
 - [ ] no "clearly" or "one checks" hides more than one line
 - [ ] a remark says what the proof does not give
-- [ ] every lemma names its Lean file
+- [ ] every lemma names its Lean file, with `\lean{...}` as the last thing in its statement

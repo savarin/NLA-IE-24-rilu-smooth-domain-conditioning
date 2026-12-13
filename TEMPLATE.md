@@ -1,0 +1,137 @@
+# Using this template
+
+`math` is a mould for publishing one theorem twice: once as a paper a person can read, and once as a
+Lean proof a machine can check. It is wired so that a skeptic has to trust exactly one short file.
+Everything else is either checked by machine or there to help a reader.
+
+Each new result becomes its own repository, cloned from this one. There, `README.md` is the result's
+front page and this file stays the manual. Keeping them apart lets later fixes to the template merge
+cleanly into every result repository.
+
+## The five zones
+
+    math/
+    ├─ FRONT DESK        README.md            what this result is, how to check it, what's been verified
+    │                    TEMPLATE.md          this manual
+    │                    BLUEPRINT.md         the proof's route: each paper lemma → its Lean file
+    │                    formalization.yaml   who did what, sources, AI use (the registry reads this)
+    │                    comparator.json      which theorem the checker must verify, and which axioms are allowed
+    │
+    ├─ FOR PEOPLE        paper/               README.md (how we write) · paper.tex → paper.pdf
+    │                                         style.sty (the look) · refs.bib · figures/
+    │
+    ├─ FOR THE MACHINE   lean/                Challenge.lean · Solution.lean · Proof.lean
+    │                                         Proof/: Defs.lean · one file per paper lemma · Main.lean
+    │
+    ├─ CHECKS            scripts/             check_boundary.py · negative_control.sh · run_comparator.sh
+    │                                         build.py (a capped build) · checks/ (numerical evidence)
+    │                    .github/workflows/   build on every push; Palomar's own check, started by hand
+    │                    reviews/             independent audits of the paper
+    │
+    └─ PLUMBING          lakefile.toml · lean-toolchain · lake-manifest.json · .gitignore · LICENSE
+                         (pinned Lean and Mathlib versions, so a build today matches a build next year)
+
+## The idea that holds it together: one file to trust
+
+         a reader must trust this                    the machine checks all of this
+      ┌──────────────────────────┐            ┌──────────────────────────────────────┐
+      │ lean/Challenge.lean       │  same      │ lean/Solution.lean                    │
+      │  the statement, ending    │◄─words────►│  the statement again, proved from ↓   │
+      │  in one deliberate hole   │ (Comparator│ lean/Proof/  one file per paper lemma │
+      └──────────────────────────┘   checks)  └──────────────────────────────────────┘
+
+To believe the result, you read `Challenge.lean` and ask whether it says what you think it says.
+That's about 30 lines. You never need to read the proof. Comparator, Lean's checker, confirms that
+`Solution.lean` proves exactly that statement, using only Lean's three standard axioms: `propext`,
+`Quot.sound` and `Classical.choice`.
+
+So the Challenge keeps three rules, and `scripts/check_boundary.py` enforces them:
+
+- it imports only Mathlib;
+- it defines inline every term it uses;
+- it has exactly one `sorry` for each theorem in `comparator.json` (a `sorry` inside a comment does
+  not count).
+
+## The placeholder, end to end
+
+The template ships with a complete, trivial result, 1 + 1 = 2 in ℝ, so every piece is exercised
+before any real mathematics arrives:
+
+    paper/paper.tex    Lemma 2.1 (Example lemma). 1 + 1 = 2.          Lean: lean/Proof/ExampleLemma.lean
+           │ same name
+    lean/Proof/ExampleLemma.lean   theorem example_lemma : (1:ℝ) + 1 = 2 := by norm_num
+    lean/Proof/Main.lean           theorem main_theorem  := example_lemma
+    lean/Solution.lean             theorem main_theorem  := Proof.main_theorem
+    lean/Challenge.lean            theorem main_theorem : (1:ℝ) + 1 = 2 := by sorry    ← the one hole
+
+The checks then try to break it. `negative_control.sh` rewrites the statement to 1 + 1 = 3, and
+Comparator must reply "statement do not match". It does. A check that would pass anything proves
+nothing; this shows ours wouldn't.
+
+## Starting a new result
+
+Name the repository `<catalog>-<ID>-<2 to 4 words from the problem's title>`: name the question, not
+the answer, so the name stays right for a proof, a disproof or a partial result. Clone the template
+instead of using GitHub's "Use this template" button, so that later fixes can still be pulled in:
+
+    git clone git@github.com:savarin/math.git <repository>
+    cd <repository>
+    git remote rename origin template
+    git remote add origin git@github.com:savarin/<repository>.git
+
+Nothing in the tree needs renaming. Replace the text in:
+
+- `README.md`, `paper/`, `BLUEPRINT.md` and `formalization.yaml`;
+- `lean/Challenge.lean` and its namespace `Result`, then `lean/Solution.lean` and `lean/Proof/`;
+- `comparator.json` and `scripts/negative-control.json`;
+- the package name in `lakefile.toml` and `lake-manifest.json`. A name with hyphens needs French
+  quotes in the manifest, `"«nla-sp-01»"`, or Lake refuses to start.
+
+## Building and checking
+
+    lake exe cache get                     # Mathlib's prebuilt files
+    lake build                             # the statement, the library and the Solution
+    python3 scripts/build.py               # the same, with a time cap, for a shared machine
+    python3 scripts/check_boundary.py --challenge-only   # the statement, while proofs are open
+    python3 scripts/check_boundary.py      # the boundary rules and the axioms
+    bash scripts/negative_control.sh       # the check is not vacuous
+    cd paper && latexmk -pdf paper.tex     # the PDF; by-products are git-ignored
+
+Lake needs its packages as git clones at the pinned revisions. Copying `.lake/packages` from a
+checkout whose packages have no git history makes Lake try to fetch Mathlib again. Comparator
+sandboxes the build with bubblewrap, which exists only on Linux; on a trusted checkout elsewhere, run
+`LOCAL=1 bash scripts/negative_control.sh`.
+
+## Writing the Lean proof
+
+- Shared definitions go in `lean/Proof/Defs.lean`. Facts that are not paper lemmas get files of their
+  own, listed in `BLUEPRINT.md` as supporting facts.
+- Define each object in the form Lean handles best, and prove the paper's formula for it as a lemma.
+  A function defined by an integral, say, can make continuity immediate where its closed form would not.
+- If a step needs only the sign of a constant, prove the sign, not the value.
+- Write down what went wrong or nearly did under "Pitfalls" in `BLUEPRINT.md`, as it happens.
+- Aim the negative control at the heart of the result: weaken the key hypothesis (a threshold d/2
+  becoming d), not a triviality.
+- Put numerical sanity checks in `scripts/checks/`. They are evidence, not proof, and the paper says so
+  wherever it cites one.
+
+## Taking template updates
+
+    git pull template main
+
+Template fixes touch this file, the scripts and the plumbing, and almost never a result's README,
+paper or Lean files, so they merge cleanly.
+
+## Reading order
+
+1. `README.md`, the front door
+2. `lean/Challenge.lean`, the one file to trust
+3. `lean/Solution.lean` and `lean/Proof/`, how the proof is wired
+4. `comparator.json` and `scripts/check_boundary.py`, what "checked" means
+5. `scripts/negative_control.sh`, checking the checker
+6. `paper/README.md`, the writing guide
+7. `paper/paper.tex` and `style.sty`, the paper itself
+8. `BLUEPRINT.md`, the map between the halves
+9. `formalization.yaml`, credit and metadata
+10. `.github/workflows/` and `lakefile.toml`, building it anywhere
+11. `reviews/README.md`, what an audit must say

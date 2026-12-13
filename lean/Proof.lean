@@ -6,11 +6,12 @@ Authors: Ezzeri Esa
 
 module
 
+public import Proof.Defs
 public import Proof.ExampleLemma
 public import Proof.Main
 
 /-!
 # Proof library
 
-Root module: imports every file under `lean/Proof/`, one per paper lemma plus `Main`.
+Root module: imports every file under `lean/Proof/`: `Defs`, one file per paper lemma, and `Main`.
 -/
