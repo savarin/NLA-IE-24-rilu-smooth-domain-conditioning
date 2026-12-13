@@ -4,9 +4,20 @@ version: "v0.4"
 
 project:
   name: "One plus one is two"
+  # The registry abstract, shown word for word: one paragraph, about 100 words.
+  #   1. "Let A be ...": the objects in one sentence, no result yet.
+  #   2. "Then ...": the result. Use notation only for the claim itself, naming
+  #      each symbol in the same clause; say everything else in words.
+  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
+  #      concrete values of the parameters.
+  #   4. Context: who asked, and the best earlier result.
+  #   Stay faithful to two sources: take symbols and terms from the problem as
+  #   posed, and claim exactly what the Lean statement proves. Spend a few words
+  #   on accuracy rather than round off; where the two sources differ, say how.
+  #   State the result only, not the paper or the proof method. While Lean steps
+  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
   description: >-
-    Placeholder: one paragraph stating the result in words, and what the
-    formalization covers.
+    Placeholder: the abstract, following the comment above.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -18,6 +29,19 @@ classification:
   msc2020: ["00A05"]
 
 sources:
+  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
+  # "other", and every other source "background" or "other"), or, with no original-proof entry,
+  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
+  - title: "Placeholder: the paper's title"
+    authors:
+      - "Ezzeri Esa"
+    type: "original-proof"
+    id: "Placeholder: this repository's GitHub URL"
+    location: "paper/paper.pdf and the Lean proof in this repository"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
   - title: "Principia Mathematica, Volume 1"
     authors:
       - "Alfred North Whitehead"
