@@ -7,6 +7,8 @@ and how to start a new result.
 
 ## Status
 
+<!-- Paper row: say who checked it and point to reviews/ for the revision each check read; never credit
+a check with a revision it did not read. Say "No human review" when true. -->
 | Part | State |
 |---|---|
 | Paper | placeholder, two pages |
@@ -16,7 +18,7 @@ and how to start a new result.
 | Paper | Lean file | Proof |
 |---|---|---|
 | Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
-| Theorem 1.2 | `lean/Proof/Main.lean` | proved |
+| Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
 ## Main results
 
@@ -34,6 +36,9 @@ checked by machine:
 ## Verification
 
 Each check on record, with its revision and date.
+<!-- List only runs whose log is saved; give Palomar runs their run ID and UTC date. A commit cannot
+cite its own Palomar run, so end with: "No Lean source, Lake file, toolchain, Comparator configuration
+or check script has changed since <commit>, so its runs cover every later commit." -->
 
 | Revision | Toolchain | Build | Boundary check | Negative control | Date |
 |---|---|---|---|---|---|
@@ -42,8 +47,8 @@ Each check on record, with its revision and date.
 
 ## Novelty and audience
 
-In a result repository: what was searched and found, who has examined the proof, what AI did, and
-who the result is for.
+In a result repository: what was searched and found; the AI disclosure, word for word as in
+`formalization.yaml` and the paper; who has checked the proof (see reviews/); and who the result is for.
 
 ## License
 

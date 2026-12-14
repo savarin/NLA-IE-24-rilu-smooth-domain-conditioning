@@ -87,6 +87,7 @@ fidelity:
 
 review:
   status: "agent-reviewed"
+  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
     - "Placeholder"
   notes: >-
