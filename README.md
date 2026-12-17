@@ -52,14 +52,14 @@ Everything else is checked by machine:
     bash scripts/run_comparator.sh           # Comparator; Linux, or LOCAL=1 on macOS
     bash scripts/negative_control.sh         # must reject 1 + 1 = 3 in place of 1 + 1 = 2
 
-Further checks, each rejecting a changed statement or altered data, or testing a claim numerically:
-[scripts/checks/](scripts/checks/README.md).
+Further checks, each described in its README: [scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
 <!-- One row per run whose records are saved in verification/, each naming one commit; a Palomar row once the
 result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
-the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. -->
+the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. Its
+check scripts are every file in scripts/ except check_records.py, which checks only these records. -->
 Each check on record, with its revision and date; full records in [verification/](verification/).
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
@@ -74,7 +74,8 @@ runs cover every later commit.
 <!-- Four parts, in this order. (1) "Before this proof the catalog listed <ID> as partially resolved; it now lists it
 as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proof adapts or builds on a source: "The
 proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
-disclosure, word for word as automation.notes in formalization.yaml and the paper. (4) "The paper is for readers who
+disclosure, from "<model> constructs the proof." to "…has not been established.", word for word as in automation.notes
+in formalization.yaml and in the paper. (4) "The paper is for readers who
 know <…>." Earlier results belong in the opening paragraph. -->
 In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
 and who the paper is for.
