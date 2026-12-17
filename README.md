@@ -56,10 +56,11 @@ Further checks, each described in its README: [scripts/checks/](scripts/checks/R
 
 ## Verification
 
-<!-- One row per run whose records are saved in verification/, each naming one commit; a Palomar row once the
+<!-- One row per run whose records are saved in verification/, each naming one commit: `uv run scripts/record_run.py`
+runs the four checks on the last commit, saves the records and prints the row. A Palomar row once the
 result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
 the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. Its
-check scripts are every file in scripts/ except check_records.py, which checks only these records. -->
+check scripts are every file in scripts/ except check_records.py and record_run.py, which check and record only. -->
 Each check on record, with its revision and date; full records in [verification/](verification/).
 
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |

@@ -5,8 +5,8 @@ Usage, from the repository root:   uv run scripts/check_records.py [another repo
 
 It checks the layout (allowed folders, one Comparator configuration, review names) and the README: the title, the
 opening paragraph's catalog sentence, the six sections and their fixed sentences, the counts against the files, and
-that nothing a Verification run covers has changed since its commit (this script itself is not covered: it checks
-only the records). It prints one line per check and exits 1 if any
+that nothing a Verification run covers has changed since its commit (this script and record_run.py are not covered:
+they check and record, and decide nothing about the proof). It prints one line per check and exits 1 if any
 fails. In the template itself (title `# math`) the catalog checks are skipped.
 """
 import hashlib
@@ -24,7 +24,7 @@ TOP = {".github", ".gitignore", "BLUEPRINT.md", "comparator.json", "formalizatio
        "TEMPLATE.md", "verification", "certificates"}
 PAPER = {"README.md", "paper.tex", "paper.pdf", "refs.bib", "style.sty", "figures"}
 SCRIPTS = {"build.py", "check_boundary.py", "check_records.py", "negative_control.sh", "negative-control.json",
-           "run_comparator.sh", "checks"}
+           "record_run.py", "run_comparator.sh", "checks"}
 KINDS = "referee|mathematics-check|reader-test|statement-review|lean-review|records-audit"
 REVIEW = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-(ai|human)-({KINDS})(-(\d+|round-one))?(\.md)?$")
 COMMANDS = ["lake exe cache get && lake build", "uv run scripts/check_boundary.py", "bash scripts/run_comparator.sh",
@@ -241,7 +241,8 @@ def readme(text, files, template, ident, catalog):
                   r"([0-9a-f]{7,40}), so its runs cover every later commit\.", " ".join(ver.split()))
     check(bool(m), "closing sentence names the commit")
     if m:
-        changed = git("diff", "--name-only", m.group(1), "--", *COVERED, ":(exclude)scripts/check_records.py").stdout.split()
+        changed = git("diff", "--name-only", m.group(1), "--", *COVERED, ":(exclude)scripts/check_records.py",
+                      ":(exclude)scripts/record_run.py").stdout.split()
         check(not changed, f"nothing covered has changed since {m.group(1)}: {changed or 'none'}")
 
     nov = " ".join(sec["Novelty and audience"].split())
