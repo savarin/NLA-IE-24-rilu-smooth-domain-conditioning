@@ -3,8 +3,13 @@
 Audits of the written proof in `paper/`. Catalogs and registries ask who checked the argument;
 this folder is the answer.
 
-One file per audit, named `<yyyy-mm-dd>-<check>.md` after what was checked, not the tool that ran it
-(`2026-12-13-ai-reader-test-1.md`). Each says, in this order:
+One file per audit, named `<yyyy-mm-dd>-ai-<kind>[-<n>].md` after what was checked, not the tool that
+ran it (`2026-12-13-ai-reader-test-1.md`). The kinds: `referee` (the written proof, line by line),
+`mathematics-check` (every derivation of the paper), `reader-test` (a fresh reader of the paper),
+`statement-review` (the Lean statement against the problem), `lean-review` (the Lean proof's structure)
+and `records-audit` (the public records). A human audit uses `human` in place of `ai`. Anything else an
+audit produced or read, such as parts, input lists or scripts, goes in a folder of the same name beside
+it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 
 1. **Verdict**, in one line: correct, correct after fixes, or gap found.
 2. **What was read**: the file, its revision and its SHA-256. If that revision is not a commit of

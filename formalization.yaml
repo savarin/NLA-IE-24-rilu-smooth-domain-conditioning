@@ -32,6 +32,9 @@ sources:
   # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
   # "other", and every other source "background" or "other"), or, with no original-proof entry,
   # at least one source the Lean "formalizes", "adapts" or "independently-proves".
+  # Write this list from the paper's Context paragraph: Palomar's review checks it against the paper.
+  # If the paper uses a source's arguments, that source "adapts", the paper "formalizes", and
+  # there is no original-proof entry.
   - title: "Placeholder: the paper's title"
     authors:
       - "Ezzeri Esa"
