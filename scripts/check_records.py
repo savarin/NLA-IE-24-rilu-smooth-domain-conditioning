@@ -233,6 +233,10 @@ def readme(text, files, template, ident, catalog):
         check(bool(known), f"run revision {commit} is a commit here")
         check(r[1] == toolchain, f"run toolchain {r[1]} matches lean-toolchain")
         check(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[6])), f"run date {r[6]}")
+        check("jobs" in r[2] and r[3].startswith("passed") and "passed" in r[4] and "rejected" in r[5],
+              f"run {commit}: build, boundary, Comparator and negative-control cells report their results")
+        check((ROOT / "verification" / f"{r[6]}-{commit[:7]}" / "run.json").exists(),
+              f"run {commit}: records in verification/{r[6]}-{commit[:7]}/")
     m = re.search(r"No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since "
                   r"([0-9a-f]{7,40}), so its runs cover every later commit\.", " ".join(ver.split()))
     check(bool(m), "closing sentence names the commit")
