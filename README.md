@@ -1,55 +1,86 @@
 # math
 
-<!-- In a result repository: the title names the question; then one paragraph states the theorem in words. -->
-The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ,
-through every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout
-and how to start a new result.
+<!-- In a result repository the title is `# <catalog>-<ID>: <the catalog's title for the problem, exactly>`,
+for example `# NLA-RA-01: Optimal pivot count for RPCholesky trace approximation`. The paragraph under it has three
+parts, in this order: (1) the result in words, opening "Let …", with any limit on the claim; (2) one example a
+reader can check in their head; (3) "This answers problem <ID> of <catalog>, <who asked, or what it asks>[, in the
+negative]; <the best earlier result>." Every section below keeps its heading and its fixed sentences;
+`uv run scripts/check_records.py` checks them. -->
+The template for publishing one result per repository. It carries a placeholder result, 1 + 1 = 2 in ℝ, through
+every step: statement, proof, paper and checks. [TEMPLATE.md](TEMPLATE.md) explains the layout and how to start a
+new result.
 
 ## Status
 
-<!-- Paper row: say who checked it and point to reviews/ for the revision each check read; never credit
-a check with a revision it did not read. Say "No human review" when true. -->
+<!-- Three fixed rows, plus a "Proof data" row only when the proof uses a certificate. In the Paper row, give the
+paper's pages and the first eight hex digits of its SHA-256; then either "the last read this revision" or "the last
+read `<first eight hex digits>…`, and reviews/ lists every change since". -->
 | Part | State |
 |---|---|
-| Paper | placeholder, two pages |
-| Lean statement, `lean/Challenge.lean` | written; the boundary check passes |
-| Lean proof | proved, using only the three standard axioms |
+| Paper | placeholder, 2 pages (`paper/paper.tex`, SHA-256 `8e489e2c…`). No human review. No checks yet: [reviews/](reviews/README.md) |
+| Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
+| Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
+<!-- One row per numbered lemma, proposition and theorem of the paper, in paper order, the main theorem last. The
+Lean file is the one the paper's \lean{…} tag names; "none" with "paper only" for a result the Lean does not cover.
+Add one sentence after the closing line only when the Lean states less than the paper. -->
 | Paper | Lean file | Proof |
 |---|---|---|
 | Lemma 2.1, Example lemma | `lean/Proof/ExampleLemma.lean` | proved |
 | Theorem 1.2 | `lean/Solution.lean`, proved in `lean/Proof/Main.lean` | proved |
 
+Supporting facts have files of their own, listed in [BLUEPRINT.md](BLUEPRINT.md).
+
 ## Main results
 
-- `Result.main_theorem`, stated in [lean/Challenge.lean](lean/Challenge.lean): 1 + 1 = 2 in ℝ.
+<!-- One bullet for each theorem in comparator.json, by its short name, strongest result first; at most one short
+paragraph after them, on definitions or on how the Lean form relates to the catalog's. -->
+Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `Result`; one line for each theorem Comparator checks.
+
+- `main_theorem`: 1 + 1 = 2 in ℝ.
 
 ## How to check it
 
-`lean/Challenge.lean` is the only file to trust: a few lines saying what is proved. Everything else is
-checked by machine:
+<!-- Count the Challenge's lines of Lean code without comments or blank lines, then all its lines. Each command keeps
+its comment; the build comment gives the project's build time from the Verification run, and the negative control's
+comment the exact change it must reject. Add one line for a certificate only when the proof uses one. -->
+`lean/Challenge.lean` is the only file to trust: 7 lines of Lean code (30 with comments) that state the theorem.
+Everything else is checked by machine:
 
-    lake exe cache get && lake build
-    python3 scripts/check_boundary.py
-    bash scripts/negative_control.sh
+    lake exe cache get && lake build         # about 9 s for the project after the cache
+    uv run scripts/check_boundary.py         # the one target, imports and axioms
+    bash scripts/run_comparator.sh           # Comparator; Linux, or LOCAL=1 on macOS
+    bash scripts/negative_control.sh         # must reject 1 + 1 = 3 in place of 1 + 1 = 2
+
+Further checks, each rejecting a changed statement or altered data, or testing a claim numerically:
+[scripts/checks/](scripts/checks/README.md).
 
 ## Verification
 
-Each check on record, with its revision and date.
-<!-- List only runs whose log is saved; give Palomar runs their run ID and UTC date. A commit cannot
-cite its own Palomar run, so end with: "No Lean source, Lake file, toolchain, Comparator configuration
-or check script has changed since <commit>, so its runs cover every later commit." -->
+<!-- One row per run whose records are saved in verification/, each naming one commit; a Palomar row once the
+result is registered, with its public registry link and UTC date (never the status link). The closing sentence names
+the commit of the last run; `uv run scripts/check_records.py` confirms that nothing it lists has changed since. -->
+Each check on record, with its revision and date; full records in [verification/](verification/).
 
-| Revision | Toolchain | Build | Boundary check | Negative control | Date |
-|---|---|---|---|---|---|
-| template before its first commit | v4.37.0-rc1 | 5 modules, 3.0 s | passed; axioms `Classical.choice`, `Quot.sound`, `propext` | baseline accepted; 1 + 1 = 3 rejected, 16 s | 2026-12-12 |
-| template with TEMPLATE.md, before its commit | v4.37.0-rc1 | 1,775 jobs, 6.8 s | passed; axioms `Classical.choice`, `Quot.sound`, `propext` | baseline accepted; 1 + 1 = 3 rejected, 16 s | 2026-12-13 |
+| Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
+|---|---|---|---|---|---|---|
+| 07be22b | v4.37.0-rc1 | 1,775 jobs, 8.5 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel: passed, 8.7 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 15.5 s | 2026-12-16 |
+
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 07be22b, so its
+runs cover every later commit.
 
 ## Novelty and audience
 
-In a result repository: what was searched and found; the AI disclosure, word for word as in
-`formalization.yaml` and the paper; who has checked the proof (see reviews/); and who the result is for.
+<!-- Four parts, in this order. (1) "Before this proof the catalog listed <ID> as partially resolved; it now lists it
+as <status> (pull request #<n>)." (2) Only when formalization.yaml says the proof adapts or builds on a source: "The
+proof builds on <source, named as the paper names it>, cited in the paper; it makes no priority claim." (3) The AI
+disclosure, word for word as automation.notes in formalization.yaml and the paper. (4) "The paper is for readers who
+know <…>." Earlier results belong in the opening paragraph. -->
+In a result repository: the catalog's status before and after, the sources the proof builds on, the AI disclosure,
+and who the paper is for.
 
 ## License
 
+<!-- Then one sentence for each ported library: its path here, its source and commit, its license, and that its
+notices are kept. -->
 Apache-2.0; see [LICENSE](LICENSE).
