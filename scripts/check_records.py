@@ -290,9 +290,10 @@ def history_blobs():
 def kept_elsewhere():
     """The reviews index's table of cited files kept elsewhere: fingerprint -> where."""
     text = read("reviews/README.md") or ""
-    if ELSEWHERE not in text:
+    heading = re.search(rf"^{re.escape(ELSEWHERE)}[ \t]*$", text, flags=re.M)
+    if not heading:
         return {}
-    part = re.split(r"^## ", text.split(ELSEWHERE, 1)[1], maxsplit=1, flags=re.M)[0]
+    part = re.split(r"^## ", text[heading.end():], maxsplit=1, flags=re.M)[0]
     return {re.sub(r"[^0-9a-f]", "", r[0]): r[2] for r in table(part, "| SHA-256 | File | Where |") or []
             if len(r) == 3}
 
