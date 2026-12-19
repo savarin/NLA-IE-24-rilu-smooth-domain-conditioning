@@ -30,8 +30,9 @@ cleanly into every result repository.
     │                    .github/workflows/   build on every push; Palomar's own check, started by hand
     │                    verification/        the saved records of each check run the README lists
     │                    reviews/             audits of the paper, one file per audit
-    │                    support/             data and helpers the proof needs (a certificate and its checker),
-    │                                         and any difference from this template, with its reason
+    │                    support/             what the result needs beyond the paper, the Lean and the runs
+    │                                         (certificate data and its checker, a vendored library's provenance,
+    │                                         records of earlier checks), and any difference from this template
     │
     └─ PLUMBING          lakefile.toml · lean-toolchain · lake-manifest.json · .gitignore · LICENSE
                          (pinned Lean and Mathlib versions, so a build today matches a build next year)
