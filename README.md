@@ -66,8 +66,10 @@ Each check on record, with its revision and date; full records in [verification/
 | Revision | Toolchain | Build | Boundary check | Comparator | Negative control | Date |
 |---|---|---|---|---|---|---|
 | 07be22b | v4.37.0-rc1 | 1,775 jobs, 8.5 s; peak 1.7 GiB | passed; only the three standard axioms | Lean kernel: passed, 8.7 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 15.5 s | 2026-12-16 |
+| 8664957 | v4.37.0-rc1 | 1,775 jobs, 3.5 s; peak 1.0 GiB | passed; only the three standard axioms | Lean kernel: passed, 6.8 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 14.8 s | 2026-12-16 |
+| 238d3bd | v4.37.0-rc1 | 1,775 jobs, 5.4 s; peak 1.6 GiB | passed; only the three standard axioms | Lean kernel and NanoDa: passed, 10.1 s; peak 1.8 GiB | baseline accepted; 1 + 1 = 3 rejected, 17.2 s | 2026-12-18 |
 
-No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 07be22b, so its
+No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since 238d3bd, so its
 runs cover every later commit.
 
 ## Novelty and audience
