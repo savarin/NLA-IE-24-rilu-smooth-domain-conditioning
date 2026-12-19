@@ -158,7 +158,7 @@ def read(path, root=None):
 
 def guide_part(text):
     """The text of reviews/README.md before its first `## ` heading: the template's guide."""
-    return re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+    return re.split(r"^## ", text, maxsplit=1, flags=re.M)[0].rstrip() + "\n"
 
 
 def machinery_hash(path, root=None):

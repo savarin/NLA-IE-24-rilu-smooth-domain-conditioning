@@ -9,7 +9,7 @@
     ".github/workflows/palomar-preflight.yml": "30b1eaf0ad25f40479f31cba4ebff903330839f8343ca3edd948e334f7e08b73",
     "scripts/build.py": "f4fec6bfedbc44e38ba46231ce52476b5089b45bc62942eece0ed189f96a2a53",
     "scripts/check_boundary.py": "e71b6e66502a8d195bae09aad6bae240fd59e6ffa17affea42319588561310b6",
-    "scripts/check_records.py": "9fbd22e3c1f6e7f2301cc918dd167acb90f4ccf9604f76f9b23e32fbe896a1aa",
+    "scripts/check_records.py": "2b8be26120cbbb02b636dea74ce3e41f640a58d8b45d9ea8216cec6141fa613c",
     "scripts/negative_control.sh": "3147e089284e97fd957dc8c9bc3d9b0adbba63d5970ed2ef03ff08e2aa73b589",
     "scripts/record_run.py": "ca0caf473893e84d5a35f391677f96f657811da1adc08642c1aa2f3a51d03c65",
     "scripts/run_comparator.sh": "f6f38f573f01dd568a9a01864057eea502816ad4b92323c43a7e4cbb2f3a1291",
