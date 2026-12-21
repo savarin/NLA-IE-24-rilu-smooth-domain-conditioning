@@ -12,7 +12,7 @@ public import Mathlib.Tactic.NormNum
 /-!
 # Example lemma
 
-Lemma "Example lemma" of `paper/paper.tex`, proved here: the file takes the lemma's name.
+Lemma "Example lemma" of `paper/preprint.tex`, proved here: the file takes the lemma's name.
 
 Placeholder: in a result repository, replace this file with one file per paper lemma.
 -/

@@ -17,7 +17,7 @@ paper's pages and the first eight hex digits of its SHA-256; then either "the la
 read `<first eight hex digits>…`, and reviews/ lists every change since". -->
 | Part | State |
 |---|---|
-| Paper | placeholder, 2 pages (`paper/paper.tex`, SHA-256 `8e489e2c…`). No human review. No checks yet: [reviews/](reviews/README.md) |
+| Paper | placeholder, 2 pages (`paper/preprint.tex`, SHA-256 `f51016c9…`). No human review. No checks yet: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | one theorem; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 
