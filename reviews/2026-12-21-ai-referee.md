@@ -17,9 +17,12 @@ conventions. The suggested sentence on coordinate priority (finding 5) is now in
 et al. are now credited with the planar RILU conjecture (finding 1). Every Lee–Min locator was confirmed in the
 authors' own copy (finding 2).
 
-Still open before publication: the AI-use statement is a placeholder (finding 6). The body below is the
-21 December review of the first revision. The first addendum at the end covers the revision of 22 December.
+The AI-use statement (finding 6) is now written, and the wording items of the third addendum (findings 10–17)
+are applied (fourth addendum). The body below is the 21 December review of the first revision. The first
+addendum at the end covers the revision of 22 December.
 The second addendum covers its split into an IE-24 paper and an IE-25 paper, with its own verdicts.
+The third addendum covers the revision of both papers before publication, with its own verdicts.
+The fourth addendum checks the edits made after it (log entries C102–C104).
 
 ## What was read
 
@@ -549,3 +552,359 @@ Euntaek Lee and Chohong Min had posed that planar RILU conjecture … for their 
 - *Reason.* The cited IE-24 paper is identified by repository URL and date only. Its Theorem 1.2 could change
   without the citation showing it. The text checked here is the IE-24 `preprint.tex` `8dce84fa…`.
 - *Proposed fix.* Name the IE-24 commit or file hash in the entry before publication, as C45 already plans.
+
+## Third addendum, 22 December 2026: the revision before publication
+
+Both revised papers stay correct: every changed line is wording, an example, or a statement the proofs already give.
+
+This addendum covers IE-24 `paper/preprint.tex` `074ef085…` (PDF `fa2a659d…`, 14 pages) and IE-25
+`paper/preprint.tex` `fb428488…` (PDF `879e6c75…`, 11 pages). Eight wording items are listed below as findings
+10–17; none touches a theorem or a proof.
+
+### Verdicts
+
+| Item | Verdict |
+| --- | --- |
+| 1. Statements | **Correct.** Every changed line is wording or a statement the proof already gives; each statement whose scope changed was re-derived. |
+| 2. Numbers | **Correct.** Every new or changed number recomputes exactly (`revision_numbers.py`, 44 checks, all pass). |
+| 3. Credits | **Correct.** Every page, definition and quotation matches Park and coauthors pp. 120–123 and Lee and Min pp. 4–6, 11. |
+| 4. Lemma 3.1 against `lean/Challenge.lean` | **Same statement, no weaker and no stronger, in both papers.** The Lean files are unchanged since `8964bbb` and `71e06a1`. |
+| 5. Rulings and names | **Followed, with two naming slips** (findings 10, 11). "PMILU" appears once per paper, quoted and attributed in §2.2. |
+| 6. The four declined rows | **I agree with all four.** |
+| 7. Reading | **Easier overall.** Three added examples interrupt or lean on terms not yet defined (findings 12, 16, 17). |
+| 8. Breakage | **None.** No dangling reference, missing citation or undefined symbol; numbering unchanged; both first pages fit. |
+| 9. The disclosure | **True as written**, with this addendum in place. |
+| Planned change to C101's link | **No reason against**, on three conditions given below. |
+
+### What was read, and what was not
+
+| File | SHA-256 | Read |
+| --- | --- | --- |
+| IE-24 `paper/preprint.tex` | `074ef085ca8af44ec7783fe46413e036904a5a6ec4c3778be95baeaeca2d3be6` | every changed line, by my own diff against `8dce84fa…` |
+| IE-24 `paper/preprint.pdf` | `fa2a659d0885e0aa294cc050820ccad767f64f7af7c45e1752f6dc38f6bcd242` | pages 1–4 in full; page 1 rendered |
+| IE-24 `paper/figures/idea.tex` | `93022ff533144adc60e980e0b71065008fe99c8fbe60a12164ffe4607bff1743` | diff, in full |
+| IE-25 `paper/preprint.tex` | `fb4284883cc2641c2407a61d2e248de8948787b84b2ca320d74fc71d048b3c62` | every changed line, by my own diff against `c9cc2cb0…` |
+| IE-25 `paper/preprint.pdf` | `879e6c75b795c9b78180168919ffaf0fe223f19c0c9c25f0f7e28f53e3606e4f` | pages 1–4 in full; page 1 rendered |
+| IE-25 `paper/figures/idea.tex` | `f080a30703e6002a5716c71fb0f1242cc3a097a66922b96f3ffd3391303ded3d` | diff, in full |
+| IE-25 `paper/refs.bib` | `fbb3ade0a3b946d426cb8f03850b586a6da389da92ea61f01e2c531dcc81d810` | diff, in full |
+| `reviews/revisions/revision-1/changes.md` | `8611fb47c08ed0a29974f5028a6fd8debc636b7efa667b3782007512aefffffb` | C55–C101, in full |
+| `reviews/revisions/revision-1/progress-4.md` | `e7382defd7acf865bd0e2f4a817bd7c8de568c4edd5e9f461d3fbe56fdc34183` | in full |
+
+`refs.bib` of IE-24 and both `style.sty` files are unchanged. Byte-for-byte copies of both paper folders, the log
+and the writer's summary are in `reviews/revisions/revision-1/`.
+
+Other material read:
+- The author's eight rulings, in full.
+- The naming and style review: its sections on principles 3, 7 and 12, its four declined rows, and its list of
+  other stumbles. These files are outside this repository.
+- `lean/Challenge.lean` and `lean/Solution.lean` in both repositories at their current heads, `0d18e17` (IE-24)
+  and `dd21fb3` (IE-25). Read-only `git diff 8964bbb HEAD -- lean/` and `git diff 71e06a1 HEAD -- lean/` are
+  empty.
+- Park and coauthors pp. 120–123, and Lee and Min pp. 4–6 and 11 (the authors' copy, SHA-256 `0d95aa92…`).
+
+Not read:
+- PDF pages 5–14 (IE-24) and 5–11 (IE-25), page by page. Their text was checked by machine instead: every theorem,
+  lemma and equation number is unchanged, no reference prints as "??", and the late edits appear in the PDFs.
+- The rest of the naming and style review: its other 84 rows, which this check meets only through the papers.
+- Files outside `paper/` (READMEs, records, blueprint).
+- The Lean proof file `lean/Proof/PivotRecurrence.lean`. Lean was not built.
+
+No changed line of either paper went unread.
+
+### My list of changes against the log
+
+My diff found 62 changed places (diff hunks) in IE-24's source and 53 in IE-25's, plus the two figures and IE-25's
+`refs.bib`. C57–C101 name all but five, all wording:
+- IE-24:226 deletes "Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}." C83 names only the example
+  added there. This deletion matters for reading (finding 12).
+- The IE-24 abstract drops "At inflow and outflow the estimates are local". C60 does not mention this.
+- The IE-25 abstract drops its closing sentence on the wall and the oscillation (C61). The idea paragraph keeps
+  the content.
+- IE-24:52 shortens "catalog problem IE-25" to "IE-25".
+- The IE-25 catalog paragraph moves after the Hwang paragraph in §2.2. C70 names the rewrite, not the move.
+
+### Checks, item by item
+
+**1. Statements.** These are the statements whose scope changed, each re-derived from the proof as it stands:
+- The IE-24 abstract is now Theorem 1.2 word for word in scope: positive pivots for small h, and positive
+  generalized eigenvalues in [C⁻¹, Ch⁻¹].
+- The IE-25 abstract:
+  - plane: positive pivots and κ₊ ≤ C²h⁻¹, by the companion Theorem 1.2;
+  - space: one fixed domain, h = m⁻¹¹, all large m. The bounds m²⁰ and C_c m⁸ give m¹² = h⁻¹²ᐟ¹¹.
+- IE-25 Theorem 1.2 now sets ε = ch² for both parts. Section 4 already fixes ε = ch² for the whole spatial proof,
+  and the domain is chosen before c.
+- IE-25 Lemma 6.1 now states |increment| ≤ 2 and nonnegative conditional mean, both used by its chord bound. With
+  n ≤ 8L and s = a/(32L), the exponent 2ns² − sa is at most −a²/(64L).
+- IE-25 Lemma 6.3 now holds "for each fixed level j", and its proof fixes j first. Its uses need nothing more.
+- The IE-24 lower spectral bound now reads: "λ_min,+ is the minimum of 𝒜(x)/ℳ(x) over nonzero x with
+  xᵀM1 = 0". This is the min–max principle on the complement of the zero mode, because constants span the
+  kernel (§2.3).
+- The tangency transition (C75), "strip lies in" (C79) and planar growth "undetermined by this proof" (C80) each
+  now claim less than before.
+- Lemma 3.1's "for any solution" matches its proof, which shows every solution has the properties.
+
+**2. Numbers.** `revision_numbers.py` (output `revision-numbers-output.txt`, both in `2026-12-21-ai-referee/`)
+recomputes each new number in exact arithmetic:
+- the page-one branch e = (2, 1/4, 1/4), with s, k = δ, λ and the expressions at r = 0;
+- the chain e = (1, 2, 1), k, λ, δ, 𝒜(1) = 0, ℳ(1) = 3/2, row sums of M = δ, killed masses (0, 1/2, 1) with sum 3/2,
+  and the general e₂, e₃ at three values of ε;
+- the cell contributions 0 and 16; the offset radius 7/10; the centre value 1; the coefficients 1/3, 1/3, 1/3;
+- the cutoff value 2; S-contribution 6; (Y, Z, F) = (2, 3, 0); j₀, j₁, j₂ = 1, 1, 2; R_t z = (1, 0, …) and D_t = 3;
+- the determinant 6; (H, L, W, B, D) at m = 2; b(L) = W; drift 1 at w₂ = 0; (n₁, n₂, n₃) = (1, −1, 0) and
+  (0, 3, 0) off the lattice;
+- the sine average; the tail exponent.
+
+All pass.
+
+**3. Credits.**
+- Park and coauthors' "MILU–ILU(r)" is their Definition 2.3 on p. 120.
+- "some moderate constant" is in the boxed conjecture on p. 122, and "any constant C = r/h² > 0" is on p. 123.
+  The papers keep the two apart, as ruling 4 asks.
+- Lee and Min: Definition 4 is on p. 4 and Definition 5 on p. 5; both are written for the plane. The restated
+  RILU conjecture follows Definition 4 on p. 5. The PMILU conjecture for d = 2, 3 is on p. 6, and Theorem 2
+  (rectangles) on p. 11.
+- Both Lees are named in full at first mention.
+- The catalog's partial results are reported as its IE-24 and IE-25 sections state them. IE-25's section contains
+  the slack transport identity the paper says it uses.
+
+**4. Lemma 3.1 against Lean.** In both papers, Lemma 3.1's mathematics is unchanged; only its wording changed.
+- `IsRILUPivots`, `IsPMILUPivots`, `riluDelta`, `pmiluDelta`, `HasBranchingPath` and `PivotProperties` are, term
+  by term, the lemma's recurrences, δ_p, path condition and conclusions. The hypotheses are N ≥ 2, symmetry,
+  nonnegativity, zero diagonal, a_p > 0, ε > 0 or 0 < r < 1, and branching at every p with s_p = 0.
+- The two statements are equivalent. Lean divides by zero as zero, but under these hypotheses every function
+  solving the Lean equations has e₀ = a₀ > 0. By induction its divisions are then genuine, so it solves the
+  paper's recurrence. The converse is immediate.
+- This corrects the second addendum, which called the Lean "every solution" half "if anything stronger": the two
+  sets of solutions coincide.
+
+**5. Rulings and names.**
+- **Ruling 1, titles.** The titles and PDF metadata are the catalog titles exactly. The running heads are as
+  ruled, and no title carries a gloss.
+- **Ruling 2, spelling out.** Each abstract spells out "relaxed incomplete LU (RILU)". Under the author's C99 it
+  also spells out "the perturbed modified incomplete LU preconditioner (perturbed MILU)". No "SPD" and no bare
+  own-text "MILU" remain. "PMILU" and "MILU–ILU(r)" each occur once per paper, quoted and attributed in §2.2.
+- **Ruling 3, one name per thing.** The two papers use the same names for shared objects, but two objects carry
+  a second name (findings 10, 11).
+- **Ruling 4, credit.** Followed.
+- **Rulings 5–6, review rows.** Applied, and the scope changes were checked above.
+- **Ruling 7, protected parts.** The protected parts are unchanged by the writer. Statement and equation numbers
+  match `split-1`.
+- **Ruling 8, page one.** Both first pages fit, as rendered.
+
+**6. The four declined rows.** I agree with each:
+- P3.R4 (a spelled-out disclosure heading): "AI disclosure" is the heading shared with the sibling papers, and
+  the author kept it in C100.
+- P12.R4 (disclosure wording): the author applied its substance in C100.
+- P7.R8: its example is correct. With K = 1, α = 1/6 and J = 11 > 2 + 6√2 ≈ 10.49. But the general inequalities
+  are explicit, one-line substitutions.
+- P7.R22: at T = 0 the strip is absent by its level range 2L ≤ T ≤ 3L, which the reader sees at once.
+
+**7. Reading pages 1–4 as a newcomer.**
+
+What got easier:
+- Both Questions are now self-contained: Ω, h, A, M and κ₊ are defined where they are used.
+- The abstracts state the exact scope.
+- IE-24's hand calculation is in words.
+- §2 says no Lean is needed.
+- §2.2 credits each source with pages, and keeps Park's two quantifiers apart.
+- IE-24 §3 defines child, branch and sink before Lemma 3.1.
+- Lemma 3.1 names the pivot slack, the slack fraction and the source term.
+- IE-25's figure uses words ("level", "height", "strip") instead of symbols not yet defined.
+
+Where an addition interrupts:
+- In IE-24 §3, two examples now sit between the setup paragraph and Lemma 3.2. The instruction they replaced is
+  gone (finding 12).
+- In §2.1 of both papers, the ℳ(1) example breaks the definition of κ₊ and uses e_p − s_p before it is named
+  (finding 17).
+- In IE-25 §3, the row-sum line cites a lemma one section ahead (finding 16).
+
+**8. Breakage.**
+- Every `\ref` and `\cite` resolves.
+- U_r, V_r are now defined before their first use. In the split version they were used one lemma early.
+- λ_min,+, w_R, w_T, 1_F, ℙ^Q and 𝔼^Q are each defined at or before first use.
+- Numbering is unchanged, and both first pages fit.
+
+**9. The disclosure.** The sentence about this reviewer reads: "Claude Opus 5.5 checks the proof line by line in
+a combined preprint, then its split into this paper and its companion, and their revision." With this addendum,
+that is what was done:
+- the combined preprint was checked line by line (21 December);
+- the split was checked (second addendum): every new passage was read, and the moved text was compared by script;
+- every changed line of this revision was read (this addendum).
+
+The sentence claims line-by-line reading only for the combined preprint, so it needs no change.
+
+**The planned C101 link.** Pointing the `planar` entry at the IE-24 commit's `paper/preprint.pdf` is sound, with
+three conditions:
+1. Commit IE-24 only after its last edit. Findings 10, 12–15 and 17 touch IE-24, and any edit there changes the
+   PDF's hash, which IE-25 then has to re-pin before it is rebuilt.
+2. After committing, check that `git show <commit>:paper/preprint.pdf | shasum -a 256` gives `fa2a659d…`, or
+   the new hash.
+3. The entry prints only the first 16 hex digits. The full 64 would let a reader check the file exactly. This one
+   is optional.
+
+The link works for readers only once the IE-24 repository is public.
+
+### Status of earlier findings
+
+| Finding | Status in this revision |
+| --- | --- |
+| 6. AI-use statement | Fixed in both papers (C55, then C100) |
+| 8. IE-25 §2.2 antecedent and "mixture" | Fixed (C55, then C68): RILU is named as Park and coauthors' "MILU–ILU(r)" |
+| 9. Unpinned IE-24 citation | Fixed (C56, then C101): pinned by the IE-24 PDF's SHA-256 (prefix `fa2a659d0885e0aa`) |
+
+### Findings
+
+**10. Wording (ruling 3).** The grid width h also appears as "mesh width" and as bare "widths":
+- IE-24:24–25: "the lexicographically ordered cut-cell Neumann grid has positive pivots for all sufficiently small
+  widths $h$". A grid has no pivots.
+- IE-24:547: "a fixed number of mesh widths of depth".
+- IE-25:635: "a bound for every small mesh width".
+- *Proposed text.* IE-24:24–25: "RILU on the lexicographically ordered cut-cell Neumann matrix has positive
+  pivots for all sufficiently small grid widths $h$ when its mixing ratio is $r=ch^2$". IE-24:547: "a fixed
+  number of grid widths of depth". IE-25:635: "a bound for every small grid width".
+
+**11. Wording (ruling 3).** IE-25:251: "We need to locate the killed source mass and bound the factor energy."
+- *Reason.* The quantity k_p²/e_p is called "killed mass" at lines 276 and 481, and δ is the "source term".
+- *Proposed text.* "We need to locate the killed mass and bound the factor energy."
+
+**12. Wording.** IE-24:227–231: "For the page-one RILU example at $r=1/2$, … in Lemma~\ref{lem:pivot-recurrence}.
+For a three-cell unit-weight chain at $\varepsilon=1/2$, these are $k=(0,1,1)$, …".
+- *Reason.* The sentence this replaced told the reader that §§3–9 use Lemma 3.1's k, λ, δ with r = ε = ch². Now
+  "these are" has no clear antecedent, and the chain's method is left implicit.
+- *Proposed text.* "Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}. For the page-one RILU example at
+  $r=1/2$, $s=(2,0,0)$ and $e=(2,1/4,1/4)$, so $k=\delta=(0,1/4,1/4)$ and $\lambda=(0,1,1)$. For the unit-weight
+  chain under perturbed MILU at $\varepsilon=1/2$, the same arrays are $k=(0,1,1)$, $\lambda=(0,1/2,1)$ and
+  $\delta=(0,1,1/2)$."
+
+**13. Wording.** IE-24:72 and IE-25:75: "Its proof is in \texttt{lean/Solution.lean}."
+- *Reason.* `lean/Solution.lean` restates the theorems and proves each by citing `lean/Proof/PivotRecurrence.lean`,
+  the file the lemma's own Lean tag names.
+- *Proposed text.* "\texttt{lean/Solution.lean} proves it from \texttt{lean/Proof/PivotRecurrence.lean}."
+
+**14. Wording (optional).** IE-24:449 and 451 begin consecutive sentences with "Thus". The second could begin
+"Hence".
+
+**15. Wording.** IE-24:107–108: "Lee and Min give these recurrences in Definitions~4 and~5 (\S\S3--4,
+pages~4--5); Definition~5 displays the planar case."
+- *Reason.* Both definitions are written for the plane, and this paper is planar. Singling out Definition 5
+  suggests that Definition 4 is general.
+- *Proposed text.* "Lee and Min give these recurrences, in the plane, in Definitions~4 and~5 (\S\S3--4,
+  pages~4--5)."
+
+**16. Reading (optional).** IE-25:208: "By Lemma~\ref{lem:kill}, the row sums of $M$ are $(0,2/2,1/2)=(0,1,1/2)$."
+- *Reason.* This cites a lemma one section ahead, and "2/2" is εa₂ unexplained.
+- *Proposed text.* "Lemma~\ref{lem:kill} will show $M\one=\delta$; here the row sums of $M$ are
+  $\delta=(0,1,1/2)$."
+
+**17. Reading (optional).** IE-24:115–117 and IE-25:115–117: "For the unit-weight chain at $\varepsilon=1/2$,
+formula~\eqref{eq:factor} gives $\calA(\one)=0$ and $\calM(\one)=0+1^2/2+1^2=3/2$."
+- *Reason.* The three terms are (e_p − s_p)²/e_p. The reader has to find (E + L₀ᵀ)1 = (e_p − s_p) = (0, 1, 1)
+  alone, and the example sits inside the definition of κ₊.
+- *Proposed text.* "… gives $\calA(\one)=0$, while $(E+L_0^T)\one$ has entries $e_p-s_p=(0,1,1)$, so
+  $\calM(\one)=0+1^2/2+1^2=3/2$: the factor does not vanish on constants."
+
+## Fourth addendum, 22 December 2026: edits C102–C104
+
+**Verdict: nothing is wrong. Every changed line is true and reads better, and the hashes and the pin match C104.**
+
+This addendum covers C102–C104 and their files: IE-24 `paper/preprint.tex` `f47990ab…` (PDF `d3de966a…`, 14
+pages), and IE-25 `paper/preprint.tex` `a4fe366b…` (`refs.bib` `831d6c53…`, PDF `56b8e288…`, 11 pages). These
+files and the log are copied byte for byte into `reviews/revisions/revision-2/`.
+
+| Check | Result |
+| --- | --- |
+| 1. Each changed line | All 15 changed places are true, and each reads better than the text it replaced. |
+| 2. The two new computations | Correct, in exact arithmetic (`c102_numbers.py`). |
+| 3. C103 | Describes the five unlogged edits correctly. |
+| 4. Hashes and pin | All six hashes match C104. IE-24's PDF hash begins `d3de966ac2f9a02f`, the 16 digits in IE-25's `refs.bib` and in its printed reference list. |
+| 5. Build | Both build with no LaTeX warning and no overfull or underfull box. BibTeX gives one harmless warning in IE-25, present since the split. Both first pages fit. |
+| 6. The disclosure | True, with this addendum in place. |
+
+**What changed since `revision-1`.** Only what the author listed:
+- 9 changed places in IE-24's `preprint.tex` and 6 in IE-25's;
+- IE-25's `refs.bib`, where only the `planar` note changed;
+- the log, where only C102–C104 were appended;
+- both PDFs.
+
+The figures, IE-24's `refs.bib` and both `style.sty` files are unchanged.
+
+| File in `revision-2/` | SHA-256 |
+| --- | --- |
+| IE-24 `paper/preprint.tex` | `f47990abf80fbb7bb18f04b0bc0e5a7d422a846e175b1fe55da0a4e4785d7eb8` |
+| IE-24 `paper/preprint.pdf` | `d3de966ac2f9a02f248e7136d63444eac14e7b4cfb055edd12c97eb7fa2ae293` |
+| IE-25 `paper/preprint.tex` | `a4fe366b7d4273e335ea1d1645efe9e6a859cda2e9ab12c27959fbfca4965628` |
+| IE-25 `paper/refs.bib` | `831d6c53ca803bafc0f3fa0392fea512bc26ca7ccb13711d6186427e52a4dc2d` |
+| IE-25 `paper/preprint.pdf` | `56b8e288601e0c3ebf2d6bd4314db97a8681c066a51fa5dfbc8dda4e0e5de42b` |
+| `changes.md` | `17d2d4e020d20dd0386adb47c3eea150cd5ad7d2c0ac590dc8e8c771a8a22553` |
+
+**1. Each changed line.**
+
+| Place | Change | True because |
+| --- | --- | --- |
+| IE-24:24–25 | the abstract gives the pivots to the matrix, and h is a "grid width" | it is Theorem 1.2's RILU part |
+| IE-24:72, IE-25:75 | "`lean/Solution.lean` proves it from `lean/Proof/PivotRecurrence.lean`" | at the unchanged heads `0d18e17` and `dd21fb3`, `Solution.lean` proves each theorem by `exact Proof.…_pivot_recurrence …`, and that file defines them |
+| IE-24:107–108 | both of Lee and Min's definitions are "in the plane" | Definitions 4 and 5 use planar indices (pp. 4–5) |
+| IE-24:116–118, IE-25:116–118 | the source of the three terms in ℳ(𝟙) | item 2. "Formula (2.2)" now attaches to ℳ(𝟙) alone, which is right: 𝒜(𝟙) = 0 comes from the energy sum |
+| IE-24:162, IE-25:161 | "the theorem's threshold for h" | the theorem's "sufficiently small h" |
+| IE-24:228–231 | the instruction is restored, the arrays named, the chain's method named | the numbers were re-checked in the third addendum. Keeping the array names is better than my proposed text |
+| IE-24:239 | "On these grids" | Lemma 3.2 concerns the grids for small h |
+| IE-24:452 | "Hence" | the conclusion follows from the two lines above it |
+| IE-24:548, IE-25:636–637 | "grid widths", "a subsequence of grid widths" | h = m⁻¹¹ is such a subsequence |
+| IE-25:209–210 | the row sums are computed, and Lemma 4.1 is cited for the general case | item 2. Lemma 4.1 states M𝟙 = δ (line 267) |
+| IE-25:253 | "the killed mass" | the name of k_p²/e_p at lines 278 and 483 |
+
+No "mesh" remains in either paper's source or PDF text.
+
+One phrase could be tighter, but is not worth an IE-24 rebuild: "the factor does not vanish on constants"
+(IE-24:118, IE-25:118). This is my wording. The papers call ℳ the "factor energy", and "the factor" alone can be read
+as M or as E + L₀ᵀ. The claim is true under either reading.
+
+**2. The two new computations.** On the unit chain at ε = 1/2, e = (1, 2, 1) and s = (1, 1, 0).
+- Finding 17: (E + L₀ᵀ)𝟙 = e − s = (0, 1, 1). In general, row p of L₀ᵀ𝟙 is −Σ_{q>p} w_qp = −s_p, by symmetry.
+- Finding 16: E⁻¹(E + L₀ᵀ)𝟙 = k/e = λ = (0, 1/2, 1). The rows of (E + L₀)λ are:
+  - e₁λ₁ = 0;
+  - e₂λ₂ − w₂₁λ₁ = 2·½;
+  - e₃λ₃ − w₃₂λ₂ = 1 − ½.
+
+  The result is (0, 1, 1/2) = δ, term for term as printed.
+- The full matrix M has row sums (0, 1, 1/2), and ℳ(𝟙) = 0²/1 + 1²/2 + 1²/1 = 3/2.
+
+`c102_numbers.py` checks all of this in exact arithmetic. It and its output `c102-numbers-output.txt` are in
+`2026-12-21-ai-referee/`.
+
+**3. C103.** It is right on all five edits: their places, their quoted text, and that the idea paragraphs keep both
+dropped abstract sentences. IE-24's idea paragraph says "Inflow and outflow admit local estimates"; IE-25's keeps the
+wall and the oscillation.
+
+**4. Hashes.** See the table above. The IE-25 PDF prints the same 16 digits in its reference list.
+
+**5. Build.** I built both papers with `latexmk -pdf` in a scratch copy outside the repository folders.
+- Both builds exit cleanly, with no LaTeX warning and no overfull or underfull box, at 14 and 11 pages.
+- The fresh PDFs' text matches the text of the PDFs to be committed, line for line, so those PDFs come from these
+  sources. The hashes differ only through the build time stamp, as the author says.
+- Both first pages fit, rendered and viewed.
+- BibTeX warns once, for IE-25: "to sort, need author or key in planar". The `planar` entry has had no author since
+  the split, consistent with the papers carrying no author line. The entry sorts first, as [1], which the text
+  expects. C104's "no warnings" is true of the LaTeX run. No change is needed.
+
+**6. The disclosure.** The sentence reads: "Claude Opus 5.5 checks the proof line by line in a combined preprint, then
+its split into this paper and its companion, and their revision." With this addendum, every changed line of the
+revision has been read, C57–C104 included, so the sentence is true.
+
+It is no longer the whole of my part. Through C102, some of my proposed wording is now in both papers. C102 was
+applied by a Claude session; GPT 6.1 Sol "writes this paper". Whether the disclosure should say so is the author's
+call. My recommendation is to leave it now: "The author directs … exposition" covers adopted wording, and the change
+would cost an IE-24 rebuild and an IE-25 re-pin. If IE-24 changes for another reason, add "…and their revision, and
+proposes some of its wording."
+
+**Before committing.** Copy these exact files into each repository's `paper/`; do not rebuild them. After the IE-24
+commit, `git show <commit>:paper/preprint.pdf | shasum -a 256` should begin `d3de966ac2f9a02f`.
+
+**Not read.**
+- Unchanged lines. They were read in the earlier addenda; this time I read only the changed lines and their
+  paragraphs.
+- PDF pages after page one, page by page. They were compared by text with a fresh build instead.
+- Log entries before C102. They are byte-identical to the copy read for the third addendum.
+- The Lean. It was not built; I checked only that the two files the new sentence names exist and hold the cited
+  theorems.
+- Files outside `paper/`.

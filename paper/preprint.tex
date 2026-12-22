@@ -11,58 +11,66 @@
 \DeclareMathOperator{\diag}{diag}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
-\hypersetup{pdfauthor={},pdftitle={Planar RILU conditioning for Neumann cut-cell matrices}}
-\title[Planar RILU conditioning]{Planar RILU conditioning\\for Neumann cut-cell matrices}
+\hypersetup{pdfauthor={},pdftitle={RILU conditioning for the Neumann problem on smooth planar domains}}
+\title[RILU conditioning on smooth planar domains]{RILU conditioning for the Neumann problem on smooth planar domains}
 \date{Preprint, 22 December 2026. Not peer reviewed.}
 \subjclass[2020]{65F08, 65F35, 65N08}
 \keywords{Neumann problem, RILU, perturbed MILU, cut cells, condition number}
 \begin{document}
 \begin{abstract}
-We prove the $O(h^{-1})$ condition-number bound conjectured by Park et al. for planar RILU
-and restated by Lee and Min. On every bounded connected smooth planar domain, the
-lexicographically ordered cut-cell Neumann matrix has positive RILU pivots and positive
-generalized eigenvalues in $[C^{-1},Ch^{-1}]$ when $r=ch^2$, for every fixed $c>0$.
-The same proof covers perturbed MILU with $\varepsilon=ch^2$.
-At inflow and outflow the estimates are local; near tangency a loss estimate controls
-differences across successive grid diagonals in the single transverse direction.
+For relaxed incomplete LU (RILU), we prove the $O(h^{-1})$ condition-number bound
+posed by Park and coauthors and restated by Byungjoon Lee and Chohong Min.
+On each fixed bounded connected smooth planar domain, for every fixed $c>0$,
+RILU on the lexicographically ordered cut-cell Neumann matrix has positive pivots for all
+sufficiently small grid widths $h$ when its mixing ratio is $r=ch^2$. Every positive generalized eigenvalue
+lies in $[C^{-1},Ch^{-1}]$, with $C>0$ depending only on $c$ and the domain.
+The same proof covers the perturbed modified incomplete LU preconditioner (perturbed MILU) with
+$\varepsilon=ch^2$.
+Near tangency a loss estimate compares transverse differences on successive grid diagonals.
 \end{abstract}
 \maketitle
-\section{The planar RILU question}\label{sec:first}
-Park et al.~\cite{park} posed the planar RILU conjecture, restated by Lee and
-Min~\cite{lee-min}, \S3 after Definition~4. Its catalog form is IE-24~\cite{catalog}.
-\begin{question}[Park et al.; restated by Lee--Min]\label{q:main}
-For each fixed bounded connected smooth planar domain, do there exist
-$c_\Omega,K_\Omega,h_\Omega>0$ such that RILU with $r=c_\Omega h^2$ has positive
-pivots and $\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$ for every $0<h<h_\Omega$?
-Here $h_\Omega$ is small enough that $r<1$; the precise matrices are defined in Section~\ref{sec:setting}.
+\vspace{-12pt}
+\section{The RILU question on smooth planar domains}\label{sec:first}
+Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} posed this question (page~122).
+Byungjoon Lee and Chohong Min~\cite{lee-min} restated it in \S3 (page~5) and proved
+the rectangle bound (Theorem~2, page~11). We use the catalog's formulation~\cite{catalog}.
+\begin{question}[IE-24]\label{q:main}
+Fix a bounded connected smooth planar domain $\Omega$. At grid width $h$, let $A$ be
+its lexicographically ordered cut-cell Neumann matrix and $M$ its RILU preconditioner.
+Write $\kappa_+(M^{-1}A)$ for the ratio of largest to smallest positive generalized eigenvalue.
+Do there exist $c_\Omega,K_\Omega,h_\Omega>0$ such that mixing ratio $r=c_\Omega h^2$
+gives positive pivots and $\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$ for every $0<h<h_\Omega$?
+Take $h_\Omega$ small enough that $r<1$; Section~\ref{sec:setting} defines the matrices.
 \end{question}
 \begin{theorem}\label{thm:main}
 Let $\Omega$ be a fixed bounded connected smooth planar domain. On its lexicographically
-ordered cut-cell Neumann grid, use either RILU with $r=ch^2$ or PMILU with
+ordered cut-cell Neumann grid, use either RILU with $r=ch^2$ or perturbed MILU with
 $\varepsilon=ch^2$, for any fixed $c>0$. For all sufficiently small $h$ the pivots
 are positive and every positive generalized eigenvalue of $(A,M)$ is in
 $[C^{-1},Ch^{-1}]$, where $C>0$ depends only on $c$ and $\Omega$.
 \end{theorem}
-The PMILU assertion also gives the planar half of catalog problem IE-25~\cite{catalog}.
+The perturbed MILU assertion also gives the planar half of IE-25~\cite{catalog}.
 
 \noindent\textbf{The idea.}
-Elimination moves forward along the grid diagonal. Inflow and outflow admit local
-estimates. Near tangency the pivot slack can be small; there a loss identity controls
-differences in the sole transverse direction, and summing over $O(h^{-1})$ diagonals
-gives the upper bound. Weighted inward paths and Poincar\'e give the lower bound.
+Each forward grid edge goes right or up to the next diagonal level. Inflow and outflow
+admit local estimates. Near tangency a loss estimate controls transverse differences;
+summing over $O(h^{-1})$ levels gives the upper bound. Weighted inward paths and a
+Poincar\'e estimate give the lower bound.
 \begin{center}\input{figures/idea.tex}\end{center}
 \noindent\textbf{A calculation by hand.}
-On three ordered vertices with $w_{12}=w_{13}=1$ and $w_{23}=0$, RILU at $r=1/2$ gives
-$e_1=2$ and $e_2=e_3=1-[1+(1-r)]/2=r/2=1/4$.
-The two sink expressions vanish at $r=0$.
+Join vertex one to vertices two and three by unit edges, with no other edge.
+The first pivot is $e_1=1+1=2$; each later pivot is
+$e_2=e_3=1-[1+(1-r)]/2=r/2$. At $r=1/2$ this is $1/4$; at $r=0$ it is zero.
 
 \newpage
 \section{The matrices, earlier bounds, and scope}\label{sec:setting}
 This paper is for readers familiar with finite volumes, incomplete factorizations,
 elliptic Poincar\'e estimates and generalized Rayleigh quotients.
-The \href{https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning}{accompanying repository}
-uses \texttt{lean/Challenge.lean} to state only Lemma~\ref{lem:pivot-recurrence};
-this is the sole lemma designated for Lean. The main theorem and the grid estimates are checked on paper.
+No knowledge of Lean is needed. In the repository
+\href{https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning}{\texttt{NLA-IE-24-rilu-smooth-domain-conditioning}},
+\texttt{lean/Challenge.lean} states only Lemma~\ref{lem:pivot-recurrence} (one theorem for each method).
+\texttt{lean/Solution.lean} proves it from \texttt{lean/Proof/PivotRecurrence.lean}. The grid estimates and
+Theorem~\ref{thm:main} are checked on paper.
 
 \subsection{Grid and factorization}
 Work in dimension $d=2$, and let $\Omega\subset\R^2$ be bounded, connected and open with smooth
@@ -76,9 +84,9 @@ For face neighbors set
 \end{equation}
 other weights are zero. Thus a full face has weight $1$, a face half inside has weight
 $1/2$, and a face meeting the domain only in a set of face measure zero has weight $0$.
-Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
+Call $a_p$ the sum of the face weights and $s_p$ the sum of the forward face weights. Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
 For a full interior planar cell, $a_p=4$ and $s_p=2$.
-The energy counts every undirected edge once:
+The energy of the Neumann matrix counts every undirected edge once:
 \[
  \calA(x)=x^TAx=\sum_{p<q}w_{pq}(x_p-x_q)^2.
 \]
@@ -94,16 +102,20 @@ For $p>1$ their pivot recurrences are, respectively,
  e_p&=a_p-\sum_{q<p}\frac{w_{pq}}{e_q}
        \bigl[w_{pq}+(1-r)(s_q-w_{pq})\bigr] &&\text{(RILU)},\label{eq:rilu}\\
  e_p&=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q
-       &&\text{(PMILU)}.\label{eq:pmilu}
+       &&\text{(perturbed MILU)}.\label{eq:pmilu}
 \end{align}
-Sums use only positive-weight neighbors. These are Lee--Min's RILU Definition~4 in \S3
-and PMILU Definition~5 in \S4~\cite{lee-min}, in the neighbor-sum notation of the catalog~\cite{catalog}.
+Sums use only positive-weight neighbors. Lee and Min~\cite{lee-min} give these recurrences,
+in the plane, in Definitions~4 and~5 (\S\S3--4, pages~4--5).
+We use the catalog's neighbor sums~\cite{catalog}.
 The first-pivot exception in~\eqref{eq:pmilu} is part of the question.
 For a separate three-cell chain with unit weights, general $\varepsilon>0$ gives
-$e_2=1+2\varepsilon$ and
-$e_3=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
+$e_1=1$, $e_2=2(1+\varepsilon)-1=1+2\varepsilon$ and
+$e_3=1+\varepsilon-1/(1+2\varepsilon)=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
 
-For positive pivots $M$ is positive definite. Write $\calM(x)=x^TMx$ and let
+For positive pivots $M$ is positive definite. Write the factor energy as $\calM(x)=x^TMx$, and let $\one$ be the all-ones vector.
+For the unit-weight chain at $\varepsilon=1/2$, $\calA(\one)=0$, while $(E+L_0^T)\one$ has entries
+$e_p-s_p=(0,1,1)$, so formula~\eqref{eq:factor} gives $\calM(\one)=0+1^2/2+1^2=3/2$:
+the factor does not vanish on constants. Let
 $\lambda_{\min,+}$ and $\lambda_{\max}$ denote the smallest positive and largest eigenvalues
 of $M^{-1/2}AM^{-1/2}$. We use
 \[
@@ -113,24 +125,28 @@ For example, for $A=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$
 the eigenvalues are $0,2$, so $\kappa_+=1$. The zero from constants is always omitted.
 
 \subsection{What was available}
-Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park}, Definition~2.3 (p.~120), define
-MILU--ILU($r$), which is exactly the RILU recurrence~\eqref{eq:rilu}, and pose its planar
-$O(h^{-1})$ conjecture (p.~122, repeated on p.~123).
-Byungjoon Lee and Chohong Min~\cite{lee-min} restate that conjecture in \S3 after
-Definition~4 and prove the rectangular RILU bound in \S5, Theorem~2.
-They also pose the PMILU conjecture in dimensions two and three in \S4 after Definition~5.
-Theorem~\ref{thm:main} proves both planar bounds on every smooth domain and for every fixed $c>0$.
+Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} give the RILU recurrence
+\eqref{eq:rilu} as a mixture of modified and ordinary incomplete LU, which they call
+``MILU--ILU($r$)'' (Definition~2.3, page~120). Their planar $O(h^{-1})$ conjecture
+on page~122 asks for ``some moderate constant''; the discussion on page~123 considers
+``any constant'' $c>0$ independent of $h$.
+Byungjoon Lee and Chohong Min~\cite{lee-min} restate the page~122 conjecture in
+\S3 after Definition~4 (page~5) and prove the rectangular RILU bound in \S5,
+Theorem~2 (page~11). They call perturbed MILU ``PMILU'' in Definition~5 (page~5)
+and pose its conjecture in two and three dimensions in \S4 (page~6).
+Theorem~\ref{thm:main} proves both planar bounds on each fixed bounded connected smooth
+planar domain and for every fixed $c>0$.
 Hwang, Park, Lee, Hahn and Kang~\cite{hwang}, preprint \S2.1 and Proposition~2.5,
-prove localized condition-number bounds for SPD M-matrices with a positive self-loop
+prove localized condition-number bounds for symmetric positive definite M-matrices with a positive self-loop
 and leave Neumann conditions to future work in \S5; our $A$ is singular and the estimate
 concerns its positive spectrum.
 
-The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform
-lower spectral bound'' in IE-24, already give positive pivots and a uniform
-lower positive eigenvalue bound for each fixed $c>0$. We take the pivot recurrence and
-the weighted cut-cell Poincar\'e argument from those pages, and reproduce them below,
-including the geometric and interpolation details. The planar upper bound is the
-remaining assertion proved here.
+The catalog~\cite{catalog} records a partial result derived with artificial intelligence
+under ``Positive pivots and a uniform lower spectral bound'' in IE-24: on sufficiently
+fine grids the pivots are positive for $0<r<1$, and for $r=ch^2$ the smallest positive
+eigenvalue is bounded below uniformly in $h$ for each fixed $c>0$.
+We follow its pivot-positivity and weighted cut-cell Poincar\'e arguments, including
+the geometric and interpolation details. The planar upper bound is the remaining assertion proved here.
 
 \subsection{Matching IE-24}\label{sec:scope}
 The planar grid, lexicographic order, control cells and length fractions are exactly
@@ -143,40 +159,44 @@ generalized eigenvalue is zero. Our positive-spectrum convention therefore omits
 precisely the catalog's Neumann zero mode.
 
 Fix any $c>0$. Theorem~\ref{thm:main} gives $\kappa_+\le C^2h^{-1}$ for RILU.
-Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's mesh threshold, reduced
+Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's threshold for $h$, reduced
 so that $ch_\Omega^2<1$. All three constants are independent of $h$; the theorem in fact
 works for every fixed $c>0$, stronger than the requested existence.
 
 \section{The pivot recurrence and its grid hypotheses}\label{sec:algebra}
 First separate the finite ordered algebra from the geometry. Write $p\to q$ when
-$p<q$ and $w_{pq}>0$. A branch has two distinct forward neighbors, as in the page-one example.
+$p<q$ and $w_{pq}>0$. Call $q$ a child of $p$ if $p\to q$. A branch has at least two children and a sink has none.
+On page one the first vertex branches and the other two are sinks.
 
 \begin{lemma}[Pivot recurrence]\label{lem:pivot-recurrence}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{3pt}
 Let $N\ge2$ and let $w_{pq}=w_{qp}\ge0$ ($1\le p,q\le N$), with $w_{pp}=0$ and
 $a_p=\sum_qw_{pq}>0$. Put $s_p=\sum_{q>p}w_{pq}$, and use the fixed order $1<\cdots<N$.
-Consider either of the following recurrences, with $e_1=a_1$:
+Set $e_1=a_1$. For $p>1$ use either of the following recurrences:
 \begin{align*}
  e_p&=a_p-\sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}
        [w_{pq}+(1-r)(s_q-w_{pq})] &&\text{(RILU)},\\
  e_p&=(1+\varepsilon)a_p-\sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}s_q
-       &&\text{(PMILU)},\qquad p>1.
+       &&\text{(perturbed MILU)}.
 \end{align*}
-For PMILU assume $\varepsilon>0$. For RILU assume $0<r<1$ and the following condition:
+For perturbed MILU assume $\varepsilon>0$. For RILU assume $0<r<1$ and the following condition:
 for every $p$ with $s_p=0$, there are $m\ge1$, a path
 $q_0<q_1<\cdots<q_m=p$ with $w_{q_iq_{i+1}}>0$, and an index $v>q_0$ with
 $v\ne q_1$ and $w_{q_0v}>0$.
 
 The recurrence has a solution, and every solution has $e_p>0$ for all $p$.
-For this solution define
+Write $\one_{\{p>1\}}$ for the indicator of $p>1$. For any solution define
+the pivot slack, the slack fraction and the source term, respectively, by
 \[
  k_p=e_p-s_p,\qquad \lambda_p=k_p/e_p,\qquad
  \delta_p=\begin{cases}
  r\displaystyle\sum_{\substack{q<p\\w_{pq}>0}}
        \dfrac{w_{pq}(s_q-w_{pq})}{e_q},&\text{RILU},\\
- \varepsilon a_p\one_{\{p>1\}},&\text{PMILU}.
+ \varepsilon a_p\one_{\{p>1\}},&\text{perturbed MILU}.
  \end{cases}
 \]
-Then, for every $p$,
+At every vertex $p$, the slack transport identity and the slack fraction bounds are
 \begin{equation}\label{eq:transport2}
  k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad 0\le\lambda_p\le1.
 \end{equation}
@@ -190,7 +210,7 @@ its bracket as $s_q-r(s_q-w_{pq})$. This gives~\eqref{eq:transport2} without the
 on $\lambda_p$. Since $s_q\ge w_{pq}$ for $q<p$ and $\lambda_q\ge0$, it gives $k_p\ge0$.
 If $s_p>0$, then $e_p=s_p+k_p>0$.
 
-At a PMILU sink $p>1$, $k_p\ge\delta_p=\varepsilon a_p>0$.
+At a perturbed MILU sink $p>1$, $k_p\ge\delta_p=\varepsilon a_p>0$.
 At a RILU sink, take the path in the hypothesis. Since $s_{q_0}-w_{q_0q_1}>0$,
 the $q_0$ summand of $\delta_{q_1}$ is strictly positive. Thus $k_{q_1}>0$;
 for each following edge the term $w_{q_iq_{i+1}}k_{q_i}/e_{q_i}$ propagates strict
@@ -205,8 +225,10 @@ We now return to the planar cut-cell grid. Throughout
 Sections~\ref{sec:algebra}--\ref{sec:assembly}, $c>0$ is fixed and
 $r=\varepsilon=ch^2$ in the applicable scheme. Constants may depend on $c$ and $\Omega$,
 but never on $h$ or on the array; $\lesssim$ suppresses such a constant.
-Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}.
-For a three-cell unit-weight chain at $\varepsilon=1/2$, these are
+Use the pivot slack $k$, the slack fraction $\lambda$ and the source term $\delta$ from
+Lemma~\ref{lem:pivot-recurrence}. For the page-one RILU example at $r=1/2$, $s=(2,0,0)$ and
+$e=(2,1/4,1/4)$, so $k=\delta=(0,1/4,1/4)$ and $\lambda=(0,1,1)$. For the unit-weight chain
+under perturbed MILU at $\varepsilon=1/2$, the same arrays are
 $k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$.
 
 The next lemma supplies exactly the geometric hypotheses and bounds used below.
@@ -214,12 +236,12 @@ The next lemma supplies exactly the geometric hypotheses and bounds used below.
 For sufficiently small $h$, the positive-weight graph is connected and nontrivial,
 all $a_p>0$, and every sink has a branching ancestor as required by
 Lemma~\ref{lem:pivot-recurrence}. That lemma applies to both schemes, and $M$ is positive definite.
-Moreover, for $ch^2<1$,
+Write $d(p,\partial\Omega)$ for the distance to the boundary. On these grids, for $ch^2<1$,
 \begin{equation}\label{eq:pivotbounds}
  0\le\delta_p\le ch^2a_p,\qquad e_p\le(1+ch^2)a_p\le8,
  \qquad \delta_p\ge c_0h^2\quad\text{if }p\in\Omega, d(p,\partial\Omega)>6h,
 \end{equation}
-where one may take $c_0=c/4$ for RILU and $c_0=4c$ for PMILU.
+where one may take $c_0=c/4$ for RILU and $c_0=4c$ for perturbed MILU.
 \end{lemma}
 \begin{proof}
 The positive-weight graph is connected. An open ball around a point in $C_p\cap\Omega$
@@ -239,25 +261,28 @@ edges. It therefore has the path and extra neighbor required by Lemma~\ref{lem:p
 That lemma gives positive pivots. Positive diagonal $E$ makes~\eqref{eq:factor} positive definite.
 
 Since $s_q\le e_q$, the RILU formula gives $\delta_p\le ch^2\sum_{q\to p}w_{qp}$;
-the PMILU bound is immediate. The subtracted terms of both pivot formulas are nonnegative,
+the perturbed MILU bound is immediate. The subtracted terms of both pivot formulas are nonnegative,
 giving $e_p\le(1+ch^2)a_p\le8$. At depth $>6h$ both predecessors have two full forward
 edges, so each of the two RILU summands is at least $ch^2/8$.
-In PMILU such a cell has a retained negative-coordinate neighbor, so cannot be the first
+In perturbed MILU such a cell has a retained negative-coordinate neighbor, so cannot be the first
 vertex; thus $p>1$ and $a_p=4$. This proves~\eqref{eq:pivotbounds}.
 \end{proof}
 
-We next separate the forward error from the variance among children; tangency affects
+To see which part of the energy the factor controls, separate the forward error from the variance among children; tangency affects
 only the second term. For $s_p>0$ define
 \[
  \bar x_p=s_p^{-1}\sum_{p\to q}w_{pq}x_q,\qquad
- f_p=x_p-\bar x_p,\qquad
+ f_p(x)=x_p-\bar x_p,\qquad
  V_p(x)=\sum_{p\to q}w_{pq}(x_q-\bar x_p)^2.
 \]
 At a sink set $\bar x_p=V_p=0$ and $f_p=x_p$.
+When the array is fixed, write $f_p$ for $f_p(x)$.
 For two unit forward weights and child values $1,3$, the mean is $2$ and the variance
 is $2$; the forward error at value $x_p=2$ is zero.
-Put $\calN(x)=\sum_pa_px_p^2$ and $\calE(x)=\sum_ps_pf_p^2$.
-For that one cell $\calE$ contributes zero, whereas $\calN$ contributes $4a_p$.
+Put $\calN(x)=\sum_pa_px_p^2$ for the weighted mass and
+$\calE(x)=\sum_ps_pf_p^2$ for the forward error energy.
+For a full interior cell in this example, the contributions to $\calE$ and $\calN$
+are $2\cdot0^2=0$ and $4\cdot2^2=16$, respectively.
 
 \begin{lemma}[Energy identity]\label{lem:energy}
 For every real array,
@@ -325,7 +350,7 @@ The initial height above the graph at the horizontal center is $O(h)$: the cell 
 $\Omega$ and its diameter is $\sqrt2h$. If a point is vertically $s$ below a $K$-Lipschitz
 graph, every point on that graph is at distance at least $s/\sqrt{1+K^2}$.
 Indeed, if its horizontal separation is $r$, its vertical separation is at least
-$(s-Kr)_+$. The minimum of the squared-distance bound $r^2+(s-Kr)_+^2$ over $r\ge0$
+$(s-Kr)_+$, where $v_+=\max(v,0)$. The minimum of the squared-distance bound $r^2+(s-Kr)_+^2$ over $r\ge0$
 is $s^2/(1+K^2)$. For $K>0$, it occurs at $r=Ks/(1+K^2)$ in $0\le r\le s/K$;
 on the truncated range $r\ge s/K$, the expression is $r^2\ge s^2/K^2\ge s^2/(1+K^2)$.
 For $K=0$ the expression is $r^2+s^2$, minimized at $r=0$.
@@ -337,7 +362,8 @@ Finally, any start whose path uses a specified edge or endpoint is within $J$ gr
 of it. There are at most $(2J+3)^2$ such centers, up to the fixed chart choices.
 \end{proof}
 
-The path estimate gives the mass control used later.
+The paths transfer mass to deep cells. There the source term controls mass for localization,
+and interpolation controls mass after subtracting a constant for the lower spectral bound.
 \begin{lemma}[Mass and Poincar\'e]\label{lem:mass}
 Uniformly for small $h$,
 \begin{equation}\label{eq:mass}
@@ -362,15 +388,19 @@ $c_0^{-1}h^{-2}\calM(x)$, proving the first assertion.
 
 For the second, set $\Omega_{3h}=\{z\in\Omega:d(z,\partial\Omega)>3h\}$ and bilinearly
 interpolate the nodal values on every grid square meeting this offset, obtaining $u$.
+For illustration, in the unit disk at $h=1/10$ the offset is the disk of radius
+$1-3/10=7/10$. On a square with corner values $0,1,1,2$, the interpolant's value
+at the center is $(0+1+1+2)/4=1$.
 Neighboring interpolants have the same linear trace on their shared edge, so this
 piecewise polynomial is an $H^1$ function on the offset.
 Every such square and every control cell at one of its four vertices lies in $\Omega$:
 their points are at most $\sqrt2h+\sqrt2h/2=3\sqrt2h/2<3h$ from some point of the
 square in the offset.
 Consequently all relevant grid edges have weight one. If the two horizontal edge
-differences on a square are $a,b$, direct integration gives
+differences on a square are $a,b$, and $t$ is the fraction of the height above its
+bottom edge, direct integration gives
 \[
- \int_{\text{square}}|\partial_1u|^2=(a^2+ab+b^2)/3
+ \int_{\text{square}}|\partial_1u|^2=\int_0^1((1-t)a+tb)^2\,dt=(a^2+ab+b^2)/3
        \le(a^2+b^2)/2,
 \]
 and the same formula holds vertically. Each edge belongs to at most two squares, so
@@ -411,14 +441,15 @@ $\calA(x-b\one)=\calA(x)$. This gives the second assertion of~\eqref{eq:mass}.
 \begin{proof}[Lower spectral bound in Theorem~\ref{thm:main}]
 For $x^TM\one=0$, positive definiteness gives
 $\calM(x-b\one)=\calM(x)+b^2\calM(\one)\ge\calM(x)$.
-Choose $b$ by~\eqref{eq:mass} and apply~\eqref{eq:Menergy}:
+Choose the minimizing $b$ in~\eqref{eq:mass}, and write $C_\Omega$ for the constant
+in its second inequality. Apply~\eqref{eq:Menergy}:
 \[
  \calM(x)\le\calA(x)+ch^2\calN(x-b\one)\le(1+cC_\Omega)\calA(x).
 \]
 Under $y=M^{1/2}x$, the zero mode is $M^{1/2}\one$; Euclidean orthogonality to that mode
-is exactly $x^TM\one=0$. The positive generalized spectrum is therefore the Rayleigh
-spectrum on this $M$-orthogonal complement of constants.
-Thus $\lambda_{\min,+}\ge(1+cC_\Omega)^{-1}$. This reproduces the catalog's lower bound;
+is exactly $x^TM\one=0$. Thus $\lambda_{\min,+}$ is the minimum of $\calA(x)/\calM(x)$ over nonzero $x$
+with $x^TM\one=0$.
+Hence $\lambda_{\min,+}\ge(1+cC_\Omega)^{-1}$. This reproduces the catalog's lower bound;
 the remaining planar task is an upper bound valid for every array.
 \end{proof}
 
@@ -434,7 +465,7 @@ $3/4\le g'\le5/4$. Exchanging axes preserves both forward grid directions; no re
 of the ordering is made in this part of the proof. This is only a renaming of coordinates
 in the local geometry: we keep the original total order, pivot values, and distinguished
 first vertex. Every face edge still points from its negative to its positive coordinate
-endpoint after the renaming. We do not recompute PMILU in a different total order.
+endpoint after the renaming. We do not recompute perturbed MILU in a different total order.
 
 For each point take nested open neighborhoods $U\Subset V\Subset W$ of the indicated
 type, with graph rectangles when needed. Add interior neighborhoods and use compactness
@@ -451,7 +482,8 @@ paths, then stay in their larger charts. This supplies the cover margins used be
 
 For example, on a disk the diagonal direction $(1,1)$ points inward on one arc,
 outward on the opposite arc, and is tangent at two points; the cover also includes
-interior disks. Write $X=\phi x$ for one localized array.
+interior disks. For one cutoff $\phi$, write $\phi_p=\phi(p)$ and $X_p=\phi_px_p$.
+Thus $\phi_p=1/2$ takes $x_p=4$ to $X_p=2$.
 
 The factor formula is useful because a smooth cutoff has a small commutator.
 \begin{lemma}[Localization]\label{lem:local}
@@ -485,8 +517,8 @@ On an interior or inflow patch,
 \end{equation}
 \end{lemma}
 \begin{proof}
-For a cell with $X_p\ne0$, the incoming total face weight is at most the outgoing
-total: $a_p-s_p\le s_p$. In the interior both are $2$.
+For a cell with $X_p\ne0$, the sum of the incoming face weights is at most the sum
+of the forward face weights: $a_p-s_p\le s_p$. In the interior both are $2$.
 For inflow, follow lines parallel to $(1,1)$ from a backward face segment in $\Omega$.
 A first outward crossing of the boundary in the cell would have nonnegative dot product
 with the outward normal, contrary to $n_1+n_2<0$. The line therefore reaches a forward
@@ -496,23 +528,25 @@ grid corners of length zero: all coordinate faces have the same projection facto
 $1/\sqrt2$. Away from corners a diagonal line enters a square once and exits once;
 the incoming left and bottom portions have disjoint projections. Thus $2s_p\ge a_p$.
 
-Let $S=\sum_pX_p\sum_{p\to q}w_{pq}(X_p-X_q)=\sum_ps_pX_pf_p$.
+Let $S=\sum_pX_p\sum_{p\to q}w_{pq}(X_p-X_q)=\sum_ps_pX_pf_p(X)$.
+With unit-weight children of values $1,3$ and parent value $3$, that parent contributes
+$2\cdot3(3-2)=6$ to $S$.
 Expansion and edge reindexing give
 \[
  2S-\calA(X)=\sum_{p\to q}w_{pq}(X_p^2-X_q^2)
  =\sum_p\bigl(s_p-(a_p-s_p)\bigr)X_p^2\ge0.
 \]
-Finally $|S|\le(\sum_ps_pX_p^2)^{1/2}(\sum_ps_pf_p^2)^{1/2}
+Finally $|S|\le(\sum_ps_pX_p^2)^{1/2}(\sum_ps_pf_p(X)^2)^{1/2}
 \le\sqrt{\calN(X)\calM(X)}$ by~\eqref{eq:Menergy}.
 \end{proof}
 
-\section{Outflow: slack from a backward path}\label{sec:outflow}
+\section{Outflow: a bound on the slack fraction}\label{sec:outflow}
 At outflow we instead prove $\lambda_p\gtrsim h$ wherever a forward variance of $X$
 can be nonzero. These vertices lie in the support and its immediate grid neighborhood.
 The cover margins of Section~\ref{sec:localize} apply to this entire set.
 
-The first step produces slack at centers with a fixed number of mesh widths of depth.
-\begin{lemma}[Outflow slack]\label{lem:outflow}
+The first step bounds the slack fraction below at centers with a fixed number of grid widths of depth.
+\begin{lemma}[Slack fraction at outflow]\label{lem:outflow}
 On an outflow patch and its required neighboring vertices, $\lambda_p\ge c_1h$ for
 small $h$. Consequently $\calA(X)\lesssim h^{-1}\calM(X)$ there.
 \end{lemma}
@@ -523,14 +557,14 @@ $-\partial_1d-\partial_2d\ge\eta/2$ throughout it. Choose a Lipschitz cutoff
 $0\le\xi\le1$ supported in this chart and equal to one on a fixed neighborhood of
 the target vertices and their short inward paths. For all grid vertices set
 \[
- b_p=\gamma h\xi(p)\,[1-\exp\{-\beta(d(p)/h-6)\}]_+,
+ b_p=\gamma h\xi(p)\,[1-\exp\{-\beta(d(p)/h-6)\}]_+,\qquad \beta,\gamma>0,
 \]
 and zero outside the cutoff support. For example, at $d=7h$ and $\xi=1$,
 $b_p=\gamma h(1-e^{-\beta})$. We prove $\lambda_p\ge b_p$ by induction in the ordering.
 The first vertex cannot be deep, so its barrier value is zero.
 
 If $b_p>0$, then $d(p)>6h$, both predecessors have unit weights and $s_p=2$.
-For a uniformly chosen predecessor $q=p-he_i$, put $Z=(d(q)-d(p))/h$.
+Let $e_i$ here denote the $i$th coordinate vector. For a uniformly chosen predecessor $q=p-he_i$, put $Z=(d(q)-d(p))/h$.
 The signed distance is $1$-Lipschitz, so $|Z|\le1$; Taylor expansion, with a bounded
 Hessian on the fixed chart, gives
 \[
@@ -570,8 +604,8 @@ The proof of Lemma~\ref{lem:paths}, with depth $7h$ in place of $6h$, gives from
 shallow target $p_0$ a path $p_0,p_1,\ldots,p_J$ of bounded length, with
 $p_{i+1}\to p_i$, $d(p_J)>7h$, and
 $w_{p_{i+1}p_i}\ge\alpha a_{p_i}$. The latter inequality holds at each receiving cell:
-its inward face dominates its own row sum by the same side-face argument, not merely
-the row sum at $p_0$. Apply that face bound with $p_i$ as starting cell at each step;
+the same side-face argument bounds its inward face weight below by $\alpha$ times
+its own sum of the face weights $a_{p_i}$. Apply that face bound with $p_i$ as starting cell at each step;
 the same $\alpha$ works throughout the chart. All centers stay where $\xi=1$, by the fixed margins.
 Using $e_{p_i}\le2a_{p_i}$ in~\eqref{eq:transport2} gives
 \[
@@ -586,9 +620,9 @@ $\calA(X)\le\max(1,(c_1h)^{-1})\calM(X)$.
 \end{proof}
 
 \section{Tangency: removing thin cells}\label{sec:tangent}
-Only the tangent patches remain. Their nearly diagonal boundary leaves pivot slack
-too small for the outflow estimate. We will control the variance by a difference
-estimate from one grid diagonal to the next.
+Only the tangent patches remain. Near tangency the outflow argument gives no uniform
+lower bound of order $h$ on the slack fraction. Instead we control the variance by
+comparing successive grid diagonals.
 
 Use grid units in one such chart: centers are $(i,j)\in\mathbb Z^2$ and the domain is
 $y<g(x)$, with $3/4\le g'\le5/4$. Take a closed horizontal interval strictly inside
@@ -621,7 +655,8 @@ Replace its value by that of its right neighbor:
  Y_p=\begin{cases}X_{p+e_1},&s_p<1/2,\\X_p,&s_p\ge1/2,\end{cases}
  \qquad Z=X-Y,\qquad F_p=Y_p-\bar Y_p.
 \]
-For the example, $Y_p$ equals the sole forward child's value, so $F_p=0$.
+For the thin cell above, take $X_p=5$ and right neighbor value $2$. The neighbor is
+unchanged, as the proof below shows, so $Y_p=2$, $Z_p=5-2=3$ and $F_p=2-2=0$.
 Both arrays have finite support.
 
 This replacement pays only the weighted error at thin cells and makes the new residual unweighted.
@@ -669,7 +704,8 @@ It is characterized by
 The left side increases between $7/4$ and $9/4$ per index and tends to both infinities,
 so $j_t$ exists and $j_{t+1}\in\{j_t,j_t+1\}$.
 The top's right endpoint is $(i+1/2,t-i+1/2)$, so strict inequality at that endpoint
-means positive top length; equality gives length zero. This also handles a graph through a grid corner.
+means positive top length; equality gives length zero. For example, $g(x)=x$ makes the test $2i>t$, so $j_0=j_1=1$ and $j_2=2$.
+Equality at a grid corner still gives zero top length.
 If the index advances, the new top face is full: its left endpoint is the previous
 top's right endpoint at the same height and is strictly inside the subgraph.
 
@@ -686,7 +722,7 @@ Thus the entire top at $i$ lies inside, and so does its right face: both forward
 are one. At $j$ the right weight is one and the top weight is in $(0,1]$; before $j$
 the top weight is zero. This proves all three cases of~\eqref{eq:prob}.
 For example, with a full right face and a half top face, $a=2/3$.
-Here unadorned $a$ is a branching probability; $a_p$ continues to denote a row sum.
+Here unadorned $a$ is a branching probability; $a_p$ still denotes the sum of the face weights.
 
 Write $Y_{t,i}$ and $F_{t,i}$ for the level arrays, and define the transverse differences
 \[
@@ -695,7 +731,8 @@ Write $Y_{t,i}$ and $F_{t,i}$ for the level arrays, and define the transverse di
 Both cells exist: they are the children of a branching cell on the preceding level.
 For child values $1,3$ this difference is $2$ and their unit-weight parent variance is
 $z_{t,i}^2/2=2$. In general each forward variance is
-$w_Rw_T/(w_R+w_T)$ times the squared child difference, with coefficient at most one.
+$w_Rw_T/(w_R+w_T)$ times the squared child difference, where $w_R,w_T$ are the
+right and top face weights. The coefficient is at most one.
 
 The right child has index $i+1$ on the next level, and the top child has index $i$.
 The forward equation is $Y_{t,i}=p_iY_{t+1,i+1}+(1-p_i)Y_{t+1,i}+F_{t,i}$.
@@ -713,7 +750,8 @@ and to $1$ otherwise, and later column sums are $1$; the exceptional row sums ar
 $a$ and $3/2-a$, both at most $1$.
 Define $D_t=\|z_{t+1}\|^2-\|R_tz_{t+1}\|^2$ using Euclidean norms.
 For an interior row with equal probabilities, its averaging loss is
-$(z_i-z_{i+1})^2/4$.
+$(z_i-z_{i+1})^2/4$. For example, take $l=j$, $a=1/2$ and $z=(2,0,\ldots)$.
+Then $R_tz=(1,0,\ldots)$ and $D_t=4-1=3$.
 
 We now show that this loss also controls the boundary term in summation by parts.
 \begin{lemma}[Loss and boundary term]\label{lem:loss}
@@ -807,7 +845,7 @@ Every localized estimate now has the form
  \calA(X)\lesssim h^{-1}\calM(X)+h\calN(X).
 \]
 For inflow and interior this follows from~\eqref{eq:inflow} and
-$2\sqrt{NM}\le hN+h^{-1}M$; for outflow and tangency the mass term may simply be added.
+$2\sqrt{\calN(X)\calM(X)}\le h\calN(X)+h^{-1}\calM(X)$; for outflow and tangency the mass term may simply be added.
 Because $x=\sum_\nu\phi_\nu x$, edgewise Cauchy--Schwarz for the fixed number of cutoffs gives
 $\calA(x)\lesssim\sum_\nu\calA(\phi_\nu x)$.
 Apply localization and the mass bound:
@@ -822,16 +860,17 @@ Together with Section~\ref{sec:mass} this proves Theorem~\ref{thm:main}.
 
 \section{What the proof leaves open}\label{sec:open}
 The planar argument gives an upper bound, not a sharp growth law for any particular
-domain; it does not prove that the order $h^{-1}$ is attained. Determining that growth
-and its dependence on the domain and elimination ordering remains open.
+domain; it does not prove that the order $h^{-1}$ is attained. The proof leaves that growth rate
+and its dependence on the domain and elimination ordering undetermined.
 The tangent-patch estimate uses a single transverse difference sequence; this paper
 makes no claim about spatial RILU.
 
 \section*{AI disclosure}
 
-GPT 6.3 Astra constructs the proof. GPT~6.1 Sol writes the paper and formalizes its pivot lemma in Lean. Claude
-Opus~5.5 checks it line by line. The author directs the research, verification and exposition. The proof has not been
-examined in depth by human experts; the novelty of its ideas has not been established.
+GPT 6.3 Astra constructs the proof. Claude Opus~5.5 checks the proof line by line in a combined preprint, then its
+split into this paper and its companion, and their revision. GPT~6.1 Sol writes this paper and formalizes its pivot
+lemma in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth
+by human experts; the novelty of its ideas has not been established.
 
 \bibliographystyle{amsplain}
 \begingroup

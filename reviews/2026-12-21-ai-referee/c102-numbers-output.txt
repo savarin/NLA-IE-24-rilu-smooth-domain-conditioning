@@ -1,0 +1,6 @@
+e = [Fraction(1, 1), Fraction(2, 1), Fraction(1, 1)]  s = [1, 1, 0]
+F17: (E+L0^T)1 = [Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)] | e - s = [Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)] | ok
+F17: M(1) = sum (e_p - s_p)^2 / e_p = 3/2 | ok
+F16: E^-1 (E+L0^T) 1 = [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] | lambda = [Fraction(0, 1), Fraction(1, 2), Fraction(1, 1)] | ok
+F16: (E+L0) lambda = [Fraction(0, 1), Fraction(1, 1), Fraction(1, 2)] | paper's terms (0, 2*1/2, 1-1/2) = [0, Fraction(1, 1), Fraction(1, 2)] | delta = [Fraction(0, 1), Fraction(1, 1), Fraction(1, 2)] | ok
+F16: row sums of M from the full matrix = [Fraction(0, 1), Fraction(1, 1), Fraction(1, 2)] | ok
