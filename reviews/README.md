@@ -21,15 +21,16 @@ everything the combined preprint's pivot lemma gave, and that `lean/Challenge.le
 scripts and their outputs are in [2026-12-21-ai-referee/](2026-12-21-ai-referee/); the numerical runs, which include
 RILU on a disk and an ellipse down to h = 1/2048, are supporting evidence only. No human has reviewed the proof.
 
-Every revision it read is kept byte for byte in [revisions/](revisions/): the first revision at the top level,
-the second in `fixes-1/`, and the two split papers in `split-1/`, with the author's frozen sources in
-`split-1/frozen/`, except files identical to ones now in `paper/`: the first revision's `refs.bib`, and the
-split's `refs.bib`, `style.sty` and figure of this paper and `style.sty` of the IE-25 paper. The report's first table names the first revision by the paths it had when read
-(`paper/preprint.tex` and so on); the copies are those files. `IE-24.tex` and `IE-25.tex` are the earlier proofs the
-preprint was written from, by GPT 6.3 Astra; the report notes that the files themselves do not name their writer. The author's
-logs (`changes.md` in each folder) name the folders they were written in: `second-pass/proofs/` held those two
-proofs, and `../ie2425-sources/` held the Lee–Min authors' copy listed below. The logs call their writer "Codex
-(GPT-6)"; it is GPT 6.1 Sol. The report and every kept file are unchanged.
+Every revision it read is kept byte for byte in [revisions/](revisions/): the first revision at the top level, the
+second in `fixes-1/`, and the two split papers in `split-1/`, with the author's frozen sources in `split-1/frozen/`,
+except files identical to ones now in `paper/`: the first revision's `refs.bib`, and the split's `refs.bib`,
+`style.sty` and figure of this paper and `style.sty` of the IE-25 paper. The report's first table names the first
+revision by the paths it had when read (`paper/preprint.tex` and so on); the copies are those files. `IE-24.tex` and
+`IE-25.tex` are the earlier proofs the preprint was written from, by GPT 6.3 Astra; the report notes that the files
+themselves do not name their writer. The author's logs (`changes.md` in each folder) name the folders they were
+written in: `second-pass/proofs/` held those two proofs, and `../ie2425-sources/` held the Lee–Min authors' copy
+listed below. The logs call their writer "Codex (GPT-6)"; it is GPT 6.1 Sol. The report and every kept file are
+unchanged.
 
 ## What changed since the last audit
 
