@@ -1,0 +1,111 @@
+[    0.0s] numpy 2.5.1 scipy 1.18.1
+[    0.0s] C17 random test (max of z_j^2 / D_t; the paper claims <= 4 for the two used cases):
+[    2.5s]   l=j                          1.5675
+[    2.5s]   l=j-1                        3.0602
+[    2.5s]   l=j-1,a!=1/2 (not used)      174.2335
+[    2.5s] PLANE: columns = domain scheme c 1/h N min_e min_k lmax lmin+ kappa+ kappa+*h lmax*h
+[    2.5s] disk    RILU  c=0.1   1/h=   8 N=    234 comp=1 min_e=3.133e-02 min_k=0.00e+00 lmax=6.3198e+01 lmin+=0.9741 kappa+=6.4881e+01 kappa*h=8.1101 lmax*h=7.8997
+[    2.5s] disk    RILU  c=1     1/h=   8 N=    234 comp=1 min_e=6.387e-02 min_k=0.00e+00 lmax=1.0040e+01 lmin+=0.7941 kappa+=1.2642e+01 kappa*h=1.5803 lmax*h=1.2550
+[    2.6s] disk    RILU  c=10    1/h=   8 N=    234 comp=1 min_e=8.481e-02 min_k=0.00e+00 lmax=2.9811e+00 lmin+=0.3012 kappa+=9.8966e+00 kappa*h=1.2371 lmax*h=0.3726
+[    2.6s] disk    PMILU c=0.1   1/h=   8 N=    234 comp=1 min_e=6.146e-02 min_k=0.00e+00 lmax=1.8839e+01 lmin+=0.8976 kappa+=2.0987e+01 kappa*h=2.6234 lmax*h=2.3549
+[    2.6s] disk    PMILU c=1     1/h=   8 N=    234 comp=1 min_e=7.314e-02 min_k=0.00e+00 lmax=4.4418e+00 lmin+=0.4614 kappa+=9.6273e+00 kappa*h=1.2034 lmax*h=0.5552
+[    2.6s] disk    PMILU c=10    1/h=   8 N=    234 comp=1 min_e=1.163e-01 min_k=0.00e+00 lmax=1.4128e+00 lmin+=0.0778 kappa+=1.8157e+01 kappa*h=2.2696 lmax*h=0.1766
+[    2.6s] disk    RILU  c=0.1   1/h=  16 N=    866 comp=1 min_e=1.672e-02 min_k=0.00e+00 lmax=1.2779e+02 lmin+=0.9735 kappa+=1.3127e+02 kappa*h=8.2045 lmax*h=7.9870
+[    2.6s] disk    RILU  c=1     1/h=  16 N=    866 comp=1 min_e=2.238e-02 min_k=0.00e+00 lmax=2.0718e+01 lmin+=0.7874 kappa+=2.6312e+01 kappa*h=1.6445 lmax*h=1.2949
+[    2.6s]    identities: {'Menergy slack (>=0)': np.float64(0.2432438503846438)}
+[    2.6s] disk    RILU  c=10    1/h=  16 N=    866 comp=1 min_e=2.238e-02 min_k=0.00e+00 lmax=6.1451e+00 lmin+=0.2800 kappa+=2.1947e+01 kappa*h=1.3717 lmax*h=0.3841
+[    2.6s] disk    PMILU c=0.1   1/h=  16 N=    866 comp=1 min_e=2.238e-02 min_k=0.00e+00 lmax=3.8653e+01 lmin+=0.8984 kappa+=4.3024e+01 kappa*h=2.6890 lmax*h=2.4158
+[    2.6s] disk    PMILU c=1     1/h=  16 N=    866 comp=1 min_e=2.238e-02 min_k=0.00e+00 lmax=9.6413e+00 lmin+=0.4636 kappa+=2.0799e+01 kappa*h=1.2999 lmax*h=0.6026
+[    2.6s]    identities: {'M1-delta': np.float64(4.996003610813204e-16), 'killed-mass': np.float64(1.4152667968997723e-16), 'Menergy slack (>=0)': np.float64(0.22943629505965077)}
+[    2.6s] disk    PMILU c=10    1/h=  16 N=    866 comp=1 min_e=2.238e-02 min_k=0.00e+00 lmax=2.9609e+00 lmin+=0.0783 kappa+=3.7794e+01 kappa*h=2.3621 lmax*h=0.1851
+[    2.6s] disk    RILU  c=0.1   1/h=  32 N=   3342 comp=1 min_e=7.834e-03 min_k=0.00e+00 lmax=2.6311e+02 lmin+=0.9730 kappa+=2.7041e+02 kappa*h=8.4502 lmax*h=8.2221
+[    2.7s] disk    RILU  c=1     1/h=  32 N=   3342 comp=1 min_e=2.777e-02 min_k=0.00e+00 lmax=4.3768e+01 lmin+=0.7826 kappa+=5.5926e+01 kappa*h=1.7477 lmax*h=1.3678
+[    2.7s] disk    RILU  c=10    1/h=  32 N=   3342 comp=1 min_e=3.433e-02 min_k=0.00e+00 lmax=1.2672e+01 lmin+=0.2674 kappa+=4.7391e+01 kappa*h=1.4810 lmax*h=0.3960
+[    2.7s] disk    PMILU c=0.1   1/h=  32 N=   3342 comp=1 min_e=2.263e-02 min_k=0.00e+00 lmax=8.0247e+01 lmin+=0.8984 kappa+=8.9322e+01 kappa*h=2.7913 lmax*h=2.5077
+[    2.7s] disk    PMILU c=1     1/h=  32 N=   3342 comp=1 min_e=3.411e-02 min_k=0.00e+00 lmax=2.0295e+01 lmin+=0.4636 kappa+=4.3775e+01 kappa*h=1.3680 lmax*h=0.6342
+[    2.7s] disk    PMILU c=10    1/h=  32 N=   3342 comp=1 min_e=3.534e-02 min_k=0.00e+00 lmax=6.0773e+00 lmin+=0.0783 kappa+=7.7586e+01 kappa*h=2.4246 lmax*h=0.1899
+[    2.9s] disk    RILU  c=0.1   1/h=  64 N=  13129 comp=1 min_e=2.187e-03 min_k=0.00e+00 lmax=5.5896e+02 lmin+=0.9728 kappa+=5.7460e+02 kappa*h=8.9781 lmax*h=8.7338
+[    3.0s] disk    RILU  c=1     1/h=  64 N=  13129 comp=1 min_e=3.692e-03 min_k=0.00e+00 lmax=8.8817e+01 lmin+=0.7804 kappa+=1.1381e+02 kappa*h=1.7782 lmax*h=1.3878
+[    3.0s] disk    RILU  c=10    1/h=  64 N=  13129 comp=1 min_e=4.664e-03 min_k=0.00e+00 lmax=2.6009e+01 lmin+=0.2612 kappa+=9.9581e+01 kappa*h=1.5560 lmax*h=0.4064
+[    3.1s] disk    PMILU c=0.1   1/h=  64 N=  13129 comp=1 min_e=3.239e-03 min_k=0.00e+00 lmax=1.6700e+02 lmin+=0.8984 kappa+=1.8588e+02 kappa*h=2.9044 lmax*h=2.6093
+[    3.2s] disk    PMILU c=1     1/h=  64 N=  13129 comp=1 min_e=4.249e-03 min_k=0.00e+00 lmax=4.1646e+01 lmin+=0.4636 kappa+=8.9824e+01 kappa*h=1.4035 lmax*h=0.6507
+[    3.3s] disk    PMILU c=10    1/h=  64 N=  13129 comp=1 min_e=5.485e-03 min_k=0.00e+00 lmax=1.2703e+01 lmin+=0.0783 kappa+=1.6218e+02 kappa*h=2.5341 lmax*h=0.1985
+[    4.0s] disk    RILU  c=0.1   1/h= 128 N=  51981 comp=1 min_e=1.625e-03 min_k=0.00e+00 lmax=1.2105e+03 lmin+=0.9727 kappa+=1.2445e+03 kappa*h=9.7224 lmax*h=9.4571
+[    4.4s] disk    RILU  c=1     1/h= 128 N=  51981 comp=1 min_e=1.966e-03 min_k=0.00e+00 lmax=1.8741e+02 lmin+=0.7795 kappa+=2.4042e+02 kappa*h=1.8783 lmax*h=1.4641
+[    4.8s] disk    RILU  c=10    1/h= 128 N=  51981 comp=1 min_e=1.966e-03 min_k=0.00e+00 lmax=5.4789e+01 lmin+=0.2582 kappa+=2.1216e+02 kappa*h=1.6575 lmax*h=0.4280
+[    5.3s] disk    PMILU c=0.1   1/h= 128 N=  51981 comp=1 min_e=1.966e-03 min_k=0.00e+00 lmax=3.6024e+02 lmin+=0.8984 kappa+=4.0096e+02 kappa*h=3.1325 lmax*h=2.8144
+[    5.7s] disk    PMILU c=1     1/h= 128 N=  51981 comp=1 min_e=1.966e-03 min_k=0.00e+00 lmax=8.6974e+01 lmin+=0.4638 kappa+=1.8754e+02 kappa*h=1.4652 lmax*h=0.6795
+[    6.0s] disk    PMILU c=10    1/h= 128 N=  51981 comp=1 min_e=1.967e-03 min_k=0.00e+00 lmax=2.6975e+01 lmin+=0.0784 kappa+=3.4429e+02 kappa*h=2.6898 lmax*h=0.2107
+[    9.6s] disk    RILU  c=0.1   1/h= 256 N= 206893 comp=1 min_e=6.196e-04 min_k=0.00e+00 lmax=2.4421e+03 lmin+=0.9727 kappa+=2.5107e+03 kappa*h=9.8073 lmax*h=9.5393
+[   11.9s] disk    RILU  c=1     1/h= 256 N= 206893 comp=1 min_e=1.284e-03 min_k=0.00e+00 lmax=3.7677e+02 lmin+=0.7791 kappa+=4.8362e+02 kappa*h=1.8891 lmax*h=1.4718
+[   13.8s] disk    RILU  c=10    1/h= 256 N= 206893 comp=1 min_e=1.628e-03 min_k=0.00e+00 lmax=1.1355e+02 lmin+=0.2568 kappa+=4.4221e+02 kappa*h=1.7274 lmax*h=0.4436
+[   16.6s] disk    PMILU c=0.1   1/h= 256 N= 206893 comp=1 min_e=1.073e-03 min_k=0.00e+00 lmax=7.2828e+02 lmin+=0.8984 kappa+=8.1059e+02 kappa*h=3.1664 lmax*h=2.8448
+[   18.9s] disk    PMILU c=1     1/h= 256 N= 206893 comp=1 min_e=1.503e-03 min_k=0.00e+00 lmax=1.7980e+02 lmin+=0.4638 kappa+=3.8765e+02 kappa*h=1.5143 lmax*h=0.7023
+[   20.8s] disk    PMILU c=10    1/h= 256 N= 206893 comp=1 min_e=1.831e-03 min_k=0.00e+00 lmax=5.6689e+01 lmin+=0.0784 kappa+=7.2342e+02 kappa*h=2.8259 lmax*h=0.2214
+[   23.8s] disk    RILU  c=0.1   1/h= 512 N= 825607 comp=1 min_e=7.830e-05 min_k=0.00e+00 lmax=5.0037e+03 lmin+=nan kappa+=nan kappa*h=nan lmax*h=9.7729
+[   27.5s] disk    RILU  c=1     1/h= 512 N= 825607 comp=1 min_e=8.000e-05 min_k=0.00e+00 lmax=7.5933e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=1.4831
+[   31.2s] disk    RILU  c=10    1/h= 512 N= 825607 comp=1 min_e=8.387e-05 min_k=0.00e+00 lmax=2.2675e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.4429
+[   34.4s] disk    PMILU c=0.1   1/h= 512 N= 825607 comp=1 min_e=7.902e-05 min_k=0.00e+00 lmax=1.4780e+03 lmin+=nan kappa+=nan kappa*h=nan lmax*h=2.8868
+[   38.7s] disk    PMILU c=1     1/h= 512 N= 825607 comp=1 min_e=8.227e-05 min_k=0.00e+00 lmax=3.5902e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.7012
+[   41.9s] disk    PMILU c=10    1/h= 512 N= 825607 comp=1 min_e=8.653e-05 min_k=0.00e+00 lmax=1.1325e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.2212
+[   41.9s] ellipse RILU  c=0.1   1/h=   8 N=    135 comp=1 min_e=2.887e-02 min_k=0.00e+00 lmax=6.8497e+01 lmin+=0.9768 kappa+=7.0123e+01 kappa*h=8.7654 lmax*h=8.5621
+[   41.9s] ellipse RILU  c=1     1/h=   8 N=    135 comp=1 min_e=1.403e-01 min_k=0.00e+00 lmax=1.0279e+01 lmin+=0.8113 kappa+=1.2670e+01 kappa*h=1.5838 lmax*h=1.2849
+[   41.9s] ellipse RILU  c=10    1/h=   8 N=    135 comp=1 min_e=2.501e-01 min_k=0.00e+00 lmax=2.8420e+00 lmin+=0.3177 kappa+=8.9460e+00 kappa*h=1.1182 lmax*h=0.3552
+[   41.9s] ellipse PMILU c=0.1   1/h=   8 N=    135 comp=1 min_e=8.800e-02 min_k=0.00e+00 lmax=1.9099e+01 lmin+=0.9074 kappa+=2.1047e+01 kappa*h=2.6309 lmax*h=2.3874
+[   41.9s] ellipse PMILU c=1     1/h=   8 N=    135 comp=1 min_e=2.088e-01 min_k=0.00e+00 lmax=4.2259e+00 lmin+=0.4825 kappa+=8.7583e+00 kappa*h=1.0948 lmax*h=0.5282
+[   41.9s] ellipse PMILU c=10    1/h=   8 N=    135 comp=1 min_e=3.783e-01 min_k=0.00e+00 lmax=1.3514e+00 lmin+=0.0813 kappa+=1.6613e+01 kappa*h=2.0767 lmax*h=0.1689
+[   41.9s] ellipse RILU  c=0.1   1/h=  16 N=    489 comp=1 min_e=1.459e-02 min_k=0.00e+00 lmax=1.4082e+02 lmin+=0.9765 kappa+=1.4422e+02 kappa*h=9.0135 lmax*h=8.8013
+[   41.9s] ellipse RILU  c=1     1/h=  16 N=    489 comp=1 min_e=4.580e-02 min_k=0.00e+00 lmax=1.9725e+01 lmin+=0.8059 kappa+=2.4474e+01 kappa*h=1.5296 lmax*h=1.2328
+[   41.9s]    identities: {'Menergy slack (>=0)': np.float64(0.20240655578423056)}
+[   41.9s] ellipse RILU  c=10    1/h=  16 N=    489 comp=1 min_e=5.786e-02 min_k=0.00e+00 lmax=5.5705e+00 lmin+=0.2967 kappa+=1.8776e+01 kappa*h=1.1735 lmax*h=0.3482
+[   41.9s] ellipse PMILU c=0.1   1/h=  16 N=    489 comp=1 min_e=4.392e-02 min_k=0.00e+00 lmax=3.9201e+01 lmin+=0.9076 kappa+=4.3192e+01 kappa*h=2.6995 lmax*h=2.4501
+[   42.0s] ellipse PMILU c=1     1/h=  16 N=    489 comp=1 min_e=5.209e-02 min_k=0.00e+00 lmax=8.5859e+00 lmin+=0.4834 kappa+=1.7761e+01 kappa*h=1.1100 lmax*h=0.5366
+[   42.0s]    identities: {'M1-delta': np.float64(6.92154666914746e-16), 'killed-mass': np.float64(9.022729035620492e-16), 'Menergy slack (>=0)': np.float64(0.19059942050385356)}
+[   42.0s] ellipse PMILU c=10    1/h=  16 N=    489 comp=1 min_e=7.249e-02 min_k=0.00e+00 lmax=2.6714e+00 lmin+=0.0815 kappa+=3.2775e+01 kappa*h=2.0484 lmax*h=0.1670
+[   42.0s] ellipse RILU  c=0.1   1/h=  32 N=   1873 comp=1 min_e=7.954e-03 min_k=0.00e+00 lmax=3.1397e+02 lmin+=0.9757 kappa+=3.2177e+02 kappa*h=10.0554 lmax*h=9.8114
+[   42.0s] ellipse RILU  c=1     1/h=  32 N=   1873 comp=1 min_e=9.673e-03 min_k=0.00e+00 lmax=4.4569e+01 lmin+=0.7995 kappa+=5.5746e+01 kappa*h=1.7421 lmax*h=1.3928
+[   42.0s] ellipse RILU  c=10    1/h=  32 N=   1873 comp=1 min_e=9.673e-03 min_k=0.00e+00 lmax=1.2076e+01 lmin+=0.2807 kappa+=4.3017e+01 kappa*h=1.3443 lmax*h=0.3774
+[   42.0s] ellipse PMILU c=0.1   1/h=  32 N=   1873 comp=1 min_e=9.674e-03 min_k=0.00e+00 lmax=8.7716e+01 lmin+=0.9071 kappa+=9.6704e+01 kappa*h=3.0220 lmax*h=2.7411
+[   42.0s] ellipse PMILU c=1     1/h=  32 N=   1873 comp=1 min_e=9.683e-03 min_k=0.00e+00 lmax=1.9449e+01 lmin+=0.4821 kappa+=4.0340e+01 kappa*h=1.2606 lmax*h=0.6078
+[   42.0s] ellipse PMILU c=10    1/h=  32 N=   1873 comp=1 min_e=9.768e-03 min_k=0.00e+00 lmax=5.9281e+00 lmin+=0.0811 kappa+=7.3060e+01 kappa*h=2.2831 lmax*h=0.1853
+[   42.1s] ellipse RILU  c=0.1   1/h=  64 N=   7285 comp=1 min_e=8.407e-04 min_k=0.00e+00 lmax=6.7930e+02 lmin+=0.9755 kappa+=6.9637e+02 kappa*h=10.8808 lmax*h=10.6141
+[   42.2s] ellipse RILU  c=1     1/h=  64 N=   7285 comp=1 min_e=1.180e-03 min_k=0.00e+00 lmax=9.8234e+01 lmin+=0.7971 kappa+=1.2324e+02 kappa*h=1.9257 lmax*h=1.5349
+[   42.2s] ellipse RILU  c=10    1/h=  64 N=   7285 comp=1 min_e=1.180e-03 min_k=0.00e+00 lmax=2.6713e+01 lmin+=0.2738 kappa+=9.7577e+01 kappa*h=1.5246 lmax*h=0.4174
+[   42.2s] ellipse PMILU c=0.1   1/h=  64 N=   7285 comp=1 min_e=1.056e-03 min_k=0.00e+00 lmax=1.9385e+02 lmin+=0.9072 kappa+=2.1368e+02 kappa*h=3.3387 lmax*h=3.0289
+[   42.3s] ellipse PMILU c=1     1/h=  64 N=   7285 comp=1 min_e=1.180e-03 min_k=0.00e+00 lmax=4.2986e+01 lmin+=0.4827 kappa+=8.9060e+01 kappa*h=1.3916 lmax*h=0.6717
+[   42.3s] ellipse PMILU c=10    1/h=  64 N=   7285 comp=1 min_e=1.183e-03 min_k=0.00e+00 lmax=1.2822e+01 lmin+=0.0813 kappa+=1.5776e+02 kappa*h=2.4650 lmax*h=0.2004
+[   42.7s] ellipse RILU  c=0.1   1/h= 128 N=  28722 comp=1 min_e=1.592e-03 min_k=0.00e+00 lmax=1.4262e+03 lmin+=0.9754 kappa+=1.4622e+03 kappa*h=11.4236 lmax*h=11.1422
+[   42.9s] ellipse RILU  c=1     1/h= 128 N=  28722 comp=1 min_e=6.524e-03 min_k=0.00e+00 lmax=1.9145e+02 lmin+=0.7959 kappa+=2.4055e+02 kappa*h=1.8793 lmax*h=1.4957
+[   43.0s] ellipse RILU  c=10    1/h= 128 N=  28722 comp=1 min_e=1.147e-02 min_k=0.00e+00 lmax=5.2116e+01 lmin+=0.2703 kappa+=1.9282e+02 kappa*h=1.5064 lmax*h=0.4072
+[   43.3s] ellipse PMILU c=0.1   1/h= 128 N=  28722 comp=1 min_e=4.257e-03 min_k=0.00e+00 lmax=3.9706e+02 lmin+=0.9072 kappa+=4.3766e+02 kappa*h=3.4192 lmax*h=3.1021
+[   43.4s] ellipse PMILU c=1     1/h= 128 N=  28722 comp=1 min_e=9.624e-03 min_k=0.00e+00 lmax=8.3510e+01 lmin+=0.4829 kappa+=1.7293e+02 kappa*h=1.3510 lmax*h=0.6524
+[   43.6s] ellipse PMILU c=10    1/h= 128 N=  28722 comp=1 min_e=1.191e-02 min_k=0.00e+00 lmax=2.5319e+01 lmin+=0.0813 kappa+=3.1126e+02 kappa*h=2.4317 lmax*h=0.1978
+[   45.4s] ellipse RILU  c=0.1   1/h= 256 N= 114036 comp=1 min_e=8.066e-04 min_k=0.00e+00 lmax=2.8619e+03 lmin+=0.9753 kappa+=2.9343e+03 kappa*h=11.4622 lmax*h=11.1793
+[   46.4s] ellipse RILU  c=1     1/h= 256 N= 114036 comp=1 min_e=1.982e-03 min_k=0.00e+00 lmax=3.9204e+02 lmin+=0.7953 kappa+=4.9293e+02 kappa*h=1.9255 lmax*h=1.5314
+[   47.3s] ellipse RILU  c=10    1/h= 256 N= 114036 comp=1 min_e=1.982e-03 min_k=0.00e+00 lmax=1.1131e+02 lmin+=0.2685 kappa+=4.1451e+02 kappa*h=1.6192 lmax*h=0.4348
+[   48.6s] ellipse PMILU c=0.1   1/h= 256 N= 114036 comp=1 min_e=1.815e-03 min_k=0.00e+00 lmax=8.0610e+02 lmin+=0.9073 kappa+=8.8850e+02 kappa*h=3.4707 lmax*h=3.1488
+[   49.7s] ellipse PMILU c=1     1/h= 256 N= 114036 comp=1 min_e=1.982e-03 min_k=0.00e+00 lmax=1.7705e+02 lmin+=0.4830 kappa+=3.6656e+02 kappa*h=1.4319 lmax*h=0.6916
+[   50.5s] ellipse PMILU c=10    1/h= 256 N= 114036 comp=1 min_e=1.982e-03 min_k=0.00e+00 lmax=5.5135e+01 lmin+=0.0814 kappa+=6.7763e+02 kappa*h=2.6470 lmax*h=0.2154
+[   51.8s] ellipse RILU  c=0.1   1/h= 512 N= 454566 comp=1 min_e=4.009e-04 min_k=0.00e+00 lmax=6.0308e+03 lmin+=nan kappa+=nan kappa*h=nan lmax*h=11.7788
+[   52.8s] ellipse RILU  c=1     1/h= 512 N= 454566 comp=1 min_e=5.682e-04 min_k=0.00e+00 lmax=8.1495e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=1.5917
+[   54.5s] ellipse RILU  c=10    1/h= 512 N= 454566 comp=1 min_e=5.692e-04 min_k=0.00e+00 lmax=2.2127e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.4322
+[   55.6s] ellipse PMILU c=0.1   1/h= 512 N= 454566 comp=1 min_e=5.682e-04 min_k=0.00e+00 lmax=1.6895e+03 lmin+=nan kappa+=nan kappa*h=nan lmax*h=3.2998
+[   57.2s] ellipse PMILU c=1     1/h= 512 N= 454566 comp=1 min_e=5.686e-04 min_k=0.00e+00 lmax=3.5314e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.6897
+[   58.9s] ellipse PMILU c=10    1/h= 512 N= 454566 comp=1 min_e=5.718e-04 min_k=0.00e+00 lmax=1.0923e+02 lmin+=nan kappa+=nan kappa*h=nan lmax*h=0.2133
+[   58.9s] SPACE (paper's domain, PMILU, face areas by midpoint sampling):
+[   59.3s] space   PMILU c=0.1   1/h=  4 N=  1795 comp=1 min_e=7.577e-04 min_k(p>1)=8.68e-05 lmax=1.2253e+01 lmin+=0.5343 kappa+=2.2934e+01 kappa*h=5.7335 M1-delta=2.2e-15 killed-mass-rel=1.5e-14
+[   59.3s] space   PMILU c=1     1/h=  4 N=  1795 comp=1 min_e=3.165e-03 min_k(p>1)=8.68e-04 lmax=2.3582e+00 lmin+=0.0545 kappa+=4.3238e+01 kappa*h=10.8096 M1-delta=1.7e-15 killed-mass-rel=0.0e+00
+[   59.3s] space   PMILU c=10    1/h=  4 N=  1795 comp=1 min_e=9.415e-03 min_k(p>1)=8.68e-03 lmax=1.0000e+00 lmin+=0.0055 kappa+=1.8141e+02 kappa*h=45.3515 M1-delta=3.6e-15 killed-mass-rel=0.0e+00
+[   59.8s] space   PMILU c=0.1   1/h=  6 N=  5342 comp=1 min_e=2.734e-04 min_k(p>1)=1.93e-05 lmax=2.5414e+01 lmin+=0.5412 kappa+=4.6958e+01 kappa*h=7.8264 M1-delta=1.6e-15 killed-mass-rel=3.2e-15
+[   59.9s] space   PMILU c=1     1/h=  6 N=  5342 comp=1 min_e=1.674e-03 min_k(p>1)=1.93e-04 lmax=4.1450e+00 lmin+=0.0548 kappa+=7.5572e+01 kappa*h=12.5953 M1-delta=2.1e-15 killed-mass-rel=3.6e-15
+[   60.0s] space   PMILU c=10    1/h=  6 N=  5342 comp=1 min_e=5.796e-03 min_k(p>1)=1.93e-03 lmax=1.1958e+00 lmin+=0.0055 kappa+=2.1645e+02 kappa*h=36.0751 M1-delta=2.9e-15 killed-mass-rel=2.6e-16
+[   60.9s] space   PMILU c=0.1   1/h=  8 N= 12091 comp=1 min_e=6.107e-04 min_k(p>1)=1.56e-05 lmax=2.5840e+01 lmin+=0.5442 kappa+=4.7482e+01 kappa*h=5.9352 M1-delta=2.2e-15 killed-mass-rel=5.6e-14
+[   61.2s] space   PMILU c=1     1/h=  8 N= 12091 comp=1 min_e=2.772e-03 min_k(p>1)=1.56e-04 lmax=4.5906e+00 lmin+=0.0550 kappa+=8.3519e+01 kappa*h=10.4398 M1-delta=2.1e-15 killed-mass-rel=1.2e-16
+[   61.6s] space   PMILU c=10    1/h=  8 N= 12091 comp=1 min_e=7.014e-03 min_k(p>1)=1.56e-03 lmax=1.4618e+00 lmin+=0.0055 kappa+=2.6452e+02 kappa*h=33.0653 M1-delta=1.9e-15 killed-mass-rel=0.0e+00
+[   65.8s] space   PMILU c=0.1   1/h= 12 N= 38155 comp=1 min_e=7.546e-05 min_k(p>1)=1.09e-05 lmax=2.0621e+02 lmin+=0.5472 kappa+=3.7683e+02 kappa*h=31.4024 M1-delta=2.0e-15 killed-mass-rel=1.6e-13
+[   68.8s] space   PMILU c=1     1/h= 12 N= 38155 comp=1 min_e=6.922e-04 min_k(p>1)=1.09e-04 lmax=2.2474e+01 lmin+=0.0551 kappa+=4.0794e+02 kappa*h=33.9948 M1-delta=1.9e-15 killed-mass-rel=1.3e-14
+[   71.7s] space   PMILU c=10    1/h= 12 N= 38155 comp=1 min_e=4.474e-03 min_k(p>1)=1.09e-03 lmax=3.4737e+00 lmin+=0.0055 kappa+=6.2827e+02 kappa*h=52.3561 M1-delta=2.2e-15 killed-mass-rel=1.2e-15
+[   92.6s] space   PMILU c=0.1   1/h= 16 N= 87914 comp=1 min_e=2.742e-05 min_k(p>1)=6.10e-06 lmax=5.6567e+02 lmin+=0.5492 kappa+=1.0301e+03 kappa*h=64.3782 M1-delta=2.0e-15 killed-mass-rel=2.3e-13
+[  110.8s] space   PMILU c=1     1/h= 16 N= 87914 comp=1 min_e=2.669e-04 min_k(p>1)=6.10e-05 lmax=5.8100e+01 lmin+=0.0552 kappa+=1.0524e+03 kappa*h=65.7734 M1-delta=1.6e-15 killed-mass-rel=1.2e-16
+[  129.0s] space   PMILU c=10    1/h= 16 N= 87914 comp=1 min_e=2.220e-03 min_k(p>1)=6.10e-04 lmax=6.9828e+00 lmin+=0.0055 kappa+=1.2614e+03 kappa*h=78.8386 M1-delta=1.6e-15 killed-mass-rel=0.0e+00
+[  129.0s] done

@@ -1,0 +1,617 @@
+\documentclass[11pt]{amsart}
+\usepackage{style}
+\usepackage{booktabs}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calE}{\mathcal E}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={},pdftitle={PMILU conditioning for Neumann cut-cell matrices}}
+\title[PMILU conditioning]{PMILU conditioning\\for Neumann cut-cell matrices}
+\date{Preprint, 22 December 2026. Not peer reviewed.}
+\subjclass[2020]{65F08, 65F35, 65N08}
+\keywords{Neumann problem, incomplete factorization, perturbed MILU, cut cells}
+\begin{document}
+\begin{abstract}
+We resolve Lee and Min's condition-number conjecture for perturbed MILU on
+lexicographically ordered cut-cell Neumann matrices: the $O(h^{-1})$ bound holds
+on every smooth planar domain and fails in three dimensions.
+The planar conclusion follows from the companion RILU paper, whose theorem covers both schemes.
+In space, one fixed smooth convex domain has positive pivots for every fixed
+$c>0$ with $\varepsilon=ch^2$, but condition number at least $C_ch^{-12/11}$ along $h=m^{-11}$.
+A curved wall concentrates forward walks in one transverse direction while an
+oscillation survives in the other.
+\end{abstract}
+\maketitle
+\section{The PMILU question}\label{sec:first}
+Lee and Min~\cite{lee-min}, \S4 after Definition~5, pose the PMILU conjecture
+in dimensions two and three. Its catalog form is IE-25~\cite{catalog}.
+\begin{question}[Lee--Min]\label{q:main}
+For each fixed bounded connected smooth domain in dimension two or three, do there
+exist $c_\Omega,K_\Omega,h_\Omega>0$ such that PMILU with
+$\varepsilon=c_\Omega h^2$ has positive pivots and
+$\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$ for every $0<h<h_\Omega$?
+The precise matrices are defined in Section~\ref{sec:setting}.
+\end{question}
+\begin{theorem}\label{thm:main}
+For the cut-cell Neumann matrix $A$ and its PMILU preconditioner $M$:
+\begin{enumerate}
+\item In dimension two, on every bounded connected smooth domain and for every fixed
+$c>0$, PMILU with $\varepsilon=ch^2$ has positive pivots for all sufficiently small $h$.
+Every positive generalized eigenvalue of $(A,M)$ lies in $[C^{-1},Ch^{-1}]$,
+where $C>0$ depends only on $c$ and the domain.
+\item In dimension three, one fixed bounded convex $C^\infty$ domain has positive PMILU
+pivots for every fixed $c>0$ and all small $h$, but
+$\kappa_+(M^{-1}A)\ge C_ch^{-12/11}$ along $h=m^{-11}$ for all large integers $m$,
+with $C_c>0$ independent of $m$.
+\end{enumerate}
+Thus IE-25 is affirmative in the plane and negative in space.
+\end{theorem}
+\noindent\textbf{The idea.}
+The planar case is Theorem~1.2 of the companion preprint~\cite{planar}.
+In space a parabolic wall concentrates forward walks into a strip $F$, while an
+oscillation in the other transverse direction survives. Forcing in $F$ then has a
+large energy quotient.
+\begin{center}\input{figures/idea.tex}\end{center}
+\noindent\textbf{A calculation by hand.}
+For three cells in a row with unit face weights, PMILU at $\varepsilon=1/2$ gives
+$e_1=1$, $e_2=(3/2)2-1=2$, and $e_3=3/2-1/2=1$.
+Its row sums are $M\one=(0,1,1/2)$: the first pivot is unperturbed.
+
+\newpage
+\section{The matrices, earlier bounds, and scope}\label{sec:setting}
+This paper is for readers familiar with finite volumes, incomplete factorizations,
+elliptic Poincar\'e estimates and generalized Rayleigh quotients. The spatial argument
+also uses an elementary exponential bound for a random walk.
+The \href{https://github.com/savarin/NLA-IE-25-pmilu-neumann-conditioning}{accompanying repository}
+uses \texttt{lean/Challenge.lean} to state only Lemma~\ref{lem:pivot-recurrence};
+this is the sole lemma designated for Lean. The main theorem and the grid estimates are checked on paper.
+
+\subsection{Grid and factorization}
+Let $d=2$ or $3$, and let $\Omega\subset\R^d$ be bounded, connected and open with smooth
+boundary. Retain the centers $p\in h\mathbb Z^d$ whose closed control cells
+$C_p=p+[-h/2,h/2]^d$ meet the open set $\Omega$. Number the retained centers
+lexicographically. A step in any positive coordinate direction goes forward in this order.
+For face neighbors set
+\begin{equation}\label{eq:weights}
+ w_{pq}=h^{1-d}\operatorname{vol}_{d-1}(C_p\cap C_q\cap\Omega),\qquad
+ a_p=\sum_qw_{pq},\qquad s_p=\sum_{q>p}w_{pq};
+\end{equation}
+other weights are zero. Thus a full face has weight $1$, a face half inside has weight
+$1/2$, and a face meeting the domain only in a set of face measure zero has weight $0$.
+Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
+For a full interior planar cell, $a_p=4$ and $s_p=2$; in space they are $6$ and $3$.
+The energy counts every undirected edge once:
+\[
+ \calA(x)=x^TAx=\sum_{p<q}w_{pq}(x_p-x_q)^2.
+\]
+For example, the three-cell chain on page one has
+$\calA(x)=(x_1-x_2)^2+(x_2-x_3)^2$.
+
+PMILU sets $e_1=a_1$ and $E=\diag(e_p)$, and uses
+\begin{equation}\label{eq:factor}
+ M=(E+L_0)E^{-1}(E+L_0^T).
+\end{equation}
+For $p>1$ the pivot recurrence is
+\begin{equation}\label{eq:pmilu}
+ e_p=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q.
+\end{equation}
+Sums use only positive-weight neighbors. This is Lee--Min's PMILU Definition~5
+in \S4~\cite{lee-min}, in the neighbor-sum notation of the catalog~\cite{catalog}.
+The unperturbed first pivot is part of the question.
+For the chain, general $\varepsilon>0$ gives
+$e_2=1+2\varepsilon$ and
+$e_3=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
+
+For positive pivots $M$ is positive definite. Write $\calM(x)=x^TMx$ and let
+$\lambda_{\min,+}$ and $\lambda_{\max}$ denote the smallest positive and largest eigenvalues
+of $M^{-1/2}AM^{-1/2}$. We use
+\[
+ \kappa_+(M^{-1}A)=\lambda_{\max}/\lambda_{\min,+}.
+\]
+For example, for $A=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ and $M=I$,
+the eigenvalues are $0,2$, so $\kappa_+=1$. The zero from constants is always omitted.
+
+\subsection{What was available}
+Byungjoon Lee and Chohong Min~\cite{lee-min} pose the PMILU conjecture in
+\S4 after Definition~5. They prove a rectangular RILU bound in \S5, Theorem~2;
+Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} had posed that planar RILU
+conjecture (p.~122, repeated on p.~123) for their MILU--ILU mixture, Definition~2.3 (p.~120).
+The companion preprint~\cite{planar}, Theorem~1.2, proves the planar bounds for
+both RILU and PMILU on every smooth domain and for every fixed $c>0$.
+Hwang, Park, Lee, Hahn and Kang~\cite{hwang}, preprint \S2.1 and Proposition~2.5,
+prove localized condition-number bounds for SPD M-matrices with a positive self-loop
+and leave Neumann conditions to future work in \S5; our $A$ is singular and the estimate
+concerns its positive spectrum.
+The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform
+lower spectral bound'' in IE-25, give positive pivots and a uniform lower positive
+eigenvalue bound for fixed $c>0$. The spatial assertion here is a fixed-domain
+counterexample to the proposed upper bound.
+
+\subsection{Matching IE-25}\label{sec:scope}
+The grid, lexicographic order, control cells and length/area fractions are exactly
+\eqref{eq:weights}; the PMILU matrix and pivots are~\eqref{eq:factor}--\eqref{eq:pmilu}.
+Both dimensional conclusions hold for every choice of coordinate priority in
+lexicographic ordering, since each positive coordinate step goes forward and the
+first vertex has no predecessor.
+Zero $A$-energy forces equality across every positive-weight edge. The graph is connected
+for small $h$ (Lemma~\ref{lem:pivots}), so constants are its whole kernel and exactly one
+generalized eigenvalue is zero. Our positive-spectrum convention therefore omits
+precisely the catalog's Neumann zero mode.
+
+In the plane, fix any $c>0$. Theorem~\ref{thm:main}(1) gives $\kappa_+\le C^2h^{-1}$.
+Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's mesh threshold.
+All three constants are independent of $h$; this holds for every fixed $c>0$,
+stronger than the requested existence.
+In space, the domain in Section~\ref{sec:wall} is independent of $c$.
+If $c_\Omega,K_\Omega,h_\Omega$ worked there, choose $c=c_\Omega$ and then arbitrarily large
+$m$ with $m^{-11}<h_\Omega$. The two bounds would give $C_cm^{12}\le K_\Omega m^{11}$,
+or $m\le K_\Omega/C_c$, a contradiction. Positive pivots persist, so failure is spectral.
+
+\section{The pivot recurrence and the grid}\label{sec:algebra}
+The recurrence is finite ordered algebra; its positivity does not require geometry.
+Write $p\to q$ when $p<q$ and $w_{pq}>0$.
+
+\begin{lemma}[Pivot recurrence]\label{lem:pivot-recurrence}
+Let $N\ge2$ and let $w_{pq}=w_{qp}\ge0$ ($1\le p,q\le N$), with $w_{pp}=0$ and
+$a_p=\sum_qw_{pq}>0$. Put $s_p=\sum_{q>p}w_{pq}$, and use the fixed order $1<\cdots<N$.
+Let $\varepsilon>0$. Consider the recurrence
+\[
+ e_1=a_1,\qquad e_p=(1+\varepsilon)a_p-
+       \sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}s_q\quad(p>1).
+\]
+It has a solution, and every solution has $e_p>0$ for all $p$.
+For this solution define
+\[
+ k_p=e_p-s_p,\qquad \lambda_p=k_p/e_p,\qquad
+ \delta_p=\varepsilon a_p\one_{\{p>1\}}.
+\]
+Then, for every $p$,
+\begin{equation}\label{eq:transport2}
+ k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad 0\le\lambda_p\le1.
+\end{equation}
+\lean{Proof/PivotRecurrence.lean}
+\end{lemma}
+\begin{proof}
+At $p=1$, the zero diagonal and the ordering give $e_1=a_1=s_1>0$ and $k_1=\delta_1=0$.
+Suppose the earlier pivots are positive with nonnegative slack. The recurrence defines $e_p$.
+Subtract $s_p$ and use $a_p-s_p=\sum_{q\to p}w_{qp}$ to obtain~\eqref{eq:transport2}
+without the bound on $\lambda_p$. Its right side is nonnegative, so $k_p\ge0$.
+If $s_p>0$, then $e_p=s_p+k_p>0$. If $s_p=0$, then $p>1$ and
+$k_p\ge\delta_p=\varepsilon a_p>0$, so again $e_p>0$.
+Finally $0\le k_p\le e_p$ since $s_p\ge0$, giving $0\le\lambda_p\le1$.
+This constructs a solution successively, and every solution obeys the same induction.
+\end{proof}
+
+For the page-one chain at $\varepsilon=1/2$, the arrays are
+$k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$.
+The next lemma verifies the hypotheses on the cut-cell graph.
+\begin{lemma}[Grid pivots]\label{lem:pivots}
+In dimension two or three, for sufficiently small $h$ the positive-weight graph is
+connected and nontrivial, and $a_p>0$ everywhere. Lemma~\ref{lem:pivot-recurrence}
+therefore applies to PMILU, and $M$ is positive definite.
+\end{lemma}
+\begin{proof}
+An open ball around a point in $C_p\cap\Omega$ also meets the cell interior, so each
+retained cell contains a point interior to both the cell and $\Omega$.
+A polygonal path in the open connected domain between two such points can be perturbed
+to avoid grid sets of codimension at least two: corners in the plane, and edges and
+vertices in space. Each face crossing then has a relative open neighborhood in
+$\Omega$, hence positive length or area. Thus the graph is connected.
+For small $h$, a ball in $\Omega$ contains a whole grid stencil, so the connected
+graph is nontrivial and every $a_p>0$. Lemma~\ref{lem:pivot-recurrence} gives positive
+pivots, and positive diagonal $E$ makes~\eqref{eq:factor} positive definite.
+\end{proof}
+
+The planar assertion of Theorem~\ref{thm:main} is exactly the PMILU conclusion of
+Theorem~1.2 in the companion preprint~\cite{planar}, for the weights, ordering and
+first-pivot convention of Section~\ref{sec:setting}. We use that theorem without
+repeating its proof. The remaining sections prove the spatial assertion.
+
+\section{PMILU as a killed forward walk}\label{sec:walk}
+We now work in dimension three, only with PMILU, and put $\varepsilon=ch^2$.
+Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}; in particular $e_p\ge s_p$.
+For later use, restate~\eqref{eq:transport2} as
+\begin{equation}\label{eq:transport3}
+ k_p=\delta_p+\sum_{q<p}\frac{w_{pq}}{e_q}k_q,\qquad k_p=e_p-s_p.
+\end{equation}
+
+Define two forward transition matrices
+\[
+ P_{pq}=\one_{\{q>p\}}w_{pq}/e_p,\qquad
+ Q_{pq}=\one_{\{q>p\}}w_{pq}/s_p,
+\]
+with the row of $Q$ zero at a sink. For example, for three full forward faces and
+$e_p=4$, the three $P$ transition probabilities are $1/4$ and the killing probability
+is $1/4$, whereas the three $Q$ probabilities are $1/3$.
+The $P$ walk dies at $p$ with probability $k_p/e_p$; conditional on survival it follows
+$Q$. The $Q$ walk stops only at a sink. Both matrices are strictly upper triangular.
+
+The next identity bounds where the perturbation can pay for the factor energy.
+\begin{lemma}[Transport and killing]\label{lem:kill}
+For a set $G$ of vertices,
+\begin{equation}\label{eq:kill}
+ \sum_{p\in G}\frac{k_p^2}{e_p}
+ \le\sum_q\delta_q\Prob_q^Q\{\text{visit }G\},\qquad
+ \sum_p\frac{k_p^2}{e_p}=\sum_p\delta_p.
+\end{equation}
+If $x=Qx+f$, then
+\begin{equation}\label{eq:Mwalk}
+ \calM(x)\le2\sum_p(k_p^2/e_p)x_p^2+2\sum_ps_pf_p^2.
+\end{equation}
+Also $M\one=\delta$ and $\lambda_{\min,+}\le1$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:transport3} reads $k=\delta+P^Tk$.
+The finite series $k=\sum_{j\ge0}(P^T)^j\delta$ says that sources of mass $\delta_q$
+send total arriving mass $k_p$ to $p$, measured just before its killing decision.
+A fraction $k_p/e_p$ dies there; surviving mass takes its next step according to $Q$.
+Thus the proportion of arriving mass sent from $p$ to $q$ is
+$(s_p/e_p)Q_{pq}=P_{pq}$.
+Multiplying this arriving mass by its killing
+probability gives $k_p^2/e_p$. Every unit dies exactly once, because the directed graph
+is finite and at a sink $s_p=0$, $k_p=e_p$. This proves conservation of killed mass.
+Couple the walk with $Q$ by using the same forward choices until killing; death in
+$G$ implies that the coupled $Q$ walk visits $G$. Summing over sources proves the inequality.
+
+Since $(E+L_0^T)x$ has entries $k_px_p+s_pf_p$,
+\eqref{eq:Mwalk} follows from $(u+v)^2\le2u^2+2v^2$ and $s_p^2/e_p\le s_p$.
+Also $(E+L_0^T)\one=k$ and $E+L_0=(I-P^T)E$, so
+$M\one=(I-P^T)k=\delta$.
+The first row of $E+L_0$ contains only its diagonal entry $e_1$, so $M_{11}=e_1$.
+For the first coordinate vector $v$, $v^TM\one=\delta_1=0$ and
+$v^TAv=A_{11}=a_1=e_1=M_{11}=v^TMv$.
+Thus its Rayleigh quotient on the $M$-orthogonal complement of constants is $1$,
+which bounds $\lambda_{\min,+}$ above by $1$.
+\end{proof}
+
+It now suffices to construct an array with large $\calA(x)/\calM(x)$: every Rayleigh
+quotient is at most $\lambda_{\max}$, with no orthogonality restriction for this upper end.
+
+\section{One fixed smooth convex wall}\label{sec:wall}
+For physical coordinates $z\in\R^3$ introduce
+\[
+ t=z_1+z_2+z_3,\qquad u=z_1-2z_2+z_3,\qquad v=z_1-z_3.
+\]
+For example, a step of length $h$ in coordinate $1$ changes $(t,u,v)$ by $(h,h,h)$;
+the absolute determinant of this invertible coordinate change is $6$.
+Choose a smooth even convex function $\psi$ that vanishes on $[-1,1]$ and grows
+quadratically at infinity. One explicit choice has $\psi(0)=\psi'(0)=0$ and
+\[
+ \psi''(s)=\begin{cases}\exp(-1/(|s|-1)),&|s|>1,\\0,&|s|\le1.\end{cases}
+\]
+The exponential is flat at $|s|=1$, so this defines a smooth function; its second
+derivative tends to $1$ at infinity, giving quadratic growth. Set
+\begin{equation}\label{eq:domain}
+ \Omega=\{z:t^2-u+\psi(u)+\psi(v)<0\}.
+\end{equation}
+At $(t,u,v)=(0,1/2,0)$ the defining expression is $-1/2$.
+It is convex and coercive: quadratic growth gives $\psi(s)\ge a s^2-C$ for some $a>0$,
+so $t^2-u+\psi(u)+\psi(v)\ge t^2+a(u^2+v^2)-u-2C\to\infty$ as
+$|(t,u,v)|\to\infty$. Its negative sublevel is therefore nonempty, bounded and convex.
+A critical point of a differentiable convex function is a global minimum, whose value
+here is negative. Thus its zero level has nonzero gradient. The implicit function
+theorem gives a $C^\infty$ boundary, and convexity gives connectedness.
+The domain is now fixed independently of $c$ and all grid scales.
+
+Put $H=h^{-1}$ and use the integer grid coordinates $(T,U,V)=H(t,u,v)$ of cell centers.
+For a positive integer $m$ let
+\begin{equation}\label{eq:scales}
+ H=m^{11},\quad L=m^{10},\quad W=L^2/H=m^9,\quad B=m^6,\quad D=m^5=\sqrt L.
+\end{equation}
+For example $W/L=m^{-1}$, $B/\sqrt L=m$, and $D^2=L$;
+these three relations will respectively give a shallow wall, a very likely strip,
+and a persistent oscillation. Every forward step increases $T$ by one. In directions
+$1,2,3$ the $(U,V)$ increments are
+\[
+ (1,1),\quad(-2,0),\quad(1,-1).
+\]
+On $|u|,|v|<1$ the wall is exactly $U=b(T)=T^2/H$, with the domain above it.
+Moreover every retained cell with $|T|\le6L$ satisfies
+\begin{equation}\label{eq:wallmargin}
+ U\ge b(T)-4
+\end{equation}
+for large $m$. Indeed the defining function gives $u>t^2$ at every interior point.
+Choose a point of $C_p\cap\Omega$ for a retained cell. At that point,
+$U+\Delta U>b(T+\Delta T)$.
+Displacements within that cell satisfy $|\Delta T|\le3/2$ and $|\Delta U|\le2$, whereas
+$|b(T+\Delta T)-b(T)|\le(18L+9/4)/H=o(1)$ for $|T|\le6L$.
+Thus $U>b(T)-2-o(1)$, proving the sufficient margin $4$.
+The margin $4$ also suffices to ensure all faces are full when $U>b(T)+4$
+and the entire cell lies in $|u|,|v|<1$.
+
+\section{Drift, reach, and a narrow strip}\label{sec:probability}
+For $|T|\le6L$ and $|U|,|V|\le3H/4$, all faces are in the exact wall patch for large $m$.
+Write $w_1,w_2,w_3$ for the forward face fractions. Swapping local coordinates $1$ and
+$3$ preserves $T,U$ and face area, so $w_1=w_3$. Swapping local coordinates $1$ and $2$
+sends face $2$ to face $1$, preserves $T$, and increases $U$ by
+$3(1/2-\xi_1)\ge0$, where $\xi_1\in[-1/2,1/2]$ is the original local coordinate.
+Thus $w_1\ge w_2$. Finally, increasing coordinate $1$ has derivative
+$1-2T/H>0$ on $U-b(T)$ in this patch. Project a point interior to both a retained cell
+and the domain onto the relative interior of forward face $1$; it stays strictly inside
+the domain. A relative neighborhood of that endpoint in the face is also inside, so $w_1>0$.
+Consequently there is no sink here and the $Q$ drift of $U$ is
+\begin{equation}\label{eq:drift}
+ \E(\Delta U\mid T,U,V)=\frac{2(w_1-w_2)}{2w_1+w_2}\ge0.
+\end{equation}
+It is zero at full cells, where the three choices have equal probabilities.
+
+We will use the same elementary tail bound for both reaching and staying near the wall.
+\begin{lemma}[Adverse excursions]\label{lem:tail}
+At any fixed time $n\le8L$, an adverse displacement of size $a>0$ against nonnegative
+drift has probability at most $\exp(-a^2/(64L))$. The same bound holds in either
+direction at zero drift, and for stopped walks.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the increment in the adverse direction, so $|Y|\le2$ and its conditional
+mean is at most zero. The chord bound for $e^{sY}$ on $[-2,2]$ gives, for $s\ge0$,
+\[
+ \E(e^{sY}\mid\text{past})
+ \le\cosh(2s)+\tfrac12\E(Y\mid\text{past})\sinh(2s)
+ \le\cosh(2s)\le e^{2s^2}.
+\]
+For the last inequality, the derivative of $\log\cosh x$ is $\tanh x\le x$ for
+$x\ge0$, and both sides vanish at zero. Iteration bounds the exponential moment by
+$e^{16Ls^2}$. Markov's inequality gives $e^{16Ls^2-sa}$; setting $s=a/(32L)$
+gives the claim. For a stopping time $\tau$, use signed increments
+$\one_{\{n<\tau\}}\Delta U_n$. The indicator is known before increment $n$, so their
+conditional moment bound persists. Padding the remaining increments with zeros proves
+the stopped version. A maximal adverse-hit event can be treated by stopping on its first hit;
+below we instead also allow a union over the possible endpoint levels.
+\end{proof}
+
+Define the following sets of retained centers:
+\begin{align*}
+ \mathcal B&=\{-5L\le T\le3L,\ U\le12W,\ |V|\le H/2\},\\
+ F&=\{2L\le T\le3L,\ U\le b(T)+B,\ |V|\le H/4\}.
+\end{align*}
+For example at $T=2L$ the strip $F$ occupies $4W-4\le U\le4W+B$.
+By~\eqref{eq:wallmargin} and injectivity of the integer coordinate map,
+$|\mathcal B|\le CHLW$ and $|F|\le CHLB$: there are $O(L)$ levels, at most $O(W)$
+$U$ indices in the box or $O(B)$ in the strip, and $O(H)$ possible $V$ indices.
+The notation $O_N(m^{-N})$ below means a bound with a constant for each fixed $N$;
+the exponential tails imply it for every $N>0$.
+
+First, sources outside the large box almost never reach the narrow strip.
+\begin{lemma}[Reaching the strip]\label{lem:reach}
+Uniformly over starts outside $\mathcal B$,
+$\Prob^Q\{\text{visit }F\}=O_N(m^{-N})$ for every $N>0$.
+\end{lemma}
+\begin{proof}
+A start after level $3L$ cannot visit $F$. A start before $-5L$ must first reach that
+level, where~\eqref{eq:wallmargin} gives $U\ge25W-4$; condition on that entrance point.
+For a start within $[-5L,3L]$ to have any chance of reaching $F$, bounded increments
+force $|V|\le H/4+8L$ and $U\le9W+B+16L$. Thus if it is outside $\mathcal B$,
+its only possible exclusion is $U>12W$ (since $8L=o(H)$).
+At a retained start in the window,~\eqref{eq:wallmargin} also gives $U\ge-4$.
+Applying $|\Delta U|\le2$ and $|\Delta V|\le1$ over at most $8L$ steps to the start bounds,
+every continuation satisfies
+\[
+ -4-16L\le U_r\le9W+B+32L,\qquad |V_r|\le H/4+16L.
+\]
+Both signed $U$ bounds are $o(H)$, and $L/H\to0$, so all these continuations stay in
+$|U|,|V|<3H/4$ for large $m$.
+The same is true at the conditioned entrance point if any successful continuation exists.
+If the increment bounds prohibit success, its probability is zero. Otherwise the start
+bounds place every continuation in the patch, so~\eqref{eq:drift} holds without conditioning
+on eventual success.
+A visit to $F$, where $U\le9W+B$, requires a negative displacement of at least $2W$
+from $U>12W$, and still more from $U\ge25W-4$.
+Union over at most $8L+1$ possible visiting times and apply Lemma~\ref{lem:tail}.
+The bound is $(8L+1)e^{-W^2/(16L)}$, which decays faster than every power of $m^{-1}$
+because $W^2/L=m^8$.
+\end{proof}
+
+Next, a sizeable interior set is likely to follow the rising wall into $F$.
+\begin{lemma}[Staying in the strip]\label{lem:strip}
+If $0\le T_0\le L$, $2W\le U_0\le3W$ and $|V_0|\le H/6$, then at each integer
+level $j\in[2L,3L]$ the $Q$ walk is in $F$ with probability at least $1/2$, uniformly
+for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+Write $U_r,V_r$ for the coordinates at absolute level $r$, so the initial coordinates
+are $U_{T_0}=U_0$ and $V_{T_0}=V_0$.
+Through level $3L$ the bounds $|V|\le H/6+3L<H/4$ and
+$|U|\le3W+6L<3H/4$ keep the entire walk in the patch, with no sink.
+The wall is nondecreasing on these nonnegative levels.
+If $i<j$ is a time in the layer $U_i\le b(i)+4$, then
+$U_{i+1}\le b(j)+5$, since the largest positive increment is $1$.
+After the last such time and before $j$ all cells are full, so the drift is zero.
+If there is no such time, the initial value is $U_{T_0}\le3W<b(j)$.
+Thus $U_j>b(j)+B$ requires a zero-drift positive excursion of at least $B-5$.
+
+For each deterministic $r\in\{T_0+1,\ldots,j\}$, on the past-measurable event that
+level $r-1$ is in the layer and level $r$ is outside it, start a trial at $r$ and stop
+on its next visit to the layer. Its initial value satisfies $U_r\le b(j)+5$.
+Also include an initial trial at $T_0$ if its cell is outside the layer, with
+$U_{T_0}\le3W<b(j)$. Condition each trial on its own past; before stopping its increments
+have zero drift, including a possible step into the layer, since that step starts at
+a full cell. Lemma~\ref{lem:tail} bounds a positive displacement of $B-5$ by
+$e^{-(B-5)^2/(64L)}$. Integrating this conditional bound gives the same unconditional bound.
+If the endpoint is above $b(j)+B$, the trial after its actual last layer visit (or the
+initial trial if there was no layer visit) did not stop and had that displacement.
+Thus last exit is used only to cover failure, never as a conditioning event.
+A union over at most $3L+1$ deterministic trials gives failure probability at most
+$(3L+1)e^{-(B-5)^2/(64L)}=o(1)$, because $B^2/L=m^2$.
+Together with the deterministic $V$ bound, this proves the claim.
+\end{proof}
+
+\section{A small factor energy from strip forcing}\label{sec:forcing}
+Set $\theta=\pi/(2D)$ and
+\[
+ f=L^{-1}\one_F\sin(\theta V),\qquad x=(I-Q)^{-1}f.
+\]
+For example, at $V=D$ the forcing in $F$ is $1/L$, at $V=0$ it is zero, and a shift
+$V\mapsto V+2D$ changes its sign. The inverse is a finite series: $x_p$ is the
+expected accumulated forcing along a forward walk from $p$.
+Only $L+1$ levels carry forcing, so $|x_p|\le(L+1)/L\le2$.
+A path accumulates absolute forcing at most $2$, and none unless it visits $F$.
+Thus $|x_p|\le2\Prob_p^Q\{\text{visit }F\}$, which by Lemma~\ref{lem:reach} is
+$O_N(m^{-N})$ outside $\mathcal B$.
+
+To bound killed mass in $\mathcal B$, enlarge its possible source region to
+\[
+ \mathcal B'=\{-5L\le T\le3L,\ U\le18W,\ |V|\le2H/3\}.
+\]
+For example, the upper $U$ margin between these boxes is $6W$.
+A start before $-5L$ must reach that level with $U\ge25W-4$.
+For a start in the window to reach $\mathcal B$, bounded increments require
+$|V|\le H/2+8L$ and $U\le12W+16L$.
+If it lies outside $\mathcal B'$, its only possible exclusion is therefore $U>18W$.
+All paths from potentially successful starts satisfy
+\[
+ -4-16L\le U_r\le12W+32L,\qquad |V_r|\le H/2+16L.
+\]
+The lower bound follows from the same retained-start bound $U\ge-4$; the upper bounds
+follow from at most $8L$ further steps. Thus every continuation remains in the patch
+for large $m$.
+A visit now requires a drop of at least $6W$. The proof of Lemma~\ref{lem:reach}, with
+this destination and margin, gives
+\begin{equation}\label{eq:reachB}
+ \sup_{q\notin\mathcal B'}\Prob_q^Q\{\text{visit }\mathcal B\}=O_N(m^{-N}).
+\end{equation}
+The box has $|\mathcal B'|\le CHLW$.
+
+These estimates make the transport bound quantitative.
+\begin{lemma}[Factor energy of the forcing]\label{lem:smallM}
+For every fixed $c>0$, $\calM(x)\le C_c m^8$ for all large $m$.
+\end{lemma}
+\begin{proof}
+The domain is fixed and bounded, so there are $O(H^3)$ retained cells and
+$\sum_p\delta_p\le6\varepsilon\,O(H^3)$.
+Apply~\eqref{eq:kill} to $\mathcal B$, splitting sources inside and outside
+$\mathcal B'$, and use~\eqref{eq:reachB}:
+\[
+ \sum_{p\in\mathcal B}k_p^2/e_p\le C\varepsilon HLW+
+      O_N(\varepsilon H^3m^{-N}).
+\]
+Writing $\mu_p=k_p^2/e_p$, split the factor-energy sum between the box and its complement:
+\begin{align*}
+ \sum_p\mu_px_p^2&\le4\sum_{p\in\mathcal B}\mu_p+
+             C_Nm^{-2N}\sum_p\mu_p\\
+ &\le C\varepsilon HLW+C_N\varepsilon H^3(m^{-N}+m^{-2N}).
+\end{align*}
+Here $\varepsilon H^3=cm^{11}$. Taking $N$ arbitrarily large makes the tails smaller
+than any prescribed inverse power of $m$. The other term in~\eqref{eq:Mwalk} is bounded by
+\[
+ \sum_ps_pf_p^2\le3L^{-2}|F|\le CHB/L.
+\]
+Thus $\calM(x)\le C(\varepsilon HLW+HB/L)$ up to negligible tails.
+With~\eqref{eq:scales} these two quantities are $cm^8$ and $m^7$, respectively.
+Absorb the tails into $C_cm^8$.
+\end{proof}
+
+The oscillation survives because face weights in the patch do not depend on $V$.
+\begin{lemma}[Surviving oscillation]\label{lem:oscillation}
+For the starts of Lemma~\ref{lem:strip},
+\begin{equation}\label{eq:oscillation}
+ x_p=\sin(\theta V_p)\alpha_p,\qquad \alpha_p\ge\alpha_0>0
+\end{equation}
+uniformly for large $m$. For fixed $(T_p,U_p)$ the multiplier is independent of $V_p$
+within the indicated starting range.
+\end{lemma}
+\begin{proof}
+The entire walk through $3L$ stays where $\psi(u)=\psi(v)=0$ and $|V|<H/4$,
+as in Lemma~\ref{lem:strip}. Face fractions depend only on $(T,U)$ there and
+$w_1=w_3$. Condition on the $U$ trajectory only through level $3L$. Each $+1$ increment of $U$ chooses directions
+$1$ and $3$ with independent fair signs for the $V$ increment, while a $-2$ increment
+uses direction $2$ and leaves $V$ unchanged. To see the conditional independence, a path
+probability factors into the probabilities of its $U$ increments and one factor $1/2$
+for each chosen sign at a $+1$ increment. The first factors depend only on $T,U$;
+conditioning on that trajectory leaves a product of fair sign distributions.
+If $N_j$ counts the $+1$ increments before level $j$, independence gives
+\[
+ \E\bigl[\sin(\theta V_j)\mid(U_r)_{T_p\le r\le3L}\bigr]
+ =\operatorname{Im}\left(e^{i\theta V_p}
+          \prod_{k=1}^{N_j}\tfrac12(e^{i\theta}+e^{-i\theta})\right)
+ =\sin(\theta V_p)(\cos\theta)^{N_j}.
+\]
+Membership in $F$ depends only on $(T,U)$ for these walks, since the $V$ restriction
+is automatic. Hence
+\[
+ \alpha_p=\frac1L\sum_{j=2L}^{3L}
+ \E_p^Q\left[\one_{\{U_j\le b(j)+B\}}(\cos\theta)^{N_j}\right].
+\]
+Here $N_j\le3L$, $\cos\theta>0$, and each event has probability at least $1/2$.
+Thus $\alpha_p\ge\tfrac12(\cos\theta)^{3L}$.
+Since $D^2=L$ and $\log\cos\theta=-\theta^2/2+O(\theta^4)$,
+$(\cos\theta)^{3L}\to e^{-3\pi^2/8}>0$.
+The conditional law and the displayed multiplier depend only on $(T_p,U_p)$.
+\end{proof}
+
+\section{A large Dirichlet energy}\label{sec:largeA}
+We finish by comparing values separated in $V$ along full-weight paths.
+Take starts with
+\begin{equation}\label{eq:starts}
+ 0\le T\le L,\quad2W\le U\le3W,\quad |V|\le H/8,\quad
+ |\sin(\theta V)|\ge1/2.
+\end{equation}
+There are at least $c_2HLW$ such lattice centers for large $m$.
+Indeed, writing the original grid indices as $(n_1,n_2,n_3)$, inversion gives
+\[
+ n_2=(T-U)/3,\qquad n_1+n_3=(2T+U)/3,\qquad n_1-n_3=V.
+\]
+Thus $U\equiv T\pmod3$, and $V$ must have the parity of $(2T+U)/3$.
+A fixed fraction of the $U$ indices satisfy the first condition: an interval of length
+$W$ has at least $W/3-1\ge W/4$ indices of any prescribed class modulo $3$ for large $m$.
+On either parity class of $V$, count full periods of length $4D$.
+Within one period the sine condition contains the intervals
+$[D/3,5D/3]$ and $[7D/3,11D/3]$. Each interval of length $4D/3$ contains at least
+$2D/3-1$ indices of either parity. Thus at least $4D/3-2\ge D$ of the $2D$ indices
+of either parity satisfy the condition when $D\ge6$.
+The two leftover pieces of the $V$ window cost only $O(D)$ indices.
+Since $H/D\to\infty$, this loss is negligible, proving the count.
+All these cells are fully interior, since $U-b(T)\ge W\to\infty$ and $|u|,|v|<1$
+with a fixed margin in $v$.
+
+Translate each start by $D(1,0,-1)$ in grid indices. This leaves $T,U$ unchanged and
+increases $V$ by $2D$. Both endpoints lie in $|V|\le H/6$ for large $m$.
+By Lemma~\ref{lem:oscillation}, their sine factors have opposite signs and magnitude
+at least $1/2$, so the two values of $x$ differ by at least $\alpha_0$.
+Join them by $D$ pairs of steps $+e_1,-e_3$, a path of $2D$ undirected grid edges.
+At intermediate points $(T,U)$ is either the original pair or $(T+1,U+1)$; the change
+of wall height is at most $(2L+1)/H=o(1)$.
+Thus the wall margin stays large, $|u|,|v|<1$ throughout the cells, and every edge has
+weight one. Cauchy--Schwarz along each path yields
+\[
+ \sum_{\text{path}}(x_p-x_q)^2\ge\alpha_0^2/(2D).
+\]
+After $2k$ steps the displacement is $k(e_1-e_3)$, and after $2k+1$ it is
+$k(e_1-e_3)+e_1$. For a fixed step number the edge location therefore determines the start.
+Hence an edge belongs
+to at most $2D$ of these paths, even when different paths overlap.
+Summing over starts and dividing by this congestion gives
+\begin{equation}\label{eq:largeA}
+ \calA(x)\ge c_3HLW/D^2=c_3HW=c_3m^{20}.
+\end{equation}
+Together with Lemma~\ref{lem:smallM}, this gives $\lambda_{\max}\ge C_cm^{12}$.
+In powers of $m$, the number of starts is of order $m^{30}$; path length and congestion
+each cost $m^5$, leaving $m^{20}$. The factor energy costs at most $C_cm^8$.
+Lemma~\ref{lem:kill} gives $\lambda_{\min,+}\le1$, so
+$\kappa_+\ge C_cm^{12}=C_ch^{-12/11}$.
+This proves the spatial assertion of Theorem~\ref{thm:main}.
+Every scale in~\eqref{eq:scales} is integral for every positive integer $m$;
+neither the lattice congruences nor the sign-changing translation requires $m$ to be even.
+
+\section{What the proof leaves open}\label{sec:open}
+The spatial construction gives a lower bound along a mesh subsequence, not an
+asymptotic equivalent or a bound for every small mesh width. The fixed-domain exponent
+$12/11$ is sufficient to disprove the proposed order; no optimality of that exponent is asserted.
+Two natural remaining questions are whether some different fixed perturbation scaling
+restores an $O(h^{-1})$ spatial PMILU bound on every smooth domain, and how the best
+possible spatial growth depends on the elimination ordering.
+The construction separates the two transverse directions: the wall concentrates
+walks in one while an oscillation persists in the other.
+
+\bibliographystyle{amsplain}
+\begingroup
+\raggedright
+\bibliography{refs}
+\endgroup
+\end{document}
+% AI disclosure: Claude adds it

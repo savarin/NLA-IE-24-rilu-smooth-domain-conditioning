@@ -1,0 +1,208 @@
+== 1. Proof environments of the combined paper ==
+proof  1 (combined line  189): NOT FOUND VERBATIM | \begin{proof} The positive-weight graph is connected. An open ball aro
+proof  2 (combined line  245): IE-24 | \begin{proof} At each parent, expand $x_p-x_q=f_p+(\bar x_p-x_q)$. The
+proof  3 (combined line  278): IE-24 | \begin{proof} Cover the boundary by finitely many graph charts with on
+proof  4 (combined line  323): IE-24 | \begin{proof} Path Cauchy--Schwarz and the weight lower bound give \[ 
+proof  5 (combined line  386): NOT FOUND VERBATIM | \begin{proof}[Lower spectral bound in Theorem~\ref{thm:main}(1)] For $
+proof  6 (combined line  439): IE-24 | \begin{proof} Put $Bx=(E+L_0^T)x$. At a vertex, \[ (B(\phi x))_p=\phi_
+proof  7 (combined line  462): IE-24 | \begin{proof} For a cell with $X_p\ne0$, the incoming total face weigh
+proof  8 (combined line  494): IE-24 | \begin{proof} Use signed distance $d$, positive inside, in a larger bo
+proof  9 (combined line  609): IE-24 | \begin{proof} If $s=s_p<1/2$, the top fraction is zero and the right f
+proof 10 (combined line  704): IE-24 | \begin{proof} For nonnegative $b,d$ with $b+d\le1$, \[ bu^2+dv^2-(bu+d
+proof 11 (combined line  754): IE-24 | \begin{proof}[Tangent-patch estimate] Square~\eqref{eq:R}, use $\|\nab
+proof 12 (combined line  836): IE-25 | \begin{proof} Equation~\eqref{eq:transport3} reads $k=\delta+P^Tk$. Th
+proof 13 (combined line  937): IE-25 | \begin{proof} Let $Y$ be the increment in the adverse direction, so $|
+proof 14 (combined line  972): IE-25 | \begin{proof} A start after level $3L$ cannot visit $F$. A start befor
+proof 15 (combined line 1003): IE-25 | \begin{proof} Write $U_r,V_r$ for the coordinates at absolute level $r
+proof 16 (combined line 1071): IE-25 | \begin{proof} The domain is fixed and bounded, so there are $O(H^3)$ r
+proof 17 (combined line 1105): IE-25 | \begin{proof} The entire walk through $3L$ stays where $\psi(u)=\psi(v
+
+== 2. IE-24: paragraphs not verbatim in the combined paper ==
+
+--- IE-24 line 19, similarity 0.07 ---
+NEW: \begin{document} \begin{abstract} We prove the $O(h^{-1})$ condition-number bound conjectured by Park et al. for planar RILU and restated by Lee and Min. On every bounded connected smooth planar domain, the lexicographically ordered cut-cell Neumann matrix has positive RILU pivots and positive generalized eigenvalues in $[C^{-1},Ch^{-1}]$ when $r=ch^2$, for every fixed $c>0$. The same proof covers perturbed MILU with $\varepsilon=ch^2$. At inflow and outflow the estimates are local; near tangency a loss estimate controls differences across successive grid diagonals in the single transverse direction. \end{abstract} \maketitle \section{The planar RILU question}\label{sec:first} Park et al.~\cite{park} posed the planar RILU conjecture, restated by Lee and Min~\cite{lee-min}, \S3 after Definition~4. Its catalog form is IE-24~\cite{catalog}. \begin{question}[Park et al.; restated by Lee--Min]\label{q:main} For each fixed bounded connected smooth planar domain, do there exist $c_\Omega,K_\Omega,h_\Omega>0$ such that RILU with $r=c_\Omega h^2$ has positive pivots and $\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$ for every $0<h<h_\Omega$? Here $h_\Omega$ is small enough that $r<1$; the precise matrices are defined in Section~\ref{sec:setting}. \end{question} \begin{theorem}\label{thm:main} Let $\Omega$ be a fixed bounded connected smooth planar domain. On its lexicographically ordered cut-cell Neumann grid, use either RILU with $r=ch^2$ or PMILU with $\varepsilon=ch^2$, for any fixed $c>0$. For all sufficiently small $h$ the pivots are positive and every positive generalized eigenvalue of $(A,M)$ is in $[C^{-1},Ch^{-1}]$, where $C>0$ depends only on $c$ and $\Omega$. \end{theorem} The PMILU assertion also gives the planar half of catalog problem IE-25~\cite{catalog}.
+
+--- IE-24 line 48, similarity 0.02 ---
+NEW: \noindent\textbf{The idea.} Elimination moves forward along the grid diagonal. Inflow and outflow admit local estimates. Near tangency the pivot slack can be small; there a loss identity controls differences in the sole transverse direction, and summing over $O(h^{-1})$ diagonals gives the upper bound. Weighted inward paths and Poincar\'e give the lower bound. \begin{center}\input{figures/idea.tex}\end{center} \noindent\textbf{A calculation by hand.} On three ordered vertices with $w_{12}=w_{13}=1$ and $w_{23}=0$, RILU at $r=1/2$ gives $e_1=2$ and $e_2=e_3=1-[1+(1-r)]/2=r/2=1/4$. The two sink expressions vanish at $r=0$.
+
+--- IE-24 line 59, similarity 0.08 ---
+NEW: \newpage \section{The matrices, earlier bounds, and scope}\label{sec:setting} This paper is for readers familiar with finite volumes, incomplete factorizations, elliptic Poincar\'e estimates and generalized Rayleigh quotients. The \href{https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning}{accompanying repository} uses \texttt{lean/Challenge.lean} to state only Lemma~\ref{lem:pivot-recurrence}; this is the sole lemma designated for Lean. The main theorem and the grid estimates are checked on paper.
+
+--- IE-24 line 67, similarity 0.94 ---
+  replace: [Let $d=2$ or $3$,] -> [Work in dimension $d=2$,]
+  replace: [$\Omega\subset\R^d$] -> [$\Omega\subset\R^2$]
+  replace: [three-cell chain] -> [three-vertex branch]
+  replace: [$\calA(x)=(x_1-x_2)^2+(x_2-x_3)^2$.] -> [$\calA(x)=(x_1-x_2)^2+(x_1-x_3)^2$.]
+
+--- IE-24 line 88, similarity 0.94 ---
+  replace: [the chain,] -> [a separate three-cell chain with unit weights,]
+
+--- IE-24 line 115, similarity 0.86 ---
+  replace: [Definition~4,] -> [Definition~4 and prove the rectangular RILU bound in \S5, Theorem~2. They also]
+  replace: [Definition~5, and prove the rectangular RILU bound in \S5, Theorem~2. Theorem~\ref{thm:main}(1)] -> [Definition~5. Theorem~\ref{thm:main}]
+  replace: [$c>0$; part~(2) disproves the universal spatial PMILU bound.] -> [$c>0$.]
+
+--- IE-24 line 128, similarity 0.91 ---
+  replace: [IE-24 and IE-25,] -> [IE-24,]
+  replace: [and the fixed-domain spatial counterexample are] -> [is]
+  replace: [assertions] -> [assertion]
+
+--- IE-24 line 135, similarity 0.89 ---
+  replace: [the questions}\label{sec:scope}] -> [IE-24}\label{sec:scope}]
+  insert: [] -> [planar]
+  replace: [length/area] -> [length]
+  insert: [] -> [RILU]
+  replace: [are~\eqref{eq:factor}--\eqref{eq:pmilu}. Both proofs hold] -> [are~\eqref{eq:factor}--\eqref{eq:rilu}. The proof holds]
+  replace: [(Lemma~\ref{lem:pivots} and Section~\ref{sec:walk}),] -> [(Lemma~\ref{lem:pivots}),]
+
+--- IE-24 line 145, similarity 0.07 ---
+NEW: Fix any $c>0$. Theorem~\ref{thm:main} gives $\kappa_+\le C^2h^{-1}$ for RILU. Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's mesh threshold, reduced so that $ch_\Omega^2<1$. All three constants are independent of $h$; the theorem in fact works for every fixed $c>0$, stronger than the requested existence.
+
+--- IE-24 line 150, similarity 0.10 ---
+NEW: \section{The pivot recurrence and its grid hypotheses}\label{sec:algebra} First separate the finite ordered algebra from the geometry. Write $p\to q$ when $p<q$ and $w_{pq}>0$. A branch has two distinct forward neighbors, as in the page-one example.
+
+--- IE-24 line 154, similarity 0.10 ---
+NEW: \begin{lemma}[Pivot recurrence]\label{lem:pivot-recurrence} Let $N\ge2$ and let $w_{pq}=w_{qp}\ge0$ ($1\le p,q\le N$), with $w_{pp}=0$ and $a_p=\sum_qw_{pq}>0$. Put $s_p=\sum_{q>p}w_{pq}$, and use the fixed order $1<\cdots<N$. Consider either of the following recurrences, with $e_1=a_1$: \begin{align*} e_p&=a_p-\sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q} [w_{pq}+(1-r)(s_q-w_{pq})] &&\text{(RILU)},\\ e_p&=(1+\varepsilon)a_p-\sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}s_q &&\text{(PMILU)},\qquad p>1. \end{align*} For PMILU assume $\varepsilon>0$. For RILU assume $0<r<1$ and the following condition: for every $p$ with $s_p=0$, there are $m\ge1$, a path $q_0<q_1<\cdots<q_m=p$ with $w_{q_iq_{i+1}}>0$, and an index $v>q_0$ with $v\ne q_1$ and $w_{q_0v}>0$.
+
+--- IE-24 line 169, similarity 0.05 ---
+NEW: The recurrence has a solution, and every solution has $e_p>0$ for all $p$. For this solution define \[ k_p=e_p-s_p,\qquad \lambda_p=k_p/e_p,\qquad \delta_p=\begin{cases} r\displaystyle\sum_{\substack{q<p\\w_{pq}>0}} \dfrac{w_{pq}(s_q-w_{pq})}{e_q},&\text{RILU},\\ \varepsilon a_p\one_{\{p>1\}},&\text{PMILU}. \end{cases} \] Then, for every $p$, \begin{equation}\label{eq:transport2} k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad 0\le\lambda_p\le1. \end{equation} \lean{Proof/PivotRecurrence.lean} \end{lemma} \begin{proof} At $p=1$, the zero diagonal and the ordering give $e_1=a_1=s_1>0$ and $k_1=\delta_1=0$. Suppose the earlier pivots are positive with nonnegative slack. The recurrence therefore defines $e_p$. Subtract $s_p$, use $a_p-s_p=\sum_{q\to p}w_{qp}$, and for RILU rewrite its bracket as $s_q-r(s_q-w_{pq})$. This gives~\eqref{eq:transport2} without the bound on $\lambda_p$. Since $s_q\ge w_{pq}$ for $q<p$ and $\lambda_q\ge0$, it gives $k_p\ge0$. If $s_p>0$, then $e_p=s_p+k_p>0$.
+
+--- IE-24 line 193, similarity 0.07 ---
+NEW: At a PMILU sink $p>1$, $k_p\ge\delta_p=\varepsilon a_p>0$. At a RILU sink, take the path in the hypothesis. Since $s_{q_0}-w_{q_0q_1}>0$, the $q_0$ summand of $\delta_{q_1}$ is strictly positive. Thus $k_{q_1}>0$; for each following edge the term $w_{q_iq_{i+1}}k_{q_i}/e_{q_i}$ propagates strict positivity. All vertices before $p$ have already been treated in the induction, and the last step gives $k_p>0$. Hence $e_p>0$ at every sink as well. Finally $0\le k_p\le e_p$ because $s_p\ge0$, giving the asserted bounds on $\lambda_p$. This constructs a solution successively. Any solution must obey the same steps, so every solution has the stated properties. \end{proof}
+
+--- IE-24 line 204, similarity 0.06 ---
+NEW: We now return to the planar cut-cell grid. Throughout Sections~\ref{sec:algebra}--\ref{sec:assembly}, $c>0$ is fixed and $r=\varepsilon=ch^2$ in the applicable scheme. Constants may depend on $c$ and $\Omega$, but never on $h$ or on the array; $\lesssim$ suppresses such a constant. Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}. For a three-cell unit-weight chain at $\varepsilon=1/2$, these are $k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$.
+
+--- IE-24 line 212, similarity 0.79 ---
+  replace: [first step is to ensure every division is legitimate, even at tiny cut cells. \begin{lemma}[Pivots] -> [next lemma supplies exactly the geometric hypotheses]
+  replace: [slack]\label{lem:pivots}] -> [bounds used below. \begin{lemma}[Grid pivots and depth]\label{lem:pivots}]
+  insert: [] -> [the positive-weight graph is connected and nontrivial,]
+  replace: [pivots are positive, $0\le\lambda_p\le1$,] -> [$a_p>0$,]
+  replace: [\begin{equation}\label{eq:transport2} k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q. \end{equation}] -> [every sink has a branching ancestor as required by Lemma~\ref{lem:pivot-recurrence}. That lemma applies to both schemes, and $M$ is positive definite.]
+
+--- IE-24 line 233, similarity 0.75 ---
+  delete: [If $p$ is a sink, PMILU has $p>1$ and $\delta_p=ch^2a_p>0$.] -> []
+  delete: [RILU] -> []
+  replace: [Along] -> [It therefore has]
+  delete: [first edge $q\to q'$ of a] -> []
+  replace: [to $p$, $r w_{qq'}(s_q-w_{qq'})/e_q>0$, so $k_{q'}>0$; the recurrence propagates this positivity to $p$. This also completes the induction through sinks.] -> [and extra neighbor required by Lemma~\ref{lem:pivot-recurrence}. That lemma gives positive pivots.]
+  replace: [makes \eqref{eq:factor}] -> [makes~\eqref{eq:factor}]
+
+--- IE-24 line 411, similarity 0.99 ---
+  replace: [Theorem~\ref{thm:main}(1)]] -> [Theorem~\ref{thm:main}]]
+
+--- IE-24 line 804, similarity 0.99 ---
+  replace: [Theorem~\ref{thm:main}(1).] -> [Theorem~\ref{thm:main}.]
+
+--- IE-24 line 823, similarity 0.22 ---
+NEW: \section{What the proof leaves open}\label{sec:open} The planar argument gives an upper bound, not a sharp growth law for any particular domain; it does not prove that the order $h^{-1}$ is attained. Determining that growth and its dependence on the domain and elimination ordering remains open. The tangent-patch estimate uses a single transverse difference sequence; this paper makes no claim about spatial RILU.
+
+IE-24: 35 of 54 paragraphs verbatim in the combined paper
+
+== 2. IE-25: paragraphs not verbatim in the combined paper ==
+
+--- IE-25 line 19, similarity 0.65 ---
+  replace: [For] -> [We resolve Lee and Min's condition-number conjecture for perturbed MILU on]
+  replace: [matrices] -> [matrices: the $O(h^{-1})$ bound holds]
+  replace: [domain, we prove] -> [domain and fails in three dimensions. The planar conclusion follows from]
+  replace: [$O(h^{-1})$ bounds conjectured by Park et al. for] -> [companion]
+  replace: [and by Lee and Min for perturbed MILU, with parameter $ch^2$ for every fixed $c>0$.] -> [paper, whose theorem covers both schemes.]
+  replace: [three dimensions perturbed MILU fails:] -> [space,]
+  insert: [] -> [for every fixed $c>0$ with $\varepsilon=ch^2$,]
+  replace: [The planar proof controls differences across successive grid diagonals; the counterexample uses a] -> [A]
+  insert: [] -> [concentrates forward walks]
+  replace: [and] -> [while]
+  insert: [] -> [survives]
+  replace: [\vspace{-12pt} \section{Two questions, two dimensions}\label{sec:first} Park et al.~\cite{park} posed the planar RILU conjecture (IE-24).] -> [\section{The PMILU question}\label{sec:first}]
+  replace: [Min~\cite{lee-min} restated it and posed] -> [Min~\cite{lee-min}, \S4 after Definition~5, pose]
+  delete: [(IE-25)] -> []
+  insert: [] -> [dimensions]
+  replace: [three dimensions~\cite{catalog}. \begin{question}[IE-24: Park et al.; IE-25: Lee--Min]\label{q:both} On] -> [three. Its catalog form is IE-25~\cite{catalog}. \begin{question}[Lee--Min]\label{q:main} For]
+  replace: [domain, does some fixed $c>0$ give] -> [domain in dimension two or three, do there exist $c_\Omega,K_\Omega,h_\Omega>0$ such that PMILU with $\varepsilon=c_\Omega h^2$ has]
+  replace: [$\kappa_+(M^{-1}A)=O(h^{-1})$ as $h\to0$? IE-24 asks] -> [$\kappa_+(M^{-1}A)\le K_\Omega h^{-1}$]
+  replace: [planar RILU ($r=ch^2$); IE-25 for PMILU ($\varepsilon=ch^2$)] -> [every $0<h<h_\Omega$? The precise matrices are defined]
+  replace: [dimensions two and three.] -> [Section~\ref{sec:setting}.]
+  replace: [the specified] -> [its PMILU]
+  delete: [both RILU with $r=ch^2$ and] -> []
+  replace: [have] -> [has]
+  delete: [IE-24 has an affirmative answer;] -> []
+  replace: [Elimination moves forward along] -> [The planar case is Theorem~1.2 of]
+  replace: [grid diagonal. In the plane, inflow and outflow admit local estimates; near tangency we telescope differences in the sole transverse direction.] -> [companion preprint~\cite{planar}.]
+  insert: [] -> [forward]
+  replace: [\begin{center}\scalebox{1.1}{\input{figures/idea.tex}}\end{center}] -> [\begin{center}\input{figures/idea.tex}\end{center}]
+
+--- IE-25 line 66, similarity 0.10 ---
+NEW: \newpage \section{The matrices, earlier bounds, and scope}\label{sec:setting} This paper is for readers familiar with finite volumes, incomplete factorizations, elliptic Poincar\'e estimates and generalized Rayleigh quotients. The spatial argument also uses an elementary exponential bound for a random walk. The \href{https://github.com/savarin/NLA-IE-25-perturbed-milu-neumann-conditioning}{accompanying repository} uses \texttt{lean/Challenge.lean} to state only Lemma~\ref{lem:pivot-recurrence}; this is the sole lemma designated for Lean. The main theorem and the grid estimates are checked on paper.
+
+--- IE-25 line 75, similarity 0.97 ---
+  replace: [$s_p=2$.] -> [$s_p=2$; in space they are $6$ and $3$.]
+
+--- IE-25 line 96, similarity 0.72 ---
+  replace: [Both schemes set] -> [PMILU sets]
+  replace: [use] -> [uses]
+  replace: [their] -> [the]
+  replace: [recurrences are, respectively, \begin{align} e_p&=a_p-\sum_{q<p}\frac{w_{pq}}{e_q} \bigl[w_{pq}+(1-r)(s_q-w_{pq})\bigr] &&\text{(RILU)},\label{eq:rilu}\\ e_p&=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q &&\text{(PMILU)}.\label{eq:pmilu} \end{align}] -> [recurrence is \begin{equation}\label{eq:pmilu} e_p=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q. \end{equation}]
+  replace: [These are] -> [This is]
+  delete: [RILU Definition~4 in \S3 and] -> []
+  replace: [first-pivot exception in~\eqref{eq:pmilu}] -> [unperturbed first pivot]
+
+--- IE-25 line 120, similarity 0.48 ---
+NEW: \subsection{What was available} Byungjoon Lee and Chohong Min~\cite{lee-min} pose the PMILU conjecture in \S4 after Definition~5. They prove a rectangular RILU bound in \S5, Theorem~2; Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park} had posed that planar RILU conjecture (p.~122, repeated on p.~123) for their MILU--ILU mixture, Definition~2.3 (p.~120). The companion preprint~\cite{planar}, Theorem~1.2, proves the planar bounds for both RILU and PMILU on every smooth domain and for every fixed $c>0$. Hwang, Park, Lee, Hahn and Kang~\cite{hwang}, preprint \S2.1 and Proposition~2.5, prove localized condition-number bounds for SPD M-matrices with a positive self-loop and leave Neumann conditions to future work in \S5; our $A$ is singular and the estimate concerns its positive spectrum. The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform lower spectral bound'' in IE-25, give positive pivots and a uniform lower positive eigenvalue bound for fixed $c>0$. The spatial assertion here is a fixed-domain counterexample to the proposed upper bound.
+
+--- IE-25 line 136, similarity 0.94 ---
+  replace: [the questions}\label{sec:scope}] -> [IE-25}\label{sec:scope}]
+  insert: [] -> [PMILU]
+  replace: [proofs] -> [dimensional conclusions]
+  replace: [(Lemma~\ref{lem:pivots} and Section~\ref{sec:walk}),] -> [(Lemma~\ref{lem:pivots}),]
+
+--- IE-25 line 147, similarity 0.85 ---
+  replace: [For either planar question,] -> [In the plane,]
+  replace: [threshold, reduced so that $ch_\Omega^2<1$ for RILU.] -> [threshold.]
+  replace: [the theorem in fact works] -> [this holds]
+  replace: [For IE-25 in] -> [In]
+
+--- IE-25 line 156, similarity 0.04 ---
+NEW: \section{The pivot recurrence and the grid}\label{sec:algebra} The recurrence is finite ordered algebra; its positivity does not require geometry. Write $p\to q$ when $p<q$ and $w_{pq}>0$.
+
+--- IE-25 line 160, similarity 0.09 ---
+NEW: \begin{lemma}[Pivot recurrence]\label{lem:pivot-recurrence} Let $N\ge2$ and let $w_{pq}=w_{qp}\ge0$ ($1\le p,q\le N$), with $w_{pp}=0$ and $a_p=\sum_qw_{pq}>0$. Put $s_p=\sum_{q>p}w_{pq}$, and use the fixed order $1<\cdots<N$. Let $\varepsilon>0$. Consider the recurrence \[ e_1=a_1,\qquad e_p=(1+\varepsilon)a_p- \sum_{\substack{q<p\\w_{pq}>0}}\frac{w_{pq}}{e_q}s_q\quad(p>1). \] It has a solution, and every solution has $e_p>0$ for all $p$. For this solution define \[ k_p=e_p-s_p,\qquad \lambda_p=k_p/e_p,\qquad \delta_p=\varepsilon a_p\one_{\{p>1\}}. \] Then, for every $p$, \begin{equation}\label{eq:transport2} k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad 0\le\lambda_p\le1. \end{equation} \lean{Proof/PivotRecurrence.lean} \end{lemma} \begin{proof} At $p=1$, the zero diagonal and the ordering give $e_1=a_1=s_1>0$ and $k_1=\delta_1=0$. Suppose the earlier pivots are positive with nonnegative slack. The recurrence defines $e_p$. Subtract $s_p$ and use $a_p-s_p=\sum_{q\to p}w_{qp}$ to obtain~\eqref{eq:transport2} without the bound on $\lambda_p$. Its right side is nonnegative, so $k_p\ge0$. If $s_p>0$, then $e_p=s_p+k_p>0$. If $s_p=0$, then $p>1$ and $k_p\ge\delta_p=\varepsilon a_p>0$, so again $e_p>0$. Finally $0\le k_p\le e_p$ since $s_p\ge0$, giving $0\le\lambda_p\le1$. This constructs a solution successively, and every solution obeys the same induction. \end{proof}
+
+--- IE-25 line 191, similarity 0.05 ---
+NEW: For the page-one chain at $\varepsilon=1/2$, the arrays are $k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$. The next lemma verifies the hypotheses on the cut-cell graph. \begin{lemma}[Grid pivots]\label{lem:pivots} In dimension two or three, for sufficiently small $h$ the positive-weight graph is connected and nontrivial, and $a_p>0$ everywhere. Lemma~\ref{lem:pivot-recurrence} therefore applies to PMILU, and $M$ is positive definite. \end{lemma} \begin{proof} An open ball around a point in $C_p\cap\Omega$ also meets the cell interior, so each retained cell contains a point interior to both the cell and $\Omega$. A polygonal path in the open connected domain between two such points can be perturbed to avoid grid sets of codimension at least two: corners in the plane, and edges and vertices in space. Each face crossing then has a relative open neighborhood in $\Omega$, hence positive length or area. Thus the graph is connected. For small $h$, a ball in $\Omega$ contains a whole grid stencil, so the connected graph is nontrivial and every $a_p>0$. Lemma~\ref{lem:pivot-recurrence} gives positive pivots, and positive diagonal $E$ makes~\eqref{eq:factor} positive definite. \end{proof}
+
+--- IE-25 line 211, similarity 0.14 ---
+NEW: The planar assertion of Theorem~\ref{thm:main} is exactly the PMILU conclusion of Theorem~1.2 in the companion preprint~\cite{planar}, for the weights, ordering and first-pivot convention of Section~\ref{sec:setting}. We use that theorem without repeating its proof. The remaining sections prove the spatial assertion.
+
+--- IE-25 line 216, similarity 0.05 ---
+NEW: \section{PMILU as a killed forward walk}\label{sec:walk} We now work in dimension three, only with PMILU, and put $\varepsilon=ch^2$. Use $k,\lambda,\delta$ from Lemma~\ref{lem:pivot-recurrence}; in particular $e_p\ge s_p$. For later use, restate~\eqref{eq:transport2} as \begin{equation}\label{eq:transport3} k_p=\delta_p+\sum_{q<p}\frac{w_{pq}}{e_q}k_q,\qquad k_p=e_p-s_p. \end{equation}
+
+--- IE-25 line 572, similarity 0.98 ---
+  replace: [Theorem~\ref{thm:main}(2) and completes both answers.] -> [the spatial assertion of Theorem~\ref{thm:main}.]
+
+--- IE-25 line 601, similarity 0.51 ---
+  delete: [The planar argument gives an upper bound, not a sharp growth law for any particular domain; it does not prove that the order $h^{-1}$ is attained.] -> []
+  delete: [It does not address spatial RILU or other elimination orders.] -> []
+  insert: [] -> [Two natural remaining questions are whether some different fixed perturbation scaling restores an $O(h^{-1})$ spatial PMILU bound on every smooth domain, and how the best possible spatial growth depends on the elimination ordering. The construction separates the two transverse directions: the wall concentrates walks in one while an oscillation persists in the other.]
+
+IE-25: 19 of 33 paragraphs verbatim in the combined paper
+
+== 3. Combined paper: paragraphs in neither split paper verbatim ==
+--- combined line 19: \begin{document} \begin{abstract} For lexicographically ordered cut-cell Neumann matrices on every smooth planar domain, we prove the $O(h^{-1})$ bounds conject
+--- combined line 65: \newpage \section{The matrices, the earlier bounds, and the scope}\label{sec:setting} This paper is for readers familiar with finite volumes, incomplete factori
+--- combined line 72: \subsection{Grid and factorization} Let $d=2$ or $3$, and let $\Omega\subset\R^d$ be bounded, connected and open with smooth boundary. Retain the centers $p\in 
+--- combined line 93: Both schemes set $e_1=a_1$ and $E=\diag(e_p)$, and use \begin{equation}\label{eq:factor} M=(E+L_0)E^{-1}(E+L_0^T). \end{equation} For $p>1$ their pivot recurren
+--- combined line 120: \subsection{What was available} Park, Kim, Jung, Euntaek Lee and Chohong Min~\cite{park}, Definition~2.3 (p.~120), define MILU--ILU($r$), which is exactly the R
+--- combined line 134: The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform lower spectral bound'' in IE-24 and IE-25, already give positive piv
+--- combined line 141: \subsection{Matching the questions}\label{sec:scope} The grid, lexicographic order, control cells and length/area fractions are exactly \eqref{eq:weights}; the 
+--- combined line 151: For either planar question, fix any $c>0$. Theorem~\ref{thm:main}(1) gives $\kappa_+\le C^2h^{-1}$. Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem
+--- combined line 160: \section{The algebra shared by the two planar schemes}\label{sec:algebra} Throughout Sections~\ref{sec:algebra}--\ref{sec:assembly}, $d=2$, $c>0$ is fixed and $
+--- combined line 176: The first step is to ensure every division is legitimate, even at tiny cut cells. \begin{lemma}[Pivots and slack]\label{lem:pivots} For sufficiently small $h$, 
+--- combined line 198: Subtract $s_p$ from~\eqref{eq:pmilu} and use $a_p-s_p=\sum_{q\to p}w_{qp}$ to get $k_p=ch^2a_p+\sum_{q\to p}w_{qp}(1-s_q/e_q)$ for $p>1$. For RILU the bracket i
+--- combined line 205: If $p$ is a sink, PMILU has $p>1$ and $\delta_p=ch^2a_p>0$. For a RILU sink, let $S$ consist of it and all its directed ancestors. If no ancestor branches, ever
+--- combined line 386: \begin{proof}[Lower spectral bound in Theorem~\ref{thm:main}(1)] For $x^TM\one=0$, positive definiteness gives $\calM(x-b\one)=\calM(x)+b^2\calM(\one)\ge\calM(x
+--- combined line 779: \section{Assembling the planar estimate}\label{sec:assembly} Every localized estimate now has the form \[ \calA(X)\lesssim h^{-1}\calM(X)+h\calN(X). \] For infl
+--- combined line 798: \section{PMILU as a killed forward walk}\label{sec:walk} We now work in dimension three, only with PMILU. The algebra below applies to any of the finite connect
+--- combined line 1159: Translate each start by $D(1,0,-1)$ in grid indices. This leaves $T,U$ unchanged and increases $V$ by $2D$. Both endpoints lie in $|V|\le H/6$ for large $m$. By
+--- combined line 1188: \section{What the proof leaves open}\label{sec:open} The planar argument gives an upper bound, not a sharp growth law for any particular domain; it does not pro
+--- combined line 1196: Two natural remaining questions are whether some different fixed perturbation scaling restores an $O(h^{-1})$ spatial PMILU bound on every smooth domain, and ho
+18 of 70 combined paragraphs not verbatim in either split paper

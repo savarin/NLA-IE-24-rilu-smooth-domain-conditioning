@@ -1,23 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# A partial formalization: the Lean proves the paper's Lemma 3.1; Theorem 1.2 is checked on paper only.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "Planar RILU conditioning for Neumann cut-cell matrices"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let Ω be a bounded connected planar domain with smooth boundary and A the cut-cell
+    finite-volume matrix of the Neumann problem for the Laplacian on the grid of spacing h,
+    cells in lexicographic order. For every fixed c > 0, RILU with r = ch² and PMILU with
+    ε = ch² have positive pivots for small h, and every positive generalized eigenvalue of
+    (A, M) lies in [C⁻¹, Ch⁻¹], so the condition number without the zero eigenvalue is
+    O(h⁻¹). This answers catalog problem IE-24, the conjecture of Park, Kim, Jung, Lee and Min.
+    The proof is on paper; the Lean proves its pivot recurrence lemma, the algebra of both
+    recurrences over any symmetric nonnegative weights.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,47 +20,86 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.NA"]
+  msc2020: ["65F08", "65N08", "65F35"]
 
+# Sources follow the paper's Section 2.2. The paper takes the pivot recurrence and the weighted
+# cut-cell Poincaré argument from the catalog's partial results, so the catalog page "adapts".
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  # Write this list from the paper's Context paragraph: Palomar's review checks it against the paper.
-  # If the paper uses a source's arguments, that source "adapts", the paper "formalizes", and
-  # there is no original-proof entry.
-  - title: "Placeholder: the paper's title"
+  - title: "Planar RILU conditioning for Neumann cut-cell matrices"
     authors:
       - "Ezzeri Esa"
-    type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
+    type: "manuscript"
+    id: "https://github.com/savarin/NLA-IE-24-rilu-smooth-domain-conditioning"
     location: "paper/preprint.pdf and the Lean proof in this repository"
-    relationship: "other"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
+      The paper proves Theorem 1.2, the planar bounds for RILU and PMILU, adapting the
+      catalog's partial results (listed below) for the pivots and the lower bound. The Lean
+      formalizes only Lemma 3.1, the pivot recurrence; Theorem 1.2 is checked on paper only.
+      GPT 6.3 Astra constructs the proof. GPT 6.1 Sol writes the paper and formalizes its pivot
+      lemma in Lean. Claude Opus 5.5 checks it line by line. The author directs the research,
+      verification and exposition. The proof has not been examined in depth by human experts;
+      the novelty of its ideas has not been established.
+  - title: "IE-24: RILU conditioning for the Neumann problem on smooth planar domains"
+    authors: ["Alex Townsend (catalog maintainer)"]
     type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/2276c87c04c85b6ecf18a35b2acc8a8a99266e57/linear-systems-and-elimination/IE-24"
+    location: "Statement; \"Positive pivots and a uniform lower spectral bound\""
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Supplies the question. Its unnamed partial results give positive pivots and the uniform
+      lower bound; the paper takes their pivot recurrence and weighted cut-cell Poincaré
+      argument and reproduces them in full.
+  - title: "An efficient MILU preconditioning for solving the 2D Poisson equation with Neumann boundary condition"
+    authors: ["Yesom Park", "Jeongho Kim", "Yongwoo Jung", "Euntaek Lee", "Chohong Min"]
+    type: "article"
+    id: "doi:10.1016/j.jcp.2017.11.028"
+    location: "Definition 2.3 (p. 120); the conjecture on p. 122, repeated on p. 123"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Defines MILU–ILU(r), which is RILU, and poses the planar conjecture. Not used in the proof."
+  - title: "Optimal preconditioners on solving the Poisson equation with Neumann boundary conditions"
+    authors: ["Byungjoon Lee", "Chohong Min"]
+    type: "article"
+    id: "doi:10.1016/j.jcp.2021.110189"
+    location: "Section 3 after Definition 4; Section 4 after Definition 5; Section 5, Theorem 2"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+      Restates the RILU conjecture, poses the PMILU conjecture, and proves the RILU bound on
+      rectangles. Not used in the proof.
+  - title: "Localized Estimation of Condition Numbers for MILU Preconditioners on a Graph"
+    authors: ["Geonho Hwang", "Yesom Park", "Yueun Lee", "Jooyoung Hahn", "Myungjoo Kang"]
+    type: "article"
+    id: "doi:10.1137/24M1722134"
+    location: "Preprint arXiv:2501.00245v1, Section 2.1, Proposition 2.5 and Section 5"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Localized condition-number bounds for nonsingular M-matrices, with Neumann conditions
+      left to future work; cited in Section 2.2. Not used in the proof.
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    Partial: the Lean proves the paper's Lemma 3.1 in full, for RILU (with 0 < r < 1 and the
+    branching condition) and for PMILU (with ε > 0): the recurrence has a solution, every
+    solution has positive pivots, the slack identity holds, and 0 ≤ λ ≤ 1. Theorem 1.2 and the
+    other lemmas, on the grid, the domain and the eigenvalue bounds, are checked on paper only.
+    The proof library and Solution have zero holes; Challenge's intentional statement holes are
+    excluded from these counts.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Result.main_theorem"
+    - declaration: "NLA.IE24.rilu_pivot_recurrence"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.IE24.pmilu_pivot_recurrence"
       file: "lean/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -74,34 +108,85 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra"]
+      framework: "Codex"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        On 12 December 2026, in two 90-minute local sessions on the catalog, GPT 6.3 Astra wrote
+        the proofs the paper is written from: the spatial counterexample of IE-25 in the first,
+        the planar proof for RILU and PMILU in the second. Subagents of the same sessions
+        reviewed each proof line by line.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        It was asked to work through open problems of the catalog in timed passes.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        Separate GPT 6.1 Sol sessions. One checked the literature for earlier work. One wrote the
+        paper from the reviewed proofs, writing in full four steps an audit had called
+        compressed; three fresh readers, started by the writer, read drafts, and the writer revised. The
+        same writer applied the referee's fixes and split the paper into this one and the IE-25
+        paper. Another wrote the Lean statement and proof of Lemma 3.1 in one session; builds ran
+        under a local guard with a time limit and a memory cap.
+      prompting_notes: >-
+        The writer received the reviewed proofs, the audits and this repository's conventions,
+        and logged every change of reasoning for the referee. The Lean agent received the
+        paper's lemma and was to stop rather than change a statement it found false.
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        On 12 December a Claude Opus 5.5 helper with no earlier context audited both source
+        proofs and found them complete and correct. On 21 and 22 December a fresh Claude Opus
+        5.5 session refereed the paper, its revision and its split, and read the Lean statement
+        against the lemma. Claude Opus 5.5 checked the Lean statement against the paper, rebuilt
+        the repository and ran the recorded checks.
+      prompting_notes: >-
+        The referee read the proofs before the author's change log and read no other review.
+        Claude wrote the briefs for the other sessions and the repository's records; it wrote
+        no Lean.
   notes: >-
-    Placeholder: who did what, human and AI.
+    The Lean proves only Lemma 3.1; BLUEPRINT.md maps it to its files and marks every other
+    result of the paper as paper only. GPT 6.3 Astra constructs the proof. GPT 6.1 Sol writes the
+    paper and formalizes its pivot lemma in Lean. Claude Opus 5.5 checks it line by line. The
+    author directs the research, verification and exposition. The proof has not been examined in
+    depth by human experts; the novelty of its ideas has not been established. No human expert
+    has reviewed the proof.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    (1) The Lean states only the paper's Lemma 3.1, the algebra of the RILU and PMILU pivot
+    recurrences over any symmetric nonnegative weights with zero diagonal and positive row sums.
+    The grid, the domain, Lemma 3.2 that the grid weights meet the branching condition, and the
+    eigenvalue bounds of Theorem 1.2 are not formalized. (2) Cells are numbered from 0 in Lean and
+    from 1 in the paper. (3) Lean's division is total, so "every solution" includes any a zero
+    pivot would allow; the theorems prove there are none, which is slightly stronger than the
+    paper's statement.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
   reviewers:
-    - "Placeholder"
+    - "Claude Opus 5.5"
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    reviews/ holds one referee report in three dated parts by a Claude Opus 5.5 session that took
+    no part in writing the paper. On 21 December it read the combined IE-24/IE-25 preprint line by
+    line and found the proofs correct, with wording fixes only; on 22 December it re-checked the
+    revision, then the split into this paper and the IE-25 paper, and the Lean statement. Its
+    scripts and outputs are kept with it, with byte-for-byte copies of every revision it read.
+    reviews/README.md lists the change since. Before the paper was written, the source proofs had
+    two line-by-line reviews by subagents of the writing sessions and one audit by a Claude
+    helper, all finding them correct; those are working notes and are not kept here. No human
+    expert has reviewed the proof.
 
 alignment:
-  namespace: "Result"
+  namespace: "NLA.IE24"
   statements:
-    - source: "Placeholder: the source statement"
-      lean: "Result.main_theorem"
+    - source: "The paper's Lemma 3.1 (Pivot recurrence), RILU"
+      lean: "NLA.IE24.rilu_pivot_recurrence"
       module: "Solution"
-      status: "proved"
-      note: >-
-        Placeholder: how the Lean theorem matches the source.
+      status: "completed"
+      note: "The lemma's RILU case clause by clause, with the branching condition at every sink."
+    - source: "The paper's Lemma 3.1 (Pivot recurrence), PMILU"
+      lean: "NLA.IE24.pmilu_pivot_recurrence"
+      module: "Solution"
+      status: "completed"
+      note: "The lemma's PMILU case clause by clause."

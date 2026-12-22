@@ -1,0 +1,1200 @@
+\documentclass[11pt]{amsart}
+\usepackage{style}
+\usepackage{booktabs}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calE}{\mathcal E}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdfauthor={},pdftitle={Neumann cut-cell preconditioning: planar bounds and a spatial counterexample}}
+\title[Neumann cut-cell preconditioning]{Neumann cut-cell preconditioning:\\planar bounds and a spatial counterexample}
+\date{Preprint, 21 December 2026. Not peer reviewed.}
+\subjclass[2020]{65F08, 65F35, 65N08}
+\keywords{Neumann problem, incomplete factorization, RILU, perturbed MILU, cut cells}
+\begin{document}
+\begin{abstract}
+For lexicographically ordered cut-cell Neumann matrices on every smooth planar domain,
+we prove the $O(h^{-1})$ condition-number bounds conjectured by Lee and Min for RILU and
+perturbed MILU, with parameter $ch^2$ for every fixed $c>0$.
+In three dimensions perturbed MILU fails: one fixed smooth convex domain has positive
+pivots but condition number at least $C_ch^{-12/11}$ along $h=m^{-11}$.
+The planar proof controls differences across successive grid diagonals; the counterexample
+uses a curved wall in one transverse direction and an oscillation in the other.
+\end{abstract}
+\maketitle
+\vspace{-12pt}
+\section{Two questions, two dimensions}\label{sec:first}
+Lee and Min~\cite{lee-min} proposed the following bounds; their precise catalog forms
+are IE-24 and IE-25~\cite{catalog}. The matrices and recurrences are defined in
+Section~\ref{sec:setting}.
+\begin{question}[IE-24 and IE-25]\label{q:both}
+On each fixed bounded connected smooth domain, does some fixed $c>0$ give positive
+pivots and $\kappa_+(M^{-1}A)=O(h^{-1})$ as $h\to0$?
+IE-24 asks this for planar RILU with $r=ch^2$; IE-25 asks it for PMILU with
+$\varepsilon=ch^2$ in dimensions two and three.
+\end{question}
+\begin{theorem}\label{thm:main}
+For the cut-cell Neumann matrix $A$ and the specified preconditioner $M$:
+\begin{enumerate}
+\item In dimension two, on every bounded connected smooth domain and for every fixed
+$c>0$, both RILU with $r=ch^2$ and PMILU with $\varepsilon=ch^2$ have positive pivots
+for all sufficiently small $h$. Every positive generalized eigenvalue of $(A,M)$ lies in
+$[C^{-1},Ch^{-1}]$, where $C>0$ depends only on $c$ and the domain.
+\item In dimension three, one fixed bounded convex $C^\infty$ domain has positive PMILU
+pivots for every fixed $c>0$ and all small $h$, but
+$\kappa_+(M^{-1}A)\ge C_ch^{-12/11}$ along $h=m^{-11}$ for all large integers $m$,
+with $C_c>0$ independent of $m$.
+\end{enumerate}
+Thus IE-24 has an affirmative answer; IE-25 is affirmative in the plane and negative in space.
+\end{theorem}
+\noindent\textbf{The idea.}
+Elimination moves forward along the grid diagonal. In the plane, inflow and outflow admit
+local estimates; near tangency we telescope differences in the sole transverse direction.
+In space a parabolic wall concentrates walks into a strip $F$, while an oscillation in
+the other transverse direction survives. Forcing in $F$ then has a large energy quotient.
+\begin{center}\scalebox{1.1}{\input{figures/idea.tex}}\end{center}
+\noindent\textbf{A calculation by hand.}
+For three cells in a row with unit face weights, PMILU at $\varepsilon=1/2$ gives
+$e_1=1$, $e_2=(3/2)2-1=2$, and $e_3=3/2-1/2=1$.
+Its row sums are $M\one=(0,1,1/2)$: the first pivot is unperturbed.
+
+\newpage
+\section{The matrices, the earlier bounds, and the scope}\label{sec:setting}
+This paper is for readers familiar with finite volumes, incomplete factorizations,
+elliptic Poincar\'e estimates and generalized Rayleigh quotients. The spatial argument
+also uses an elementary exponential bound for a random walk. No formal verification
+is claimed.
+
+\subsection{Grid and factorization}
+Let $d=2$ or $3$, and let $\Omega\subset\R^d$ be bounded, connected and open with smooth
+boundary. Retain the centers $p\in h\mathbb Z^d$ whose closed control cells
+$C_p=p+[-h/2,h/2]^d$ meet the open set $\Omega$. Number the retained centers
+lexicographically. A step in any positive coordinate direction goes forward in this order.
+For face neighbors set
+\begin{equation}\label{eq:weights}
+ w_{pq}=h^{1-d}\operatorname{vol}_{d-1}(C_p\cap C_q\cap\Omega),\qquad
+ a_p=\sum_qw_{pq},\qquad s_p=\sum_{q>p}w_{pq};
+\end{equation}
+other weights are zero. Thus a full face has weight $1$, a face half inside has weight
+$1/2$, and a face meeting the domain only in a set of face measure zero has weight $0$.
+Let $A_{pp}=a_p$, $A_{pq}=-w_{pq}$ for $p\ne q$, and let $L_0$ be its strictly lower part.
+For a full interior planar cell, $a_p=4$ and $s_p=2$.
+The energy counts every undirected edge once:
+\[
+ \calA(x)=x^TAx=\sum_{p<q}w_{pq}(x_p-x_q)^2.
+\]
+For example, the three-cell chain on page one has
+$\calA(x)=(x_1-x_2)^2+(x_2-x_3)^2$.
+
+Both schemes set $e_1=a_1$ and $E=\diag(e_p)$, and use
+\begin{equation}\label{eq:factor}
+ M=(E+L_0)E^{-1}(E+L_0^T).
+\end{equation}
+For $p>1$ their pivot recurrences are, respectively,
+\begin{align}
+ e_p&=a_p-\sum_{q<p}\frac{w_{pq}}{e_q}
+       \bigl[w_{pq}+(1-r)(s_q-w_{pq})\bigr] &&\text{(RILU)},\label{eq:rilu}\\
+ e_p&=(1+\varepsilon)a_p-\sum_{q<p}\frac{w_{pq}}{e_q}s_q
+       &&\text{(PMILU)}.\label{eq:pmilu}
+\end{align}
+Sums use only positive-weight neighbors. These are Definitions~4 and~5 of
+Lee--Min~\cite{lee-min} in the neighbor-sum notation of the catalog~\cite{catalog}.
+The first-pivot exception in~\eqref{eq:pmilu} is part of the question.
+For the chain, general $\varepsilon>0$ gives
+$e_2=1+2\varepsilon$ and
+$e_3=\varepsilon(3+2\varepsilon)/(1+2\varepsilon)$; at zero perturbation its last pivot vanishes.
+
+For positive pivots $M$ is positive definite. Write $\calM(x)=x^TMx$ and let
+$\lambda_{\min,+}$ and $\lambda_{\max}$ denote the smallest positive and largest eigenvalues
+of $M^{-1/2}AM^{-1/2}$. We use
+\[
+ \kappa_+(M^{-1}A)=\lambda_{\max}/\lambda_{\min,+}.
+\]
+For example, for $A=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ and $M=I$,
+the eigenvalues are $0,2$, so $\kappa_+=1$. The zero from constants is always omitted.
+
+\subsection{What was available}
+Lee and Min~\cite{lee-min}, \S5, prove the rectangular RILU bound and propose the general-domain
+RILU and PMILU bounds in \S\S3--4; the present planar theorem allows curved smooth boundaries
+and both recurrences, and the spatial theorem disproves their universal PMILU bound.
+Park, Kim, Jung, Lee and Min~\cite{park}, pp.~115--116 and Definition~2.3, introduce a
+MILU--ILU mixture and report the desired order numerically on smooth planar domains;
+here the planar estimate is proved for~\eqref{eq:rilu} and~\eqref{eq:pmilu}.
+Hwang, Park, Lee, Hahn and Kang~\cite{hwang}, preprint \S2.1 and Proposition~2.5,
+prove localized condition-number bounds for SPD M-matrices with a positive self-loop
+and leave Neumann conditions to future work in \S5; our $A$ is singular and the estimate
+concerns its positive spectrum.
+
+The catalog's unnamed partial results~\cite{catalog}, under ``Positive pivots and a uniform
+lower spectral bound'' in IE-24 and IE-25, already give positive pivots and a uniform
+lower positive eigenvalue bound for each fixed $c>0$. We take the pivot recurrence and
+the weighted cut-cell Poincar\'e argument from those pages, and reproduce them below,
+including the geometric and interpolation details. The planar upper bound and the
+fixed-domain spatial counterexample are the remaining assertions proved here.
+
+\subsection{Matching the questions}\label{sec:scope}
+The grid, lexicographic order, control cells and length/area fractions are exactly
+\eqref{eq:weights}; the matrix and pivots are~\eqref{eq:factor}--\eqref{eq:pmilu}.
+Zero $A$-energy forces equality across every positive-weight edge. The graph is connected
+for small $h$ (Lemma~\ref{lem:pivots} and Section~\ref{sec:walk}), so constants are its whole
+kernel and exactly one generalized eigenvalue is zero. Our positive-spectrum convention
+therefore omits precisely the catalog's Neumann zero mode.
+
+For either planar question, fix any $c>0$. Theorem~\ref{thm:main}(1) gives
+$\kappa_+\le C^2h^{-1}$. Take $c_\Omega=c$, $K_\Omega=C^2$ and $h_\Omega$ the theorem's
+mesh threshold, reduced so that $ch_\Omega^2<1$ for RILU. All three constants are independent
+of $h$; the theorem in fact works for every fixed $c>0$, stronger than the requested existence.
+For IE-25 in space, the domain in Section~\ref{sec:wall} is independent of $c$.
+If $c_\Omega,K_\Omega,h_\Omega$ worked there, choose $c=c_\Omega$ and then arbitrarily large
+$m$ with $m^{-11}<h_\Omega$. The two bounds would give $C_cm^{12}\le K_\Omega m^{11}$,
+or $m\le K_\Omega/C_c$, a contradiction. Positive pivots persist, so failure is spectral.
+
+\section{The algebra shared by the two planar schemes}\label{sec:algebra}
+Throughout Sections~\ref{sec:algebra}--\ref{sec:assembly}, $d=2$, $c>0$ is fixed and
+$r=\varepsilon=ch^2$ in the applicable scheme. Constants may depend on $c$ and $\Omega$,
+but never on $h$ or on the array; $\lesssim$ suppresses such a constant.
+Write $p\to q$ for a positive-weight forward edge and put
+\[
+ k_p=e_p-s_p,\quad \lambda_p=k_p/e_p,\quad
+ \delta_p=\begin{cases}
+ ch^2\displaystyle\sum_{q\to p}\frac{w_{qp}(s_q-w_{qp})}{e_q},&\text{RILU},\\
+ ch^2a_p\one_{\{p>1\}},&\text{PMILU}.
+ \end{cases}
+\]
+Here $k_p$ is the pivot slack and $\lambda_p$ its fraction of the pivot.
+For the chain at $\varepsilon=1/2$ these arrays are
+$k=(0,1,1)$, $\lambda=(0,1/2,1)$ and $\delta=(0,1,1/2)$.
+
+The first step is to ensure every division is legitimate, even at tiny cut cells.
+\begin{lemma}[Pivots and slack]\label{lem:pivots}
+For sufficiently small $h$, all pivots are positive, $0\le\lambda_p\le1$, and
+\begin{equation}\label{eq:transport2}
+ k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q.
+\end{equation}
+Moreover, for $ch^2<1$,
+\begin{equation}\label{eq:pivotbounds}
+ 0\le\delta_p\le ch^2a_p,\qquad e_p\le(1+ch^2)a_p\le8,
+ \qquad \delta_p\ge c_0h^2\quad\text{if }p\in\Omega, d(p,\partial\Omega)>6h,
+\end{equation}
+where one may take $c_0=c/4$ for RILU and $c_0=4c$ for PMILU.
+\end{lemma}
+\begin{proof}
+The positive-weight graph is connected. An open ball around a point in $C_p\cap\Omega$
+also meets the cell interior, so each retained cell contains a point interior to both
+the cell and $\Omega$. A polygonal path in the
+open connected domain between two such points can be perturbed to avoid grid corners;
+each face crossing then has positive length inside $\Omega$. For small $h$, a ball in
+$\Omega$ contains a whole grid stencil, including a vertex with two full forward edges.
+In particular the connected graph is nontrivial and $a_p>0$ everywhere.
+
+Subtract $s_p$ from~\eqref{eq:pmilu} and use $a_p-s_p=\sum_{q\to p}w_{qp}$ to get
+$k_p=ch^2a_p+\sum_{q\to p}w_{qp}(1-s_q/e_q)$ for $p>1$.
+For RILU the bracket in~\eqref{eq:rilu} is
+$s_q-r(s_q-w_{qp})$, giving the same identity with the displayed RILU $\delta_p$.
+At $p=1$, $e_1=a_1=s_1$, $k_1=\delta_1=0$.
+Inductively $k_p\ge0$, so $e_p=s_p+k_p>0$ whenever $s_p>0$.
+
+If $p$ is a sink, PMILU has $p>1$ and $\delta_p=ch^2a_p>0$.
+For a RILU sink, let $S$ consist of it and all its directed ancestors.
+If no ancestor branches, every other vertex of $S$ has its sole forward neighbor in $S$.
+No edge can enter $S$ from outside, since its initial vertex would then be an ancestor;
+none can leave $S$ by the sole-neighbor property. Connectedness would force $S$ to be
+the whole graph, contradicting the interior branch. Thus an ancestor $q$ has two forward
+edges. Along the first edge $q\to q'$ of a path to $p$,
+$r w_{qq'}(s_q-w_{qq'})/e_q>0$, so $k_{q'}>0$; the recurrence propagates this positivity
+to $p$. This also completes the induction through sinks. Positive diagonal $E$ makes
+\eqref{eq:factor} positive definite.
+
+Since $s_q\le e_q$, the RILU formula gives $\delta_p\le ch^2\sum_{q\to p}w_{qp}$;
+the PMILU bound is immediate. The subtracted terms of both pivot formulas are nonnegative,
+giving $e_p\le(1+ch^2)a_p\le8$. At depth $>6h$ both predecessors have two full forward
+edges, so each of the two RILU summands is at least $ch^2/8$.
+In PMILU such a cell has a retained negative-coordinate neighbor, so cannot be the first
+vertex; thus $p>1$ and $a_p=4$. This proves~\eqref{eq:pivotbounds}.
+\end{proof}
+
+We next separate the forward error from the variance among children; tangency affects
+only the second term. For $s_p>0$ define
+\[
+ \bar x_p=s_p^{-1}\sum_{p\to q}w_{pq}x_q,\qquad
+ f_p=x_p-\bar x_p,\qquad
+ V_p(x)=\sum_{p\to q}w_{pq}(x_q-\bar x_p)^2.
+\]
+At a sink set $\bar x_p=V_p=0$ and $f_p=x_p$.
+For two unit forward weights and child values $1,3$, the mean is $2$ and the variance
+is $2$; the forward error at value $x_p=2$ is zero.
+Put $\calN(x)=\sum_pa_px_p^2$ and $\calE(x)=\sum_ps_pf_p^2$.
+For that one cell $\calE$ contributes zero, whereas $\calN$ contributes $4a_p$.
+
+\begin{lemma}[Energy identity]\label{lem:energy}
+For every real array,
+\begin{align}
+ \calA(x)&=\sum_p\bigl(s_pf_p^2+V_p(x)\bigr),\label{eq:Aenergy}\\
+ \calM(x)&=\sum_p\bigl(s_pf_p^2+\lambda_pV_p(x)+\delta_px_p^2\bigr)
+       \le\calA(x)+ch^2\calN(x).\label{eq:Menergy}
+\end{align}
+\end{lemma}
+\begin{proof}
+At each parent, expand $x_p-x_q=f_p+(\bar x_p-x_q)$.
+The cross term vanishes by the definition of the weighted mean; summing gives~\eqref{eq:Aenergy}.
+The factor formula gives
+$\calM(x)=\sum_p(e_px_p-s_p\bar x_p)^2/e_p$.
+Subtracting the forward-error square at each parent gives explicitly
+\[
+ \frac{(ex-s\bar x)^2}{e}-s(x-\bar x)^2
+ =(e-s)x^2+(s^2/e-s)\bar x^2=kx^2-(k/e)s\bar x^2.
+\]
+Insert~\eqref{eq:transport2} into the sum of its first terms and reindex:
+\[
+ \sum_pk_px_p^2=\sum_p\delta_px_p^2+
+       \sum_q\lambda_q\sum_{q\to p}w_{qp}x_p^2.
+\]
+The remaining difference is $\sum_q\lambda_qV_q(x)$.
+All these formulas also hold at sinks, where $s_p=0$ and $k_p=e_p$.
+The inequality follows from $\lambda_p\le1$ and $\delta_p\le ch^2a_p$.
+\end{proof}
+
+\section{Mass, interpolation, and the lower spectral bound}\label{sec:mass}
+Two estimates are needed: a mass bound for localization, and a Poincar\'e estimate for
+the positive spectrum. We give the cut-cell details so that no lower bound on individual
+face fractions is assumed. A center is \emph{deep} if it lies in $\Omega$ at distance $>6h$.
+For example, every center whose $7h$ ball lies in $\Omega$ is deep; a retained center outside
+$\Omega$ is not.
+
+The geometric step moves small boundary weights inward without dividing by them.
+\begin{lemma}[Short inward paths]\label{lem:paths}
+There are constants $J,\alpha>0$ such that every nondeep retained center $p$ has a path
+of at most $J$ grid edges to a deep center $p_*$, each edge of weight at least $\alpha a_p$.
+Each edge and each endpoint is used by at most a fixed number of these paths.
+\end{lemma}
+\begin{proof}
+Cover the boundary by finitely many graph charts with one coordinate directed inward.
+This is possible because a unit normal has a nonzero coordinate component.
+For this geometric argument only, reflect and exchange axes to write $y<g(x)$ with
+$|g'|\le K$, using one uniform $K$ for the finite cover. Choose smaller chart neighborhoods
+whose closures lie in the original ones. Their positive margins will contain every
+bounded-step path below once $h$ is small. For each nondeep center choose a nearest
+boundary point and a smaller chart containing it; the center is within $6h$ of that
+point (or within one cell diameter if exterior), and so lies in the larger chart.
+
+Let $w$ be the bottom face fraction of a nondeep cell in such a chart. The top fraction
+is at most $w$. If a vertical side has fraction $b>0$, the graph at that side is at least
+$bh$ above the bottom height. For a horizontal displacement into the cell of at most
+$bh/(2\max(1,K))$, it remains at least $bh/2$ above the bottom. Thus a bottom interval
+of that length lies in the domain, and $w\ge b/(2\max(1,K))$. Summing the four faces gives
+\[
+ a_p\le\bigl(2+4\max(1,K)\bigr)w.
+\]
+Inward steps keep the same horizontal footprint and lower the face, so their weights
+are nondecreasing and at least $w\ge\alpha a_p$.
+
+The initial height above the graph at the horizontal center is $O(h)$: the cell meets
+$\Omega$ and its diameter is $\sqrt2h$. If a point is vertically $s$ below a $K$-Lipschitz
+graph, every point on that graph is at distance at least $s/\sqrt{1+K^2}$.
+Indeed, if its horizontal separation is $r$, its vertical separation is at least
+$(s-Kr)_+$. For $K>0$ the minimum occurs at $r=Ks/(1+K^2)$ and equals
+$s^2/(1+K^2)$; for $K=0$ it occurs at $r=0$ and gives the same formula.
+The initial excess is at most $(K+1)h/2$, by the same cell-intersection argument.
+After $J$ inward steps the vertical depth is at least $[J-(K+1)/2]h$.
+Choosing an integer $J>(K+1)/2+6\sqrt{1+K^2}+1$ therefore reaches distance $>6h$.
+The chart margins exclude all other boundary pieces along the path.
+Finally, any start whose path uses a specified edge or endpoint is within $J$ grid steps
+of it. There are at most $(2J+3)^2$ such centers, up to the fixed chart choices.
+\end{proof}
+
+The path estimate gives the mass control used later.
+\begin{lemma}[Mass and Poincar\'e]\label{lem:mass}
+Uniformly for small $h$,
+\begin{equation}\label{eq:mass}
+ \calN(x)\lesssim h^{-2}\calM(x)+\calA(x),\qquad
+ \min_b\calN(x-b\one)\lesssim h^{-2}\calA(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Path Cauchy--Schwarz and the weight lower bound give
+\[
+ a_p|x_p-x_{p_*}|^2\le(J/\alpha)
+      \sum_{\text{edges on the path}}w_{qr}|x_q-x_r|^2.
+\]
+Use $a_px_p^2\le2a_p|x_p-x_{p_*}|^2+2a_px_{p_*}^2$.
+Each deep endpoint receives only boundedly many paths, $a_p\le4$, and deep starting
+vertices can be included directly. Sum using bounded edge congestion to obtain
+\begin{equation}\label{eq:transfer}
+ \calN(x)\lesssim\calA(x)+\sum_{p\ {\rm deep}}x_p^2.
+\end{equation}
+The last bound in~\eqref{eq:pivotbounds} and~\eqref{eq:Menergy} control the sum by
+$c_0^{-1}h^{-2}\calM(x)$, proving the first assertion.
+
+For the second, set $\Omega_{3h}=\{z\in\Omega:d(z,\partial\Omega)>3h\}$ and bilinearly
+interpolate the nodal values on every grid square meeting this offset, obtaining $u$.
+Neighboring interpolants have the same linear trace on their shared edge, so this
+piecewise polynomial is an $H^1$ function on the offset.
+Every such square and every control cell at one of its four vertices lies in $\Omega$:
+their points are at most $\sqrt2h+\sqrt2h/2=3\sqrt2h/2<3h$ from some point of the
+square in the offset.
+Consequently all relevant grid edges have weight one. If the two horizontal edge
+differences on a square are $a,b$, direct integration gives
+\[
+ \int_{\text{square}}|\partial_1u|^2=(a^2+ab+b^2)/3
+       \le(a^2+b^2)/2,
+\]
+and the same formula holds vertically. Each edge belongs to at most two squares, so
+$\int_{\Omega_{3h}}|\nabla u|^2\lesssim\calA(x)$.
+
+The Poincar\'e constant on $\Omega_{3h}$ is uniform. To see this, choose a fixed tubular
+neighborhood of the smooth compact boundary with inward distance coordinate $d$, and
+a smooth cutoff $\chi(d)$ equal to one near zero and zero before leaving the neighborhood.
+For small $h$ the change $d\mapsto d+3h\chi(d)$ has derivative $1+3h\chi'(d)$ between
+$1/2$ and $3/2$. In physical coordinates it is
+$\Phi_h(z)=z+3h\chi(d(z))\nabla d(z)$ in the tube, and the identity elsewhere.
+The normal-coordinate map is strictly increasing, sends its lower endpoint $0$ to $3h$,
+and is the identity near the tube's other endpoint. Thus it maps $\Omega$ onto $\Omega_{3h}$.
+Furthermore
+\[
+ D\Phi_h=I+3h\bigl(\chi'(d)\nabla d\otimes\nabla d+\chi(d)D^2d\bigr)=I+O(h),
+\]
+uniformly on the fixed tube. Its derivative, inverse derivative, Jacobian and inverse
+Jacobian are therefore uniformly bounded. Apply Poincar\'e on the fixed connected domain $\Omega$
+to $u\circ\Phi_h$ and change variables. For some constant $b$ this yields
+\[
+ \int_{\Omega_{3h}}|u-b|^2\lesssim
+ \int_{\Omega_{3h}}|\nabla u|^2\lesssim\calA(x).
+\]
+Every deep center is the lower left vertex of a distinct grid square entirely in
+$\Omega_{3h}$, since $6h-\sqrt2h>3h$. On one square the bilinear mass matrix is
+$h^2G\otimes G$, where
+$G=\left(\begin{smallmatrix}1/3&1/6\\1/6&1/3\end{smallmatrix}\right)$ has eigenvalues
+$1/2,1/6$. Its tensor square has least eigenvalue $1/36$, so each squared nodal deviation obeys
+\[
+ h^2|x_p-b|^2\le36\int_{\text{square}}|u-b|^2.
+\]
+Distinct lower-left lattice squares have disjoint interiors, so their integrals do not
+overcount. Sum over these deep squares, then use~\eqref{eq:transfer} on $x-b\one$ and
+$\calA(x-b\one)=\calA(x)$. This gives the second assertion of~\eqref{eq:mass}.
+\end{proof}
+
+\begin{proof}[Lower spectral bound in Theorem~\ref{thm:main}(1)]
+For $x^TM\one=0$, positive definiteness gives
+$\calM(x-b\one)=\calM(x)+b^2\calM(\one)\ge\calM(x)$.
+Choose $b$ by~\eqref{eq:mass} and apply~\eqref{eq:Menergy}:
+\[
+ \calM(x)\le\calA(x)+ch^2\calN(x-b\one)\le(1+cC_\Omega)\calA(x).
+\]
+Under $y=M^{1/2}x$, the zero mode is $M^{1/2}\one$; Euclidean orthogonality to that mode
+is exactly $x^TM\one=0$. The positive generalized spectrum is therefore the Rayleigh
+spectrum on this $M$-orthogonal complement of constants.
+Thus $\lambda_{\min,+}\ge(1+cC_\Omega)^{-1}$. This reproduces the catalog's lower bound;
+the remaining planar task is an upper bound valid for every array.
+\end{proof}
+
+\section{Localizing the upper bound}\label{sec:localize}
+Let $n=(n_1,n_2)$ be the outward normal. We first choose the cover with enough room
+for every stencil and short path used in the proof. At a boundary point with $n_1+n_2<0$,
+choose an inflow neighborhood on which this inequality persists. With $n_1+n_2>0$,
+choose an outflow neighborhood on which $n_1+n_2>\eta>0$ for some local $\eta$.
+At $n_1+n_2=0$ the components are nonzero, opposite and equal in magnitude.
+If necessary exchange the axes so that the second component is positive. In a small
+neighborhood the boundary is $y=g(x)$, the domain is below it, and
+$3/4\le g'\le5/4$. Exchanging axes preserves both forward grid directions; no reflection
+of the ordering is made in this part of the proof. This is only a renaming of coordinates
+in the local geometry: we keep the original total order, pivot values, and distinguished
+first vertex. Every face edge still points from its negative to its positive coordinate
+endpoint after the renaming. We do not recompute PMILU in a different total order.
+
+For each point take nested open neighborhoods $U\Subset V\Subset W$ of the indicated
+type, with graph rectangles when needed. Add interior neighborhoods and use compactness
+of $\overline\Omega$ to keep finitely many smaller sets $U$ covering it.
+Choose a smooth partition $\sum_\nu\phi_\nu=1$ on a fixed neighborhood of
+$\overline\Omega$, with $\operatorname{supp}\phi_\nu\Subset V_\nu$.
+There is a positive minimum margin $\rho$ from these supports to the relevant larger
+chart boundaries. All stencil radii and path lengths below are bounded by a fixed number
+$J_0$ of grid steps (enlarge $J_0$ after fixing the finitely many charts).
+Take $h$ so small that $(J_0+10)h<\rho/10$. Every retained center lies within
+$\sqrt2h/2$ of $\overline\Omega$, so the partition covers the centers too. All local
+computations, including the immediate neighbors of supports and endpoints of short
+paths, then stay in their larger charts. This supplies the cover margins used below.
+
+For example, on a disk the diagonal direction $(1,1)$ points inward on one arc,
+outward on the opposite arc, and is tangent at two points; the cover also includes
+interior disks. Write $X=\phi x$ for one localized array.
+
+The factor formula is useful because a smooth cutoff has a small commutator.
+\begin{lemma}[Localization]\label{lem:local}
+For each fixed cutoff in the cover,
+\begin{equation}\label{eq:local}
+ \calM(\phi x)\lesssim\calM(x)+h^2\calN(x),\qquad
+ \calN(\phi x)\lesssim\calN(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $Bx=(E+L_0^T)x$. At a vertex,
+\[
+ (B(\phi x))_p=\phi_p(Bx)_p+
+        \sum_{p\to q}w_{pq}(\phi_p-\phi_q)x_q.
+\]
+Since $|\phi_p-\phi_q|\le Ch$ and $s_p\le e_p$, weighted Cauchy--Schwarz gives
+\[
+ \frac1{e_p}\left|\sum_{p\to q}w_{pq}(\phi_p-\phi_q)x_q\right|^2
+ \le Ch^2\frac{s_p}{e_p}\sum_{p\to q}w_{pq}x_q^2
+ \le Ch^2\sum_{p\to q}w_{pq}x_q^2.
+\]
+Use $(a+b)^2\le2a^2+2b^2$, sum, and reindex the last sum to bound it by $\calN(x)$.
+The second assertion follows directly from the bounded cutoff.
+\end{proof}
+
+Inflow is the easy boundary direction: the diagonal flow does not leave the domain.
+\begin{lemma}[Interior and inflow]\label{lem:inflow}
+On an interior or inflow patch,
+\begin{equation}\label{eq:inflow}
+ \calA(X)\le2\sqrt{\calN(X)\calM(X)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a cell with $X_p\ne0$, the incoming total face weight is at most the outgoing
+total: $a_p-s_p\le s_p$. In the interior both are $2$.
+For inflow, follow lines parallel to $(1,1)$ from a backward face segment in $\Omega$.
+A first outward crossing of the boundary in the cell would have nonnegative dot product
+with the outward normal, contrary to $n_1+n_2<0$. The line therefore reaches a forward
+face inside $\Omega$. Projection onto the line perpendicular to $(1,1)$ gives a
+measure-preserving injection of these incoming segments into outgoing segments, up to
+grid corners of length zero: all coordinate faces have the same projection factor
+$1/\sqrt2$. Away from corners a diagonal line enters a square once and exits once;
+the incoming left and bottom portions have disjoint projections. Thus $2s_p\ge a_p$.
+
+Let $S=\sum_pX_p\sum_{p\to q}w_{pq}(X_p-X_q)=\sum_ps_pX_pf_p$.
+Expansion and edge reindexing give
+\[
+ 2S-\calA(X)=\sum_{p\to q}w_{pq}(X_p^2-X_q^2)
+ =\sum_p\bigl(s_p-(a_p-s_p)\bigr)X_p^2\ge0.
+\]
+Finally $|S|\le(\sum_ps_pX_p^2)^{1/2}(\sum_ps_pf_p^2)^{1/2}
+\le\sqrt{\calN(X)\calM(X)}$ by~\eqref{eq:Menergy}.
+\end{proof}
+
+\section{Outflow: slack from a backward path}\label{sec:outflow}
+At outflow we instead prove $\lambda_p\gtrsim h$ wherever a forward variance of $X$
+can be nonzero. These vertices lie in the support and its immediate grid neighborhood.
+The cover margins of Section~\ref{sec:localize} apply to this entire set.
+
+The first step produces slack at centers with a fixed number of mesh widths of depth.
+\begin{lemma}[Outflow slack]\label{lem:outflow}
+On an outflow patch and its required neighboring vertices, $\lambda_p\ge c_1h$ for
+small $h$. Consequently $\calA(X)\lesssim h^{-1}\calM(X)$ there.
+\end{lemma}
+\begin{proof}
+Use signed distance $d$, positive inside, in a larger boundary chart. Since $\nabla d=-n$
+on the boundary, shrink the chart so that
+$-\partial_1d-\partial_2d\ge\eta/2$ throughout it. Choose a Lipschitz cutoff
+$0\le\xi\le1$ supported in this chart and equal to one on a fixed neighborhood of
+the target vertices and their short inward paths. For all grid vertices set
+\[
+ b_p=\gamma h\xi(p)\,[1-\exp\{-\beta(d(p)/h-6)\}]_+,
+\]
+and zero outside the cutoff support. For example, at $d=7h$ and $\xi=1$,
+$b_p=\gamma h(1-e^{-\beta})$. We prove $\lambda_p\ge b_p$ by induction in the ordering.
+The first vertex cannot be deep, so its barrier value is zero.
+
+If $b_p>0$, then $d(p)>6h$, both predecessors have unit weights and $s_p=2$.
+For a uniformly chosen predecessor $q=p-he_i$, put $Z=(d(q)-d(p))/h$.
+The signed distance is $1$-Lipschitz, so $|Z|\le1$; Taylor expansion, with a bounded
+Hessian on the fixed chart, gives
+\[
+ \E Z=-\tfrac12(\partial_1d+\partial_2d)+O(h)\ge\eta/8.
+\]
+For $|Z|\le1$, the Taylor remainder in the exponential is at most
+$\beta^2e^\beta/2$. Choose $\beta>0$ so that
+$\beta e^\beta/2\le\eta/8$. Then
+$\E e^{-\beta Z}\le1-\beta\eta/8+\beta^2e^\beta/2\le1$.
+For the untruncated $H(v)=1-e^{-\beta(v/h-6)}$,
+\[
+ \E H(d(q))=1-e^{-\beta(d(p)/h-6)}\E e^{-\beta Z}\ge H(d(p)).
+\]
+Replacing $H$ by $G=H_+$ raises the predecessor average and leaves its positive current
+value unchanged. Hence $\sum_{q\to p}G(d(q))\ge2G(d(p))$ when $G(d(p))>0$.
+Because $0\le G\le1$ and $|\xi(q)-\xi(p)|\le Ch$,
+\[
+ \sum_{q\to p}b_q\ge2b_p-C\gamma h^2.
+\]
+Choose $\gamma$ small enough that $b_p\le1/2$ and
+$C\gamma+4\gamma^2\le c_0$, with $c_0$ from~\eqref{eq:pivotbounds}.
+Since $2b_p^2/(1-b_p)\le4\gamma^2h^2$, the induction hypothesis gives
+\[
+ k_p\ge\delta_p+\sum_{q\to p}b_q
+ \ge2b_p+(c_0-C\gamma)h^2\ge\frac{2b_p}{1-b_p}.
+\]
+Where $b_p>0$, $s_p=2$ and $\lambda_p\ge b_p$ is equivalent to
+$k_p\ge2b_p/(1-b_p)$. Thus the induction closes. At vertices with $b_p=0$ the assertion already
+follows from nonnegativity. In particular $\lambda_p\gtrsim h$ where $\xi=1$ and $d\ge7h$.
+
+It remains to reach shallow centers, including centers just outside $\Omega$.
+At the patch center one outward normal component is positive. Shrink the larger chart
+so that this same component stays uniformly positive there. With this coordinate as
+the vertical direction, $\Omega$ is a subgraph with bounded slope and its inward direction
+is a negative coordinate direction, hence backward in the ordering.
+The proof of Lemma~\ref{lem:paths}, with depth $7h$ in place of $6h$, gives from a
+shallow target $p_0$ a path $p_0,p_1,\ldots,p_J$ of bounded length, with
+$p_{i+1}\to p_i$, $d(p_J)>7h$, and
+$w_{p_{i+1}p_i}\ge\alpha a_{p_i}$. The latter inequality holds at each receiving cell:
+its inward face dominates its own row sum by the same side-face argument, not merely
+the row sum at $p_0$. Apply that face bound with $p_i$ as starting cell at each step;
+the same $\alpha$ works throughout the chart. All centers stay where $\xi=1$, by the fixed margins.
+Using $e_{p_i}\le2a_{p_i}$ in~\eqref{eq:transport2} gives
+\[
+ \lambda_{p_i}=k_{p_i}/e_{p_i}
+ \ge\frac{w_{p_{i+1}p_i}}{e_{p_i}}\lambda_{p_{i+1}}
+ \ge(\alpha/2)\lambda_{p_{i+1}}.
+\]
+At the endpoint the already proved deep estimate applies, so the bounded number of
+steps loses only the fixed factor $(\alpha/2)^J$.
+Finally~\eqref{eq:Aenergy}--\eqref{eq:Menergy} imply
+$\calA(X)\le\max(1,(c_1h)^{-1})\calM(X)$.
+\end{proof}
+
+\section{Tangency: removing thin cells}\label{sec:tangent}
+Only the tangent patches remain. Their nearly diagonal boundary leaves pivot slack
+too small for the outflow estimate. We will control the variance by a difference
+estimate from one grid diagonal to the next.
+
+Use grid units in one such chart: centers are $(i,j)\in\mathbb Z^2$ and the domain is
+$y<g(x)$, with $3/4\le g'\le5/4$. Take a closed horizontal interval strictly inside
+the graph rectangle but containing the support and all required neighboring cells.
+At its endpoints $a,b$, extend $g$ by
+$g(a)+g'(a)(x-a)$ for $x<a$ and $g(b)+g'(b)(x-b)$ for $x>b$.
+This extension is $C^1$, is globally increasing, and retains the same slope bounds.
+Only these properties will be used; no pivot is computed on the extension.
+
+To justify using the entire subgraph, extend $X$ by zero to its retained grid centers.
+If $S$ is its support, the support of the replacement $Y$ below is contained in
+$S\cup(S-e_1)$.
+The energy $\calA(X)$ uses only edges touching its support, and $\calE(X)$ only parents
+in the support or one backward step from it. The modification below adds at most one
+backward step to the support; its energy and residual then use at most two further
+grid steps. All these cells lie in the original chart by the fixed margins.
+Their retained status and face fractions therefore agree with the original domain.
+Every other energy summand is zero. Thus estimates on this infinite subgraph are
+estimates for the original finite array, while its actual pivots are used only in
+$\calE(X)\le\calM(X)$.
+
+At a retained center choose a point interior to both the cell and the subgraph.
+Moving it horizontally to the right face preserves the strict subgraph inequality and
+gives a relative open interval there, so the right face has positive fraction.
+If the top face is positive, $g$ at its right endpoint exceeds the top height; hence
+the whole right face is inside, since $g$ is increasing. A thin cell here means $s_p<1/2$;
+for example, a cell with right fraction $1/10$ and no top face is thin.
+Replace its value by that of its right neighbor:
+\[
+ Y_p=\begin{cases}X_{p+e_1},&s_p<1/2,\\X_p,&s_p\ge1/2,\end{cases}
+ \qquad Z=X-Y,\qquad F_p=Y_p-\bar Y_p.
+\]
+For the example, $Y_p$ equals the sole forward child's value, so $F_p=0$.
+Both arrays have finite support.
+
+This replacement pays only the weighted error at thin cells and makes the new residual unweighted.
+\begin{lemma}[Thin-cell replacement]\label{lem:thin}
+On the extended subgraph,
+\begin{equation}\label{eq:thin}
+ \calA(X-Y)\lesssim\calE(X),\qquad \sum_pF_p^2\lesssim\calE(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $s=s_p<1/2$, the top fraction is zero and the right fraction is $s$.
+For center $(i,y)$, $g(i+1/2)=y-1/2+s$. The slope lower bound gives
+$g(i-1/2)\le y-1/2+s-3/4<y-1/2$, so the left face is empty.
+The portion of the bottom face above which the graph exceeds the bottom height has
+length at most $4s/3$, again by the slope lower bound. Thus $a_p\le7s_p/3$.
+The right neighbor's right fraction is at least $\min(1,s+3/4)\ge3/4$, so that neighbor
+is unchanged. Hence $F_p=0$ at each changed cell and
+\[
+ \sum_pa_pZ_p^2\le\tfrac73\sum_{p\ {\rm changed}}s_p(X_p-X_{p+e_1})^2
+ \le\tfrac73\calE(X).
+\]
+For any array $Z$, edgewise $(Z_p-Z_q)^2\le2Z_p^2+2Z_q^2$ gives
+$\calA(Z)\le2\sum_pa_pZ_p^2$. This proves the first assertion.
+At an unchanged cell $Z_p=0$, $F_p=f_p(X)+\bar Z_p$ and $s_p\ge1/2$.
+Weighted Cauchy--Schwarz gives at that cell
+\[
+ F_p^2\le2f_p(X)^2+2s_p^{-1}\sum_{p\to q}w_{pq}Z_q^2
+ \le4s_pf_p(X)^2+4\sum_{p\to q}w_{pq}Z_q^2.
+\]
+Summing and reindexing the last term gives
+\[
+ \sum_{p\ {\rm unchanged}}F_p^2
+ \le4\calE(X)+4\sum_p\sum_{p\to q}w_{pq}Z_q^2
+ \le4\calE(X)+4\sum_qa_qZ_q^2.
+\]
+This proves the second assertion, since the other residuals vanish.
+\end{proof}
+
+\section{A difference estimate across grid diagonals}\label{sec:transverse}
+Index level $t$ by centers $(i,t-i)$. Let $j_t$ be the first index with positive top face.
+It is characterized by
+\begin{equation}\label{eq:j}
+ g(i+1/2)+i-1/2>t.
+\end{equation}
+The left side increases between $7/4$ and $9/4$ per index and tends to both infinities,
+so $j_t$ exists and $j_{t+1}\in\{j_t,j_t+1\}$.
+The top's right endpoint is $(i+1/2,t-i+1/2)$, so strict inequality at that endpoint
+means positive top length; equality gives length zero. This also handles a graph through a grid corner.
+If the index advances, the new top face is full: its left endpoint is the previous
+top's right endpoint at the same height and is strictly inside the subgraph.
+
+Let $p_i$ be the fraction of forward weight assigned to the right child at level $t$.
+Writing $j=j_t$, we have, on retained cells,
+\begin{equation}\label{eq:prob}
+ p_i=1\ (i<j),\qquad p_j=a\in[1/2,1),\qquad p_i=1/2\ (i>j).
+\end{equation}
+For $i\ge j+1$, positivity of the top at $j$ gives
+\[
+ g(i-1/2)\ge g(j+1/2)>t-j+1/2>t-i+1/2.
+\]
+Thus the entire top at $i$ lies inside, and so does its right face: both forward weights
+are one. At $j$ the right weight is one and the top weight is in $(0,1]$; before $j$
+the top weight is zero. This proves all three cases of~\eqref{eq:prob}.
+For example, with a full right face and a half top face, $a=2/3$.
+Here unadorned $a$ is a branching probability; $a_p$ continues to denote a row sum.
+
+Write $Y_{t,i}$ and $F_{t,i}$ for the level arrays, and define the transverse differences
+\[
+ z_{t,i}=Y_{t,i+1}-Y_{t,i},\qquad i\ge j_{t-1}.
+\]
+Both cells exist: they are the children of a branching cell on the preceding level.
+For child values $1,3$ this difference is $2$ and their unit-weight parent variance is
+$z_{t,i}^2/2=2$. In general each forward variance is
+$w_Rw_T/(w_R+w_T)$ times the squared child difference, with coefficient at most one.
+
+The right child has index $i+1$ on the next level, and the top child has index $i$.
+The forward equation is $Y_{t,i}=p_iY_{t+1,i+1}+(1-p_i)Y_{t+1,i}+F_{t,i}$.
+Subtract adjacent equations and set $l=j_{t-1}$, $j=j_t$, $z=z_{t+1}$:
+\begin{equation}\label{eq:R}
+ z_t=R_tz+\nabla F_t,\qquad
+ (R_tz)_i=(1-p_i)z_i+p_{i+1}z_{i+1},\quad i\ge l,
+ \qquad (\nabla F_t)_i=F_{t,i+1}-F_{t,i}.
+\end{equation}
+If $l=j-1$, the first row is $(R_tz)_{j-1}=az_j$ and never uses $z_{j-1}$.
+Indeed the input $z_{t+1}$ starts at $j_t$, the output $z_t$ at $j_{t-1}$, and the
+otherwise undefined input has coefficient $1-p_{j-1}=0$.
+All column and row sums are at most one: the first column sums to $1-a$ if $l=j$
+and to $1$ otherwise, and later column sums are $1$; the exceptional row sums are
+$a$ and $3/2-a$, both at most $1$.
+Define $D_t=\|z_{t+1}\|^2-\|R_tz_{t+1}\|^2$ using Euclidean norms.
+For an interior row with equal probabilities, its averaging loss is
+$(z_i-z_{i+1})^2/4$.
+
+We now show that this loss also controls the boundary term in summation by parts.
+\begin{lemma}[Loss and boundary term]\label{lem:loss}
+With $w=R_tz$,
+\begin{align}
+ D_t&\ge a(1-a)z_j^2+\tfrac12(a-\tfrac12)z_{j+1}^2
+       +\tfrac12(1-a)(z_j-z_{j+1})^2
+       +\tfrac14\sum_{i\ge j+1}(z_i-z_{i+1})^2,\label{eq:loss}\\
+ z_j^2&\le4D_t,\qquad
+ |\langle w,\nabla F_t\rangle|\le C\|F_t\|\sqrt{D_t}.\label{eq:cross}
+\end{align}
+\end{lemma}
+\begin{proof}
+For nonnegative $b,d$ with $b+d\le1$,
+\[
+ bu^2+dv^2-(bu+dv)^2
+ =bd(u-v)^2+(1-b-d)(bu^2+dv^2).
+\]
+Apply this row by row with $b=1-p_i$, $d=p_{i+1}$, and add any missing column mass.
+At row $j$, $b=1-a$, $d=1/2$, so its two terms are
+\[
+ \tfrac12(1-a)(z_j-z_{j+1})^2+
+ (a-\tfrac12)\bigl((1-a)z_j^2+\tfrac12z_{j+1}^2\bigr).
+\]
+Rows $i\ge j+1$ give the last sum in~\eqref{eq:loss}.
+If $l=j$, column $j$ has missing mass $a$, contributing $az_j^2\ge a(1-a)z_j^2$.
+If $l=j-1$, its extra first row has loss $a(1-a)z_j^2$.
+This proves~\eqref{eq:loss}, with some nonnegative terms discarded.
+
+For the stronger direct boundary bound, if $l=j$ use the full missing mass
+$a\ge1/2$ to get $D_t\ge z_j^2/2$. If $l=j-1$, the branching index has just advanced,
+so the current top is full and $a=1/2$. In this case the entire loss is exactly
+\[
+ D_t=\tfrac14z_j^2+\tfrac14\sum_{i\ge j}(z_i-z_{i+1})^2,
+\]
+because the first row is $z_j/2$ and all later rows are successive averages.
+In particular the extra-row loss is $z_j^2/4$.
+Thus $z_j^2\le4D_t$ in both cases, with no look-ahead to the next level.
+If $a\le3/4$, the difference term in~\eqref{eq:loss} has coefficient at least $1/8$,
+giving $z_{j+1}^2\le2z_j^2+2(z_j-z_{j+1})^2\le24D_t$.
+If $a>3/4$, the coefficient of $z_{j+1}^2$ is at least $1/8$, giving $z_{j+1}^2\le8D_t$.
+Also $\sum_{i\ge j+1}(z_i-z_{i+1})^2\le4D_t$.
+
+For finitely supported arrays, summation by parts gives
+\[
+ \langle w,\nabla F_t\rangle=-w_lF_{t,l}
+           +\sum_{i>l}(w_{i-1}-w_i)F_{t,i}.
+\]
+The boundary row is either $w_l=(1-a)z_j+z_{j+1}/2$ or $w_l=az_j$.
+The first possible transition coefficient, present only when $l=j-1$, is
+$az_j-((1-a)z_j+z_{j+1}/2)$.
+The transition from row $j$ to row $j+1$ is
+$(1-a)z_j-z_{j+1}/2-(z_{j+2}-z_{j+1})/2$.
+All subsequent coefficients are averages of two successive differences of $z$:
+$w_{i-1}-w_i=((z_{i-1}-z_i)+(z_i-z_{i+1}))/2$.
+Using $(u+v)^2\le2u^2+2v^2$ (and its three-term version), their squared sum is at most
+\[
+ C\left(z_j^2+z_{j+1}^2+\sum_{i\ge j+1}(z_i-z_{i+1})^2\right)\le CD_t.
+\]
+Cauchy--Schwarz now gives~\eqref{eq:cross}.
+\end{proof}
+
+\begin{proof}[Tangent-patch estimate]
+Square~\eqref{eq:R}, use $\|\nabla F_t\|\le2\|F_t\|$ and Lemma~\ref{lem:loss}, and apply
+$2C\|F_t\|\sqrt{D_t}\le D_t/2+2C^2\|F_t\|^2$:
+\[
+ \|z_t\|^2\le\|z_{t+1}\|^2-\tfrac12D_t+C'\|F_t\|^2.
+\]
+All arrays have finite support. Sum from any level $t$ to a level beyond the last nonzero level
+and discard the nonpositive loss terms to obtain
+$\|z_t\|^2\le C'\sum_{s\ge t}\|F_s\|^2$.
+For the finite set $I$ of nonzero $z$ levels, this implies
+\[
+ \sum_{r\in I}\|z_r\|^2\le C'\sum_s\#\{r\in I:r\le s\}\|F_s\|^2
+ \le C'|I|\sum_s\|F_s\|^2.
+\]
+There are $O(h^{-1})$ possibly nonzero levels: the original support lies in a fixed
+bounded physical chart, and the replacement moves it only one grid step.
+The variance formula and $s_p\le2$ therefore give
+\[
+ \calA(Y)\le2\sum_t\|F_t\|^2+\sum_t\|z_{t+1}\|^2
+ \lesssim h^{-1}\sum_t\|F_t\|^2\lesssim h^{-1}\calE(X).
+\]
+Finally $\calA(X)\le2\calA(Y)+2\calA(X-Y)\lesssim h^{-1}\calM(X)$ by
+Lemma~\ref{lem:thin} and $\calE(X)\le\calM(X)$.
+\end{proof}
+
+\section{Assembling the planar estimate}\label{sec:assembly}
+Every localized estimate now has the form
+\[
+ \calA(X)\lesssim h^{-1}\calM(X)+h\calN(X).
+\]
+For inflow and interior this follows from~\eqref{eq:inflow} and
+$2\sqrt{NM}\le hN+h^{-1}M$; for outflow and tangency the mass term may simply be added.
+Because $x=\sum_\nu\phi_\nu x$, edgewise Cauchy--Schwarz for the fixed number of cutoffs gives
+$\calA(x)\lesssim\sum_\nu\calA(\phi_\nu x)$.
+Apply localization and the mass bound:
+\[
+ \calA(x)\lesssim h^{-1}\calM(x)+h\calN(x)
+ \lesssim h^{-1}\calM(x)+h\calA(x).
+\]
+In other words, $\calA(x)\le C_1h^{-1}\calM(x)+C_2h\calA(x)$ for constants fixed before $h$.
+Choose $h\le(2C_2)^{-1}$ and absorb the final term. Thus
+$\calA(x)\lesssim h^{-1}\calM(x)$ for every array, giving $\lambda_{\max}\lesssim h^{-1}$.
+Together with Section~\ref{sec:mass} this proves Theorem~\ref{thm:main}(1).
+
+\section{PMILU as a killed forward walk}\label{sec:walk}
+We now work in dimension three, only with PMILU. The algebra below applies to any of
+the finite connected positive-weight graphs in question. Put $\varepsilon=ch^2$,
+$\delta_1=0$, $\delta_p=\varepsilon a_p$ for $p>1$. The same subtraction as before gives
+\begin{equation}\label{eq:transport3}
+ k_p=\delta_p+\sum_{q<p}\frac{w_{pq}}{e_q}k_q,\qquad k_p=e_p-s_p.
+\end{equation}
+For connectivity in three dimensions, perturb the interior connecting paths to avoid
+grid edges and vertices, the sets of codimension at least two. Each face crossing then
+has a relative open neighborhood in $\Omega$, hence positive face area.
+Positive pivots follow as in the PMILU part of Lemma~\ref{lem:pivots}; in particular $e_p\ge s_p$.
+No spatial spectral estimate is being inferred from the planar argument.
+
+Define two forward transition matrices
+\[
+ P_{pq}=\one_{\{q>p\}}w_{pq}/e_p,\qquad
+ Q_{pq}=\one_{\{q>p\}}w_{pq}/s_p,
+\]
+with the row of $Q$ zero at a sink. For example, for three full forward faces and
+$e_p=4$, the three $P$ transition probabilities are $1/4$ and the killing probability
+is $1/4$, whereas the three $Q$ probabilities are $1/3$.
+The $P$ walk dies at $p$ with probability $k_p/e_p$; conditional on survival it follows
+$Q$. The $Q$ walk stops only at a sink. Both matrices are strictly upper triangular.
+
+The next identity bounds where the perturbation can pay for the factor energy.
+\begin{lemma}[Transport and killing]\label{lem:kill}
+For a set $G$ of vertices,
+\begin{equation}\label{eq:kill}
+ \sum_{p\in G}\frac{k_p^2}{e_p}
+ \le\sum_q\delta_q\Prob_q^Q\{\text{visit }G\},\qquad
+ \sum_p\frac{k_p^2}{e_p}=\sum_p\delta_p.
+\end{equation}
+If $x=Qx+f$, then
+\begin{equation}\label{eq:Mwalk}
+ \calM(x)\le2\sum_p(k_p^2/e_p)x_p^2+2\sum_ps_pf_p^2.
+\end{equation}
+Also $M\one=\delta$ and $\lambda_{\min,+}\le1$.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:transport3} reads $k=\delta+P^Tk$.
+The finite series $k=\sum_{j\ge0}(P^T)^j\delta$ says that sources of mass $\delta_q$
+send total arriving mass $k_p$ to $p$, measured just before its killing decision.
+A fraction $k_p/e_p$ dies there; surviving mass takes its next step according to $Q$.
+Thus the proportion of arriving mass sent from $p$ to $q$ is
+$(s_p/e_p)Q_{pq}=P_{pq}$.
+Multiplying this arriving mass by its killing
+probability gives $k_p^2/e_p$. Every unit dies exactly once, because the directed graph
+is finite and at a sink $s_p=0$, $k_p=e_p$. This proves conservation of killed mass.
+Couple the walk with $Q$ by using the same forward choices until killing; death in
+$G$ implies that the coupled $Q$ walk visits $G$. Summing over sources proves the inequality.
+
+Since $(E+L_0^T)x$ has entries $k_px_p+s_pf_p$,
+\eqref{eq:Mwalk} follows from $(u+v)^2\le2u^2+2v^2$ and $s_p^2/e_p\le s_p$.
+Also $(E+L_0^T)\one=k$ and $E+L_0=(I-P^T)E$, so
+$M\one=(I-P^T)k=\delta$.
+The first row of $E+L_0$ contains only its diagonal entry $e_1$, so $M_{11}=e_1$.
+For the first coordinate vector $v$, $v^TM\one=\delta_1=0$ and
+$v^TAv=A_{11}=a_1=e_1=M_{11}=v^TMv$.
+Thus its Rayleigh quotient on the $M$-orthogonal complement of constants is $1$,
+which bounds $\lambda_{\min,+}$ above by $1$.
+\end{proof}
+
+It now suffices to construct an array with large $\calA(x)/\calM(x)$: every Rayleigh
+quotient is at most $\lambda_{\max}$, with no orthogonality restriction for this upper end.
+
+\section{One fixed smooth convex wall}\label{sec:wall}
+For physical coordinates $z\in\R^3$ introduce
+\[
+ t=z_1+z_2+z_3,\qquad u=z_1-2z_2+z_3,\qquad v=z_1-z_3.
+\]
+For example, a step of length $h$ in coordinate $1$ changes $(t,u,v)$ by $(h,h,h)$;
+the absolute determinant of this invertible coordinate change is $6$.
+Choose a smooth even convex function $\psi$ that vanishes on $[-1,1]$ and grows
+quadratically at infinity. One explicit choice has $\psi(0)=\psi'(0)=0$ and
+\[
+ \psi''(s)=\begin{cases}\exp(-1/(|s|-1)),&|s|>1,\\0,&|s|\le1.\end{cases}
+\]
+The exponential is flat at $|s|=1$, so this defines a smooth function; its second
+derivative tends to $1$ at infinity, giving quadratic growth. Set
+\begin{equation}\label{eq:domain}
+ \Omega=\{z:t^2-u+\psi(u)+\psi(v)<0\}.
+\end{equation}
+At $(t,u,v)=(0,1/2,0)$ the defining expression is $-1/2$.
+It is convex and coercive: quadratic growth gives $\psi(s)\ge a s^2-C$ for some $a>0$,
+so $t^2-u+\psi(u)+\psi(v)\ge t^2+a(u^2+v^2)-u-2C\to\infty$ as
+$|(t,u,v)|\to\infty$. Its negative sublevel is therefore nonempty, bounded and convex.
+A critical point of a differentiable convex function is a global minimum, whose value
+here is negative. Thus its zero level has nonzero gradient. The implicit function
+theorem gives a $C^\infty$ boundary, and convexity gives connectedness.
+The domain is now fixed independently of $c$ and all grid scales.
+
+Put $H=h^{-1}$ and use the integer grid coordinates $(T,U,V)=H(t,u,v)$ of cell centers.
+For a positive integer $m$ let
+\begin{equation}\label{eq:scales}
+ H=m^{11},\quad L=m^{10},\quad W=L^2/H=m^9,\quad B=m^6,\quad D=m^5=\sqrt L.
+\end{equation}
+For example $W/L=m^{-1}$, $B/\sqrt L=m$, and $D^2=L$;
+these three relations will respectively give a shallow wall, a very likely strip,
+and a persistent oscillation. Every forward step increases $T$ by one. In directions
+$1,2,3$ the $(U,V)$ increments are
+\[
+ (1,1),\quad(-2,0),\quad(1,-1).
+\]
+On $|u|,|v|<1$ the wall is exactly $U=b(T)=T^2/H$, with the domain above it.
+Moreover every retained cell with $|T|\le6L$ satisfies
+\begin{equation}\label{eq:wallmargin}
+ U\ge b(T)-4
+\end{equation}
+for large $m$. Indeed the defining function gives $u>t^2$ at every interior point.
+Choose a point of $C_p\cap\Omega$ for a retained cell. At that point,
+$U+\Delta U>b(T+\Delta T)$.
+Displacements within that cell satisfy $|\Delta T|\le3/2$ and $|\Delta U|\le2$, whereas
+$|b(T+\Delta T)-b(T)|\le(18L+9/4)/H=o(1)$ for $|T|\le6L$.
+Thus $U>b(T)-2-o(1)$, proving the sufficient margin $4$.
+The margin $4$ also suffices to ensure all faces are full when $U>b(T)+4$
+and the entire cell lies in $|u|,|v|<1$.
+
+\section{Drift, reach, and a narrow strip}\label{sec:probability}
+For $|T|\le6L$ and $|U|,|V|\le3H/4$, all faces are in the exact wall patch for large $m$.
+Write $w_1,w_2,w_3$ for the forward face fractions. Swapping local coordinates $1$ and
+$3$ preserves $T,U$ and face area, so $w_1=w_3$. Swapping local coordinates $1$ and $2$
+sends face $2$ to face $1$, preserves $T$, and increases $U$ by
+$3(1/2-\xi_1)\ge0$, where $\xi_1\in[-1/2,1/2]$ is the original local coordinate.
+Thus $w_1\ge w_2$. Finally, increasing coordinate $1$ has derivative
+$1-2T/H>0$ on $U-b(T)$ in this patch. Project a point interior to both a retained cell
+and the domain onto the relative interior of forward face $1$; it stays strictly inside
+the domain. A relative neighborhood of that endpoint in the face is also inside, so $w_1>0$.
+Consequently there is no sink here and the $Q$ drift of $U$ is
+\begin{equation}\label{eq:drift}
+ \E(\Delta U\mid T,U,V)=\frac{2(w_1-w_2)}{2w_1+w_2}\ge0.
+\end{equation}
+It is zero at full cells, where the three choices have equal probabilities.
+
+We will use the same elementary tail bound for both reaching and staying near the wall.
+\begin{lemma}[Adverse excursions]\label{lem:tail}
+Over at most $8L$ steps, an adverse displacement of size $a>0$ against nonnegative
+drift has probability at most $\exp(-a^2/(64L))$. The same bound holds in either
+direction at zero drift, and for stopped walks.
+\end{lemma}
+\begin{proof}
+Let $Y$ be the increment in the adverse direction, so $|Y|\le2$ and its conditional
+mean is at most zero. The chord bound for $e^{sY}$ on $[-2,2]$ gives, for $s\ge0$,
+\[
+ \E(e^{sY}\mid\text{past})
+ \le\cosh(2s)+\tfrac12\E(Y\mid\text{past})\sinh(2s)
+ \le\cosh(2s)\le e^{2s^2}.
+\]
+For the last inequality, the derivative of $\log\cosh x$ is $\tanh x\le x$ for
+$x\ge0$, and both sides vanish at zero. Iteration bounds the exponential moment by
+$e^{16Ls^2}$. Markov's inequality gives $e^{16Ls^2-sa}$; setting $s=a/(32L)$
+gives the claim. For a stopping time $\tau$, use signed increments
+$\one_{\{n<\tau\}}\Delta U_n$. The indicator is known before increment $n$, so their
+conditional moment bound persists. Padding the remaining increments with zeros proves
+the stopped version. A maximal adverse-hit event can be treated by stopping on its first hit;
+below we instead also allow a union over the possible endpoint levels.
+\end{proof}
+
+Define the following sets of retained centers:
+\begin{align*}
+ \mathcal B&=\{-5L\le T\le3L,\ U\le12W,\ |V|\le H/2\},\\
+ F&=\{2L\le T\le3L,\ U\le b(T)+B,\ |V|\le H/4\}.
+\end{align*}
+For example at $T=2L$ the strip $F$ occupies $4W-4\le U\le4W+B$.
+By~\eqref{eq:wallmargin} and injectivity of the integer coordinate map,
+$|\mathcal B|\le CHLW$ and $|F|\le CHLB$: there are $O(L)$ levels, at most $O(W)$
+$U$ indices in the box or $O(B)$ in the strip, and $O(H)$ possible $V$ indices.
+The notation $O_N(m^{-N})$ below means a bound with a constant for each fixed $N$;
+the exponential tails imply it for every $N>0$.
+
+First, sources outside the large box almost never reach the narrow strip.
+\begin{lemma}[Reaching the strip]\label{lem:reach}
+Uniformly over starts outside $\mathcal B$,
+$\Prob^Q\{\text{visit }F\}=O_N(m^{-N})$ for every $N>0$.
+\end{lemma}
+\begin{proof}
+A start after level $3L$ cannot visit $F$. A start before $-5L$ must first reach that
+level, where~\eqref{eq:wallmargin} gives $U\ge25W-4$; condition on that entrance point.
+For a start within $[-5L,3L]$ to have any chance of reaching $F$, bounded increments
+force $|V|\le H/4+8L$ and $U\le9W+B+16L$. Thus if it is outside $\mathcal B$,
+its only possible exclusion is $U>12W$ (since $8L=o(H)$).
+At a retained start in the window,~\eqref{eq:wallmargin} also gives $U\ge-4$.
+Applying $|\Delta U|\le2$ and $|\Delta V|\le1$ over at most $8L$ steps to the start bounds,
+every continuation satisfies
+\[
+ -4-16L\le U_r\le9W+B+32L,\qquad |V_r|\le H/4+16L.
+\]
+Both signed $U$ bounds are $o(H)$, and $L/H\to0$, so all these continuations stay in
+$|U|,|V|<3H/4$ for large $m$.
+The same is true at the conditioned entrance point if any successful continuation exists.
+If the increment bounds prohibit success, its probability is zero. Otherwise the start
+bounds place every continuation in the patch, so~\eqref{eq:drift} holds without conditioning
+on eventual success.
+A visit to $F$, where $U\le9W+B$, requires a negative displacement of at least $2W$
+from $U>12W$, and still more from $U\ge25W-4$.
+Union over at most $8L+1$ possible visiting times and apply Lemma~\ref{lem:tail}.
+The bound is $(8L+1)e^{-W^2/(16L)}$, which decays faster than every power of $m^{-1}$
+because $W^2/L=m^8$.
+\end{proof}
+
+Next, a sizeable interior set is likely to follow the rising wall into $F$.
+\begin{lemma}[Staying in the strip]\label{lem:strip}
+If $0\le T_0\le L$, $2W\le U_0\le3W$ and $|V_0|\le H/6$, then at each integer
+level $j\in[2L,3L]$ the $Q$ walk is in $F$ with probability at least $1/2$, uniformly
+for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+Write $U_r,V_r$ for the coordinates at absolute level $r$, so the initial coordinates
+are $U_{T_0}=U_0$ and $V_{T_0}=V_0$.
+Through level $3L$ the bounds $|V|\le H/6+3L<H/4$ and
+$|U|\le3W+6L<3H/4$ keep the entire walk in the patch, with no sink.
+The wall is nondecreasing on these nonnegative levels.
+If $i<j$ is a time in the layer $U_i\le b(i)+4$, then
+$U_{i+1}\le b(j)+5$, since the largest positive increment is $1$.
+After the last such time and before $j$ all cells are full, so the drift is zero.
+If there is no such time, the initial value is $U_{T_0}\le3W<b(j)$.
+Thus $U_j>b(j)+B$ requires a zero-drift positive excursion of at least $B-5$.
+
+For each deterministic $r\in\{T_0+1,\ldots,j\}$, on the past-measurable event that
+level $r-1$ is in the layer and level $r$ is outside it, start a trial at $r$ and stop
+on its next visit to the layer. Its initial value satisfies $U_r\le b(j)+5$.
+Also include an initial trial at $T_0$ if its cell is outside the layer, with
+$U_{T_0}\le3W<b(j)$. Condition each trial on its own past; before stopping its increments
+have zero drift, including a possible step into the layer, since that step starts at
+a full cell. Lemma~\ref{lem:tail} bounds a positive displacement of $B-5$ by
+$e^{-(B-5)^2/(64L)}$. Integrating this conditional bound gives the same unconditional bound.
+If the endpoint is above $b(j)+B$, the trial after its actual last layer visit (or the
+initial trial if there was no layer visit) did not stop and had that displacement.
+Thus last exit is used only to cover failure, never as a conditioning event.
+A union over at most $3L+1$ deterministic trials gives failure probability at most
+$(3L+1)e^{-(B-5)^2/(64L)}=o(1)$, because $B^2/L=m^2$.
+Together with the deterministic $V$ bound, this proves the claim.
+\end{proof}
+
+\section{A small factor energy from strip forcing}\label{sec:forcing}
+Set $\theta=\pi/(2D)$ and
+\[
+ f=L^{-1}\one_F\sin(\theta V),\qquad x=(I-Q)^{-1}f.
+\]
+For example, at $V=D$ the forcing in $F$ is $1/L$, at $V=0$ it is zero, and a shift
+$V\mapsto V+2D$ changes its sign. The inverse is a finite series: $x_p$ is the
+expected accumulated forcing along a forward walk from $p$.
+Only $L+1$ levels carry forcing, so $|x_p|\le(L+1)/L\le2$.
+A path accumulates absolute forcing at most $2$, and none unless it visits $F$.
+Thus $|x_p|\le2\Prob_p^Q\{\text{visit }F\}$, which by Lemma~\ref{lem:reach} is
+$O_N(m^{-N})$ outside $\mathcal B$.
+
+To bound killed mass in $\mathcal B$, enlarge its possible source region to
+\[
+ \mathcal B'=\{-5L\le T\le3L,\ U\le18W,\ |V|\le2H/3\}.
+\]
+For example, the upper $U$ margin between these boxes is $6W$.
+A start before $-5L$ must reach that level with $U\ge25W-4$.
+For a start in the window to reach $\mathcal B$, bounded increments require
+$|V|\le H/2+8L$ and $U\le12W+16L$.
+If it lies outside $\mathcal B'$, its only possible exclusion is therefore $U>18W$.
+All paths from potentially successful starts satisfy
+\[
+ -4-16L\le U_r\le12W+32L,\qquad |V_r|\le H/2+16L.
+\]
+The lower bound follows from the same retained-start bound $U\ge-4$; the upper bounds
+follow from at most $8L$ further steps. Thus every continuation remains in the patch
+for large $m$.
+A visit now requires a drop of at least $6W$. The proof of Lemma~\ref{lem:reach}, with
+this destination and margin, gives
+\begin{equation}\label{eq:reachB}
+ \sup_{q\notin\mathcal B'}\Prob_q^Q\{\text{visit }\mathcal B\}=O_N(m^{-N}).
+\end{equation}
+The box has $|\mathcal B'|\le CHLW$.
+
+These estimates make the transport bound quantitative.
+\begin{lemma}[Factor energy of the forcing]\label{lem:smallM}
+For every fixed $c>0$, $\calM(x)\le C_c m^8$ for all large $m$.
+\end{lemma}
+\begin{proof}
+The domain is fixed and bounded, so there are $O(H^3)$ retained cells and
+$\sum_p\delta_p\le6\varepsilon\,O(H^3)$.
+Apply~\eqref{eq:kill} to $\mathcal B$, splitting sources inside and outside
+$\mathcal B'$, and use~\eqref{eq:reachB}:
+\[
+ \sum_{p\in\mathcal B}k_p^2/e_p\le C\varepsilon HLW+
+      O_N(\varepsilon H^3m^{-N}).
+\]
+Writing $\mu_p=k_p^2/e_p$, split the factor-energy sum between the box and its complement:
+\begin{align*}
+ \sum_p\mu_px_p^2&\le4\sum_{p\in\mathcal B}\mu_p+
+             C_Nm^{-2N}\sum_p\mu_p\\
+ &\le C\varepsilon HLW+C_N\varepsilon H^3(m^{-N}+m^{-2N}).
+\end{align*}
+Here $\varepsilon H^3=cm^{11}$. Taking $N$ arbitrarily large makes the tails smaller
+than any prescribed inverse power of $m$. The other term in~\eqref{eq:Mwalk} is bounded by
+\[
+ \sum_ps_pf_p^2\le3L^{-2}|F|\le CHB/L.
+\]
+Thus $\calM(x)\le C(\varepsilon HLW+HB/L)$ up to negligible tails.
+With~\eqref{eq:scales} these two quantities are $cm^8$ and $m^7$, respectively.
+Absorb the tails into $C_cm^8$.
+\end{proof}
+
+The oscillation survives because face weights in the patch do not depend on $V$.
+\begin{lemma}[Surviving oscillation]\label{lem:oscillation}
+For the starts of Lemma~\ref{lem:strip},
+\begin{equation}\label{eq:oscillation}
+ x_p=\sin(\theta V_p)\alpha_p,\qquad \alpha_p\ge\alpha_0>0
+\end{equation}
+uniformly for large $m$. For fixed $(T_p,U_p)$ the multiplier is independent of $V_p$
+within the indicated starting range.
+\end{lemma}
+\begin{proof}
+The entire walk through $3L$ stays where $\psi(u)=\psi(v)=0$ and $|V|<H/4$,
+as in Lemma~\ref{lem:strip}. Face fractions depend only on $(T,U)$ there and
+$w_1=w_3$. Condition on the $U$ trajectory only through level $3L$. Each $+1$ increment of $U$ chooses directions
+$1$ and $3$ with independent fair signs for the $V$ increment, while a $-2$ increment
+uses direction $2$ and leaves $V$ unchanged. To see the conditional independence, a path
+probability factors into the probabilities of its $U$ increments and one factor $1/2$
+for each chosen sign at a $+1$ increment. The first factors depend only on $T,U$;
+conditioning on that trajectory leaves a product of fair sign distributions.
+If $N_j$ counts the $+1$ increments before level $j$, independence gives
+\[
+ \E\bigl[\sin(\theta V_j)\mid(U_r)_{T_p\le r\le3L}\bigr]
+ =\operatorname{Im}\left(e^{i\theta V_p}
+          \prod_{k=1}^{N_j}\tfrac12(e^{i\theta}+e^{-i\theta})\right)
+ =\sin(\theta V_p)(\cos\theta)^{N_j}.
+\]
+Membership in $F$ depends only on $(T,U)$ for these walks, since the $V$ restriction
+is automatic. Hence
+\[
+ \alpha_p=\frac1L\sum_{j=2L}^{3L}
+ \E_p^Q\left[\one_{\{U_j\le b(j)+B\}}(\cos\theta)^{N_j}\right].
+\]
+Here $N_j\le3L$, $\cos\theta>0$, and each event has probability at least $1/2$.
+Thus $\alpha_p\ge\tfrac12(\cos\theta)^{3L}$.
+Since $D^2=L$ and $\log\cos\theta=-\theta^2/2+O(\theta^4)$,
+$(\cos\theta)^{3L}\to e^{-3\pi^2/8}>0$.
+The conditional law and the displayed multiplier depend only on $(T_p,U_p)$.
+\end{proof}
+
+\section{A large Dirichlet energy}\label{sec:largeA}
+We finish by comparing values separated in $V$ along full-weight paths.
+Take starts with
+\begin{equation}\label{eq:starts}
+ 0\le T\le L,\quad2W\le U\le3W,\quad |V|\le H/8,\quad
+ |\sin(\theta V)|\ge1/2.
+\end{equation}
+There are at least $c_2HLW$ such lattice centers for large $m$.
+Indeed, writing the original grid indices as $(n_1,n_2,n_3)$, inversion gives
+\[
+ n_2=(T-U)/3,\qquad n_1+n_3=(2T+U)/3,\qquad n_1-n_3=V.
+\]
+Thus $U\equiv T\pmod3$, and $V$ must have the parity of $(2T+U)/3$.
+A fixed fraction of the $U$ indices satisfy the first condition: an interval of length
+$W$ has at least $W/3-1\ge W/4$ indices of any prescribed class modulo $3$ for large $m$.
+On either parity class of $V$, count full periods of length $4D$.
+Within one period the sine condition contains the intervals
+$[D/3,5D/3]$ and $[7D/3,11D/3]$. Each interval of length $4D/3$ contains at least
+$2D/3-1$ indices of either parity. Thus at least $4D/3-2\ge D$ of the $2D$ indices
+of either parity satisfy the condition when $D\ge6$.
+The two leftover pieces of the $V$ window cost only $O(D)$ indices.
+Since $H/D\to\infty$, this loss is negligible, proving the count.
+All these cells are fully interior, since $U-b(T)\ge W\to\infty$ and $|u|,|v|<1$
+with a fixed margin in $v$.
+
+Translate each start by $D(1,0,-1)$ in grid indices. This leaves $T,U$ unchanged and
+increases $V$ by $2D$. Both endpoints lie in $|V|\le H/6$ for large $m$.
+By Lemma~\ref{lem:oscillation}, their sine factors have opposite signs and magnitude
+at least $1/2$, so the two values of $x$ differ by at least $\alpha_0$.
+Join them by $D$ pairs of steps $+e_1,-e_3$, a path of $2D$ undirected grid edges.
+At intermediate points $(T,U)$ is either the original pair or $(T+1,U+1)$; the change
+of wall height is at most $(2L+1)/H=o(1)$.
+Thus the wall margin stays large, $|u|,|v|<1$ throughout the cells, and every edge has
+weight one. Cauchy--Schwarz along each path yields
+\[
+ \sum_{\text{path}}(x_p-x_q)^2\ge\alpha_0^2/(2D).
+\]
+After $2k$ steps the displacement is $k(e_1-e_3)$, and after $2k+1$ it is
+$k(e_1-e_3)+e_1$. For a fixed step number the edge location therefore determines the start.
+Hence an edge belongs
+to at most $2D$ of these paths, even when different paths overlap.
+Summing over starts and dividing by this congestion gives
+\begin{equation}\label{eq:largeA}
+ \calA(x)\ge c_3HLW/D^2=c_3HW=c_3m^{20}.
+\end{equation}
+Together with Lemma~\ref{lem:smallM}, this gives $\lambda_{\max}\ge C_cm^{12}$.
+In powers of $m$, the number of starts is of order $m^{30}$; path length and congestion
+each cost $m^5$, leaving $m^{20}$. The factor energy costs at most $C_cm^8$.
+Lemma~\ref{lem:kill} gives $\lambda_{\min,+}\le1$, so
+$\kappa_+\ge C_cm^{12}=C_ch^{-12/11}$.
+This proves Theorem~\ref{thm:main}(2) and completes both answers.
+Every scale in~\eqref{eq:scales} is integral for every positive integer $m$;
+neither the lattice congruences nor the sign-changing translation requires $m$ to be even.
+
+\section{What the proof leaves open}\label{sec:open}
+The planar argument gives an upper bound, not a sharp growth law for any particular
+domain; it does not prove that the order $h^{-1}$ is attained. The spatial construction
+gives a lower bound along a mesh subsequence, not an asymptotic equivalent or a bound
+for every small mesh width. It does not address spatial RILU or other elimination
+orders. The fixed-domain exponent $12/11$ is sufficient to disprove the proposed order;
+no optimality of that exponent is asserted.
+
+Two natural remaining questions are whether some different fixed perturbation scaling
+restores an $O(h^{-1})$ spatial PMILU bound on every smooth domain, and how the best
+possible spatial growth depends on the elimination ordering. The two-dimensional
+estimate here uses a single transverse difference sequence; the construction shows
+why that argument cannot simply be reused with a second transverse direction.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}
+% AI disclosure: Claude adds it

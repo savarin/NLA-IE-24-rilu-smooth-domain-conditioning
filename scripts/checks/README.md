@@ -5,4 +5,5 @@ and numerical checks of a claim (a constant, a sign, an example), which are evid
 script says in its docstring what it tests, prints what it checked, and exits with a nonzero status if a
 check fails. The paper cites a numerical check only as evidence, by its path.
 
-Placeholder: the example result needs none.
+This result has none. The numerical checks of the paper's claims are the referee's, kept with its report in
+`reviews/2026-12-21-ai-referee/`.

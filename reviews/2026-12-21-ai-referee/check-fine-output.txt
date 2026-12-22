@@ -1,0 +1,15 @@
+[    0.6s] disk RILU c=0.1 1/h=256 lmax*h=9.5393; energy share by polar angle (15-degree bins, largest four): 0-15: 0.90, 345-360: 0.08, 330-345: 0.01, 315-330: 0.00
+[    0.6s]    share within 10h of the centre-to-boundary extreme radius: 0.65
+[   14.2s] disk RILU c=0.1 1/h=1024 lmax*h=10.0048; energy share by polar angle (15-degree bins, largest four): 75-90: 0.72, 90-105: 0.25, 105-120: 0.02, 120-135: 0.01
+[   14.2s]    share within 10h of the centre-to-boundary extreme radius: 0.33
+[   14.5s] ellipse RILU c=0.1 1/h=256 lmax*h=11.1793; energy share by polar angle (15-degree bins, largest four): 15-30: 0.85, 0-15: 0.11, 345-360: 0.02, 330-345: 0.01
+[   14.5s]    share within 10h of the centre-to-boundary extreme radius: 0.54
+[   20.8s] ellipse RILU c=0.1 1/h=1024 lmax*h=12.2347; energy share by polar angle (15-degree bins, largest four): 15-30: 0.85, 0-15: 0.14, 345-360: 0.01, 330-345: 0.00
+[   20.8s]    share within 10h of the centre-to-boundary extreme radius: 0.01
+[   26.8s]    level solver residual at 1/h=1024: 1.8e-12
+[   34.9s] disk RILU c=0.1 1/h=1024 N=3298300 min_e=3.661e-05 lmax*h=10.0048
+[  130.3s] disk RILU c=0.1 1/h=2048 N=13184957 min_e=1.047e-04 lmax*h=10.1833
+[  133.6s]    level solver residual at 1/h=1024: 1.7e-12
+[  137.2s] ellipse RILU c=0.1 1/h=1024 N=1815081 min_e=5.680e-05 lmax*h=12.2347
+[  175.3s] ellipse RILU c=0.1 1/h=2048 N=7253753 min_e=1.001e-04 lmax*h=12.3697
+[  175.3s] done

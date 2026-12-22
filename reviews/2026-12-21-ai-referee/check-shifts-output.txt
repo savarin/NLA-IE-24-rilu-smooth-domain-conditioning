@@ -1,0 +1,58 @@
+[    0.0s] SHIFTS: domain scheme c 1/h  N  lmax*h over shifts (min / max)
+[    0.2s]   disk PMILU c=0.1 1/h=64 y-major first vertex: min_e=3.239e-03 lmax*h=2.6094 lmin+=0.8984
+[    0.3s]   disk PMILU c=1.0 1/h=64 y-major first vertex: min_e=4.249e-03 lmax*h=0.6507 lmin+=0.4636
+[    0.9s] disk    RILU  c=0.1  1/h=   64 N=   13131 lmax*h min=8.7289 max=9.1523 (6 alignments)
+[    0.9s] disk    RILU  c=1    1/h=   64 N=   13131 lmax*h min=1.3878 max=1.4305 (6 alignments)
+[    0.9s] disk    PMILU c=0.1  1/h=   64 N=   13131 lmax*h min=2.5953 max=2.7009 (6 alignments)
+[    0.9s] disk    PMILU c=1    1/h=   64 N=   13131 lmax*h min=0.6432 max=0.6743 (6 alignments)
+[    3.9s] disk    RILU  c=0.1  1/h=  128 N=   51992 lmax*h min=9.2710 max=9.4571 (6 alignments)
+[    3.9s] disk    RILU  c=1    1/h=  128 N=   51992 lmax*h min=1.4227 max=1.4641 (6 alignments)
+[    3.9s] disk    PMILU c=0.1  1/h=  128 N=   51992 lmax*h min=2.7527 max=2.8144 (6 alignments)
+[    3.9s] disk    PMILU c=1    1/h=  128 N=   51992 lmax*h min=0.6633 max=0.6813 (6 alignments)
+[    6.7s]   disk PMILU c=0.1 1/h=256 y-major first vertex: min_e=1.073e-03 lmax*h=2.8448 lmin+=nan
+[    7.3s]   disk PMILU c=1.0 1/h=256 y-major first vertex: min_e=1.503e-03 lmax*h=0.7023 lmin+=nan
+[   20.4s] disk    RILU  c=0.1  1/h=  256 N=  206921 lmax*h min=9.4783 max=9.6633 (6 alignments)
+[   20.4s] disk    RILU  c=1    1/h=  256 N=  206921 lmax*h min=1.4551 max=1.4787 (6 alignments)
+[   20.4s] disk    PMILU c=0.1  1/h=  256 N=  206921 lmax*h min=2.8160 max=2.8463 (6 alignments)
+[   20.4s] disk    PMILU c=1    1/h=  256 N=  206921 lmax*h min=0.6788 max=0.7023 (6 alignments)
+[   41.3s]   disk RILU c=0.1 1/h=512 unshifted: lmax=5.0037e+03 lmin+=0.9727 kappa+*h=10.0477
+[   54.8s]   disk RILU c=1.0 1/h=512 unshifted: lmax=7.5933e+02 lmin+=0.7788 kappa+*h=1.9043
+[   71.0s]   disk PMILU c=0.1 1/h=512 unshifted: lmax=1.4780e+03 lmin+=0.8984 kappa+*h=3.2131
+[   84.9s]   disk PMILU c=1.0 1/h=512 unshifted: lmax=3.5902e+02 lmin+=0.4638 kappa+*h=1.5119
+[  124.4s] disk    RILU  c=0.1  1/h=  512 N=  825607 lmax*h min=9.7534 max=9.8249 (4 alignments)
+[  124.4s] disk    RILU  c=1    1/h=  512 N=  825607 lmax*h min=1.4831 max=1.5070 (4 alignments)
+[  124.4s] disk    PMILU c=0.1  1/h=  512 N=  825607 lmax*h min=2.8732 max=2.9017 (4 alignments)
+[  124.4s] disk    PMILU c=1    1/h=  512 N=  825607 lmax*h min=0.6916 max=0.7012 (4 alignments)
+[  259.9s] disk    RILU  c=0.1  1/h= 1024 N= 3298307 lmax*h min=10.0048 max=10.0290 (2 alignments)
+[  259.9s] disk    RILU  c=1    1/h= 1024 N= 3298307 lmax*h min=1.5027 max=1.5204 (2 alignments)
+[  259.9s] disk    PMILU c=0.1  1/h= 1024 N= 3298307 lmax*h min=2.9398 max=2.9419 (2 alignments)
+[  259.9s] disk    PMILU c=1    1/h= 1024 N= 3298307 lmax*h min=0.6976 max=0.7009 (2 alignments)
+[  260.0s]   ellipse PMILU c=0.1 1/h=64 y-major first vertex: min_e=1.056e-03 lmax*h=3.0289 lmin+=0.9072
+[  260.0s]   ellipse PMILU c=1.0 1/h=64 y-major first vertex: min_e=1.180e-03 lmax*h=0.6717 lmin+=0.4826
+[  260.3s] ellipse RILU  c=0.1  1/h=   64 N=    7276 lmax*h min=10.0853 max=10.8999 (6 alignments)
+[  260.3s] ellipse RILU  c=1    1/h=   64 N=    7276 lmax*h min=1.4232 max=1.5390 (6 alignments)
+[  260.3s] ellipse PMILU c=0.1  1/h=   64 N=    7276 lmax*h min=2.8515 max=3.0897 (6 alignments)
+[  260.3s] ellipse PMILU c=1    1/h=   64 N=    7276 lmax*h min=0.6384 max=0.6717 (6 alignments)
+[  261.8s] ellipse RILU  c=0.1  1/h=  128 N=   28708 lmax*h min=10.6434 max=11.3480 (6 alignments)
+[  261.8s] ellipse RILU  c=1    1/h=  128 N=   28708 lmax*h min=1.4957 max=1.5624 (6 alignments)
+[  261.8s] ellipse PMILU c=0.1  1/h=  128 N=   28708 lmax*h min=3.0060 max=3.1928 (6 alignments)
+[  261.8s] ellipse PMILU c=1    1/h=  128 N=   28708 lmax*h min=0.6524 max=0.6884 (6 alignments)
+[  263.3s]   ellipse PMILU c=0.1 1/h=256 y-major first vertex: min_e=1.815e-03 lmax*h=3.1488 lmin+=nan
+[  263.6s]   ellipse PMILU c=1.0 1/h=256 y-major first vertex: min_e=1.982e-03 lmax*h=0.6916 lmin+=nan
+[  269.6s] ellipse RILU  c=0.1  1/h=  256 N=  114048 lmax*h min=11.1410 max=11.5542 (6 alignments)
+[  269.6s] ellipse RILU  c=1    1/h=  256 N=  114048 lmax*h min=1.5314 max=1.5695 (6 alignments)
+[  269.6s] ellipse PMILU c=0.1  1/h=  256 N=  114048 lmax*h min=3.1420 max=3.2300 (6 alignments)
+[  269.6s] ellipse PMILU c=1    1/h=  256 N=  114048 lmax*h min=0.6806 max=0.6926 (6 alignments)
+[  278.8s]   ellipse RILU c=0.1 1/h=512 unshifted: lmax=6.0308e+03 lmin+=0.9753 kappa+*h=12.0774
+[  285.1s]   ellipse RILU c=1.0 1/h=512 unshifted: lmax=8.1495e+02 lmin+=0.7950 kappa+*h=2.0022
+[  291.8s]   ellipse PMILU c=0.1 1/h=512 unshifted: lmax=1.6895e+03 lmin+=0.9073 kappa+*h=3.6371
+[  297.5s]   ellipse PMILU c=1.0 1/h=512 unshifted: lmax=3.5314e+02 lmin+=0.4830 kappa+*h=1.4279
+[  313.0s] ellipse RILU  c=0.1  1/h=  512 N=  454572 lmax*h min=11.7788 max=12.1131 (4 alignments)
+[  313.0s] ellipse RILU  c=1    1/h=  512 N=  454572 lmax*h min=1.5917 max=1.6468 (4 alignments)
+[  313.0s] ellipse PMILU c=0.1  1/h=  512 N=  454572 lmax*h min=3.2998 max=3.4017 (4 alignments)
+[  313.0s] ellipse PMILU c=1    1/h=  512 N=  454572 lmax*h min=0.6897 max=0.7012 (4 alignments)
+[  367.3s] ellipse RILU  c=0.1  1/h= 1024 N= 1815087 lmax*h min=12.2236 max=12.2347 (2 alignments)
+[  367.3s] ellipse RILU  c=1    1/h= 1024 N= 1815087 lmax*h min=1.6448 max=1.6475 (2 alignments)
+[  367.3s] ellipse PMILU c=0.1  1/h= 1024 N= 1815087 lmax*h min=3.4197 max=3.4240 (2 alignments)
+[  367.3s] ellipse PMILU c=1    1/h= 1024 N= 1815087 lmax*h min=0.7014 max=0.7018 (2 alignments)
+[  367.3s] done

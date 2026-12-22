@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=0.72cm,y=0.54cm,font=\scriptsize,>=stealth]
+  \draw[gray!45,step=0.5] (-1.5,-1.1) grid (1.5,1.1);
+  \draw[thick,teal!75!black] (0,0) ellipse (1.55 and 1.05);
+  \draw[->,very thick] (-0.7,-0.5)--(0.7,0.5);
+  \node[anchor=east] at (-1.6,-0.7) {inflow};
+  \node[anchor=west] at (1.6,0.7) {outflow};
+  \fill (-1.15,0.7) circle (2pt);
+  \fill (1.15,-0.7) circle (2pt);
+  \node[anchor=south] at (0,1.15) {plane: one transverse direction};
+\end{tikzpicture}

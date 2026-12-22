@@ -1,0 +1,119 @@
+\input{style}
+\newcommand{\tagname}{IE-25}
+\newcommand{\out}{\operatorname{out}}
+\newcommand{\capset}{\mathcal B}
+\begin{document}
+\noteheading{A smooth three-dimensional counterexample\\to the perturbed MILU bound}
+{A parabolic boundary and a transverse oscillation}
+\begin{theorem}
+There is a fixed bounded connected $C^\infty$ domain $\Omega\subset\R^3$ such that, for each fixed $c>0$, the PMILU factors of IE-25 with $\varepsilon=ch^2$ have positive pivots for all small $h$, but along $h=m^{-11}$, $m$ even,
+\[
+             \kappa_+(M^{-1}A)\ \ge\ C_c m^{12}= C_c h^{-12/11}
+\]
+for all sufficiently large $m$, with $C_c>0$. Thus the conjecture for the stated dimensions is false. The two-dimensional case is left open.
+\end{theorem}
+\noindent
+The counterexample uses three coordinates. One increases by one at every forward step. A curved wall pushes the second coordinate into a thin strip. In the third coordinate an oscillation retains a fixed fraction of its amplitude for the duration of the walk. A forcing term in the strip therefore produces substantial Dirichlet energy throughout a much larger region.
+
+\section{The factor and a transport identity}
+Use the control cells and face fractions of \sourcelink{linear-systems-and-elimination} in the checkout of Townsend's collection at commit \texttt{a80a92e}. Thus $A$ is the graph Laplacian with weights $w_{pq}$ equal to the area fraction of the shared face inside $\Omega$. Lexicographic order directs each positive edge in the positive coordinate direction. Write $a_p=\sum_q w_{pq}$, $s_p=\sum_{q>p}w_{pq}$, and let $L_0$ be the strictly lower triangular part of $A$. Put $E=\diag(e_p)$ and $k_p=e_p-s_p$. Subtracting $s_p$ from the displayed IE-25 recurrence gives
+\begin{equation}\label{eq:transport}
+ \delta_1=0,\qquad \delta_p=\varepsilon a_p\quad(p>1),\qquad
+ k_p=\delta_p+\sum_{q<p}\frac{w_{pq}}{e_q}k_q .
+\end{equation}
+Here $e_1=a_1=s_1$. For small $h$ the graph is connected and nontrivial. Indeed each retained cube contains a point of the open domain in its interior. A path between such points can be perturbed inside the domain to cross faces away from edges and vertices. Thus $a_p>0$ and induction gives positive pivots. Set
+\[
+ P_{pq}=\one_{\{q>p\}} w_{pq}/e_p,\qquad
+ Q_{pq}=\one_{\{q>p\}}w_{pq}/s_p
+\]
+with a zero row for $Q$ at a sink. The first matrix kills a walk with probability $k_p/e_p$ at $p$. The second follows the same conditional steps and stops at a sink. Both are strictly upper triangular.
+\newpage
+Since $k=\delta+P^Tk$, the total mass killed at $p$ from sources $\delta$ is $k_p^2/e_p$. In particular, for any set $F$ of vertices,
+\begin{equation}\label{eq:kill}
+ \sum_{p\in F}\frac{k_p^2}{e_p}
+ \ \le\sum_q \delta_q\,\Prob^Q_q\{\text{visit }F\},\qquad
+ \sum_p\frac{k_p^2}{e_p}=\sum_p\delta_p.
+\end{equation}
+This follows by expanding the finite series for $(I-P^T)^{-1}\delta$ and coupling the walks until killing, including at a sink.
+
+If $x=Qx+f$, then $(E+L_0^T)x$ has entries $k_px_p+s_pf_p$. Hence $M=(L_0+E)E^{-1}(E+L_0^T)$ satisfies
+\begin{equation}\label{eq:M}
+ x^TMx\le 2\sum_p(k_p^2/e_p)x_p^2+2\sum_p s_p f_p^2 .
+\end{equation}
+Also $M\one=(I-P^T)k=\delta$. The first coordinate vector is $M$-orthogonal to $\one$ and has quotient $A_{11}/M_{11}=1$. Thus $\lambda_{\min,+}\le1$. To disprove the bound it suffices to produce a large Rayleigh quotient, with no orthogonality constraint on that test vector.
+
+\section{The wall and the grid scales}
+In physical coordinates $z$ write
+\[
+ t=z_1+z_2+z_3,\qquad u=z_1-2z_2+z_3,\qquad v=z_1-z_3.
+\]
+Take $\Omega=\{t^2-u+\psi(u)+\psi(v)<0\}$, where $\psi$ is a smooth even convex function, zero on $[-1,1]$ and growing quadratically at infinity. For example take $\psi(0)=\psi'(0)=0$, $\psi''(s)=\exp(-1/(|s|-1))$ for $|s|>1$ and zero otherwise. This is a nonempty bounded convex domain with smooth boundary, since a zero of the gradient of a convex function would be a global minimum, strictly below zero.
+
+Put $H=h^{-1}$ and use capitals $(T,U,V)=H(t,u,v)$ for cell centers. For clarity, let
+\[
+ H=m^{11},\qquad L=m^{10},\qquad W=L^2/H=m^9,\qquad B=m^6,\qquad D=m^5=\sqrt L .
+\]
+Each step increases $T$ by one. The increments of $(U,V)$ in directions $1,2,3$ are $(1,1),(-2,0),(1,-1)$. In the patch $|u|,|v|<1$ the wall in grid coordinates is $U=b(T):=T^2/H$. Every retained cell for $|T|\le 6L$ satisfies $U\ge b(T)-4$ for large $m$, since the domain lies above the wall and displacements in a cell are at most $3/2$ in $T$ and $2$ in $U$.
+\newpage
+\section{Two elementary estimates for the walk}
+For $|T|\le 6L$, $|U|,|V|\le 3H/4$ all the relevant faces are in the patch. Faces 1 and 3 have equal forward weights by exchanging local displacements in coordinates 1 and 3. The weight on face 1 is at least that on face 2, since sending face 2 to face 1 by transposition preserves $T$ and increases $U$ by $3(1/2-\xi_1)\ge0$ for local displacement $\xi_1$. Face 1 has positive weight at every retained cell here. In fact increasing coordinate 1 strictly increases $U-b(T)$ locally, so an interior point projects inside the domain on that face. Thus the conditional drift of $U$ is nonnegative, and is zero whenever $U>b(T)+4$, where all faces are full.
+
+We use the following tail estimate. Over at most $8L$ steps a negative change of $a>0$ against a nonnegative drift has probability at most $\exp(-a^2/(64L))$, with the same bound for positive changes at zero drift. Indeed the signed increment $Y$ in the adverse direction has $|Y|\le2$ and conditional mean at most zero. The chord bound on $[-2,2]$ gives $\E[e^{sY}\mid\text{past}]\le\cosh(2s)\le e^{2s^2}$ for $s\ge0$. Iterate, apply Markov's inequality and optimize $s$. Stopping and padding by zero is allowed.
+
+Define
+\[
+ \begin{aligned}
+ \capset&=\{ -5L\le T\le3L,\quad U\le12W,\quad |V|\le H/2\},\\
+ F&=\{2L\le T\le3L,\quad U\le b(T)+B,\quad |V|\le H/4\},
+ \end{aligned}
+\]
+always intersecting with retained centers. Both have at most $C HLW$ and $C HLB$ vertices, respectively, since the coordinate map is one-to-one into $\mathbb Z^3$ and $U\ge b(T)-4$.
+\begin{lemma}\label{l:reach}
+From any vertex outside $\capset$, the probability under $Q$ of visiting $F$ is $O_N(m^{-N})$ for every fixed $N>0$.
+\end{lemma}
+\begin{proof}
+A start before $-5L$ must first reach that level, where $U\ge25W-4$. After $3L$ no visit is possible. In the remaining window a successful start has $|V|\le H/4+8L$ and $U\le 9W+B+16L$ because the increments are bounded. Hence for a start outside the box in that window the only possibility is $U>12W$. From any such potentially successful start every path for the rest of the window stays in the patch, by the same step bounds and $L/H\to0$. A visit requires a drop of at least $2W$. A union bound over the at most $8L+1$ times and the preceding estimate give the claim since $W^2/L=m^8$.
+\end{proof}
+
+\begin{lemma}\label{l:strip}
+For $0\le T_0\le L$, $2W\le U_0\le3W$, $|V_0|\le H/6$, the walk is in $F$ with probability at least $1/2$ at each level $j\in[2L,3L]$, uniformly for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+The entire walk through level $3L$ stays in the patch with $|V|\le H/4$ and has no sink. On $[T_0,j]$ the wall is nondecreasing. From the last time $i<j$ at which $U_i\le b(i)+4$, the next value is at most $b(j)+5$. Thereafter the drift is zero up to $j$. If there was no such time, the initial value is at most $3W<b(j)$. In either case $U_j>b(j)+B$ requires a zero-drift excursion of size at least $B-5$. For each possible deterministic start of this excursion stop at the first return to the layer $U\le b(T)+4$ and use the tail estimate. Union over starts costs at most $3L+1$, while $B^2/L=m^2$. This proves the assertion without conditioning on a last exit.
+\end{proof}
+\newpage
+\section{Forcing in the strip}
+Take $\theta=\pi/(2D)$, $f=L^{-1}\one_F\sin(\theta V)$, and $x=(I-Q)^{-1}f$. The value of $x$ is the expected sum of the forcing along a walk. In particular $|x|\le2$ everywhere, and $|x|=O_N(m^{-N})$ outside $\capset$ by Lemma~\ref{l:reach}. To use \eqref{eq:kill} for this larger box, note that a start strictly before $-5L$ must reach that level at $U\ge25W-4$. A start at or after $-5L$ just above $12W$ might enter $\capset$ easily. We therefore enlarge the starting box to
+\[
+ \capset'=\{-5L\le T\le3L,\quad U\le18W,\quad |V|\le 2H/3\}.
+\]
+The proof of Lemma~\ref{l:reach} with destination $\capset$ and starting exclusion $\capset'$ applies verbatim with a required drop at least $6W$. The bounds $H/2+16L<3H/4$ and $12W+32L<3H/4$ ensure that paths from any potentially successful start in the window remain in the patch. Thus the killed mass in $\capset$ is at most $C\varepsilon HLW$ up to an error smaller than any power of $m^{-1}$. Indeed the total number of vertices is $O(H^3)$, each $\delta_p\le6\varepsilon$, and $|\capset'|=O(HLW)$. By \eqref{eq:kill} and \eqref{eq:M},
+\begin{equation}\label{eq:small}
+ x^TMx\le C\left(\varepsilon HLW+HB/L\right)\le C_c' m^{8}.
+\end{equation}
+
+For starts in Lemma~\ref{l:strip}, condition on the $U$ trajectory. The law of $U$ depends only on $(T,U)$ in this patch. Each $+1$ increment of $U$ gives an independent fair sign increment of $V$ and each $-2$ gives zero. Membership in $F$ through level $3L$ here depends only on $(T,U)$. Consequently
+\[
+ x_p=\sin(\theta V_p)\frac1L\sum_{j=2L}^{3L}
+       \E_p^Q\left[\one_{\{U_j\le b(j)+B\}}(\cos\theta)^{N_j}\right],
+\]
+where $N_j$ counts $+1$ increments up to level $j$. The multiplier of the sine is bounded below by a positive constant by Lemma~\ref{l:strip}, since $N_j\le3L$, $D^2=L$ and $(\cos\theta)^{3L}\to e^{-3\pi^2/8}$.
+\newpage
+\section{Energy lower bound}
+Consider the starts
+\[
+  0\le T\le L,\quad 2W\le U\le3W,\quad |V|\le H/8,\quad
+               |\sin(\theta V)|\ge1/2 .
+\]
+There are at least $c_0 HLW$ of them. In fact one needs $U\equiv T\bmod 3$ and $V\equiv(2T+U)/3\bmod 2$ to invert the coordinate change on the integer lattice. A fixed fraction of each parity class in the $V$ window satisfies the sine condition, by counting full periods of length $4D$. All these cells are strictly interior by the wall margin $U-b(T)\ge W$.
+
+Translate each start by $D(1,0,-1)$ in grid units. The translated point has the same $T,U$ and lies in $|V|\le H/6$ for large $m$. Its sine changes sign because $V$ increases by $2D$. Thus the two values of $x$ differ by at least a fixed positive constant. Join them by $D$ successive pairs of steps $+e_1,-e_3$, here using coordinate unit vectors. Each of the $2D$ edges has weight one since the intermediate $(T,U)$ is $(T+1,U+1)$ and the wall margin remains large. Cauchy--Schwarz gives a sum of squared differences at least $c_1/(2D)$ per path. Each edge occurs in at most $2D$ paths, since for any fixed step number its location determines the start. Summation gives
+\[
+ x^TAx=\sum_{p<q}w_{pq}(x_p-x_q)^2
+       \ \ge\ c_2 HLW/D^2=c_2 HW=c_2m^{20}.
+\]
+Together with \eqref{eq:small} and $\lambda_{\min,+}\le1$, this gives the claimed $m^{12}$ lower bound. All constants are independent of $m$. In particular no fixed choice of the positive perturbation coefficient $c$ makes the ratio $O(h^{-1})$ on this domain. \hfill$\square$
+
+\paragraph{Scope and sources.}
+The statement and recurrence are those of the linked IE-25 page, based on Lee and Min, \emph{Optimal preconditioners on solving the Poisson equation with Neumann boundary conditions}, Definition 5 and Section 4. The positive pivot calculation follows the partial result on that page. The proof above includes the calculation because the exact first pivot and the placement of the killing term matter here. No literature bound or numerical experiment enters the argument.
+\end{document}

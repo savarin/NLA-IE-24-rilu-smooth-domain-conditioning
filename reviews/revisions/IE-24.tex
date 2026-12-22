@@ -1,0 +1,200 @@
+\input{style}
+\newcommand{\tagname}{IE-24}
+\newcommand{\calA}{\mathcal A}\newcommand{\calM}{\mathcal M}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\shortto}{\longrightarrow}
+\begin{document}
+\noteheading{Planar Neumann preconditioning on smooth cut-cell grids}
+{The full IE-24 conjecture and the two-dimensional case of IE-25}
+\begin{theorem}
+Let $\Omega$ be a fixed bounded connected smooth planar domain. On the lexicographically ordered grid of the two problems, use either RILU with $r=ch^2$ or PMILU with $\varepsilon=ch^2$, for any fixed $c>0$. For all sufficiently small $h$ the pivots are positive and every positive generalized eigenvalue of $(A,M)$ is in
+\[
+                         [C^{-1},C h^{-1}],
+\]
+where $C$ depends only on $c$ and $\Omega$.
+\end{theorem}
+\noindent
+The main estimate is $A\preceq Ch^{-1}M$. At outflow we prove a lower bound on the fraction of a pivot left after subtracting forward weights. At tangency this fraction may be small. There we use a two-step estimate on successive grid diagonals. This last argument uses the single transverse direction in the plane.
+
+\section{Common identities}
+Retain the closed grid squares meeting the open set $\Omega$, with center spacing $h$. Write $p\to q$ when the squares share a face of positive length inside $\Omega$ and $q$ is later in the ordering. This means a step in either positive coordinate direction. The weight $w_{pq}$ is the fraction of that face inside the domain. Put $a_p=\sum_q w_{pq}$, $s_p=\sum_{p\to q}w_{pq}$, $A$ the weighted graph Laplacian, $L_0$ its strict lower part, $E=\diag(e_p)$ and $M=(E+L_0)E^{-1}(E+L_0^T)$.
+
+The two stated pivot recurrences can be written together by setting $k_p=e_p-s_p$ and $\lambda_p=k_p/e_p$:
+\begin{equation}\label{rec}
+ k_p=\delta_p+\sum_{q\to p}w_{qp}\lambda_q,\qquad
+ \delta_p=\begin{cases}
+ ch^2\displaystyle\sum_{q\to p} w_{qp}(s_q-w_{qp})/e_q & \text{RILU},\\
+ ch^2a_p\one_{\{p>1\}} & \text{PMILU}.
+ \end{cases}
+\end{equation}
+Indeed subtract $s_p$ from the pivot formula and split the backward incident weights using $1-s_q/e_q=\lambda_q$. In both cases $e_1=s_1=a_1$. The graph is connected by paths in the open domain perturbed to avoid grid corners, and a ball inside gives a vertex with two forward edges for small $h$.
+
+\newpage
+Inductively $k_p\ge0$. Vertices with forward edges have $e_p>0$. For a sink, in RILU some directed ancestor must branch. Otherwise the sink together with its ancestors would have no undirected edge leaving that set, contradicting connectedness and existence of a branch. The first edge after a branch gives positive $\delta$, and \eqref{rec} propagates positivity to the sink. In PMILU each sink has positive $\delta$. Hence $M$ is positive definite. Both schemes satisfy
+\begin{equation}\label{bounds}
+ 0\le\delta_p\le ch^2 a_p,\quad e_p\le (1+ch^2)a_p,\quad
+ \delta_p\ge c_0 h^2\quad\text{if }p\in\Omega,\ \operatorname{dist}(p,\partial\Omega)>6h .
+\end{equation}
+For the last inequality the predecessors exist with both forward weights one and $e_q\le 8$.
+
+For a real array $x$, define $\bar x_p=s_p^{-1}\sum_{p\to q}w_{pq}x_q$ when $s_p>0$, zero otherwise, and
+\[
+  f_p=x_p-\bar x_p,\qquad V_p=\sum_{p\to q} w_{pq}(x_q-\bar x_p)^2.
+\]
+Writing $\calA(x)=x^TAx$ and $\calM(x)=x^TMx$, we have
+\begin{align}
+ \calA(x)&=\sum_p(s_p f_p^2+V_p),\nonumber\\
+ \calM(x)&=\sum_p(s_p f_p^2+\lambda_p V_p+\delta_p x_p^2)
+                 \ \le\ \calA(x)+ch^2\calN(x),\qquad \calN(x)=\sum_p a_p x_p^2 .
+ \label{energy}
+\end{align}
+Indeed the factor at $p$ contributes $(e_p x_p-s_p\bar x_p)^2/e_p$. Subtract $s_p f_p^2$ to get $k_p x_p^2-\lambda_p s_p\bar x_p^2$. Insert \eqref{rec} and sum. These identities treat sinks as well.
+
+\section{Mass and the lower spectral bound}
+We give the details to include cells of arbitrarily small weight. Call a center deep if it lies inside at distance $>6h$. Uniformly for small $h$, each other retained center admits a path of bounded length to a deep center with all weights at least $c_1 a_p$, where $p$ is the starting point. To see this, use finitely many boundary charts with one coordinate directed inward. After reflection and exchange for this geometric argument, the domain has form $y<g(x)$ with $|g'|\le K$. Work inside smaller charts so all bounded walks used here fit. The bottom face fraction $w$ dominates the top one. A side face of fraction $b>0$ gives $g$ at its side at least $bh$ above the bottom. Lipschitz continuity gives $w\ge b/(2\max(1,K))$. Hence $w\gtrsim a_p$. Successive inward steps have nondecreasing such weights and reach depth $6h$ in boundedly many steps by the Lipschitz bound. Here and below $\lesssim$ allows fixed domain and parameter constants.
+\newpage
+Since a bounded number of grid steps gives bounded congestion, Cauchy--Schwarz along these paths and \eqref{bounds} imply
+\begin{equation}\label{mass}
+ \calN(x)\lesssim\sum_{p\ {\rm deep}}x_p^2+\calA(x)
+                   \lesssim h^{-2}\calM(x)+\calA(x).
+\end{equation}
+The same paths give $\min_b\calN(x-b\one)\lesssim h^{-2}\calA(x)$. In detail, interpolate grid values bilinearly on the inner offset at distance $3h$. Every grid square of interpolation meeting this offset has all four nodal control cells interior and edges of unit weight. Scaling a bilinear polynomial on a square bounds the integral of the squared gradient by a constant times the sum of squared edge differences. Each deep node is the lower left corner of a distinct interpolation square inside the offset. On such a square the squared nodal deviation times $h^2$ is bounded by a constant times the integral of the squared deviation, by norm equivalence in four dimensions. The offset has a uniform Poincaré constant: in a fixed tubular neighborhood shift the normal distance $d$ to $d+3h\chi(d)$, with a smooth cutoff equal to one near zero and zero outside that neighborhood. These maps from $\Omega$ onto the offsets and their inverses have uniformly bounded derivatives. Apply the ordinary Poincaré inequality after this change of variables, then transfer to all nodes using the paths.
+
+For $x$ orthogonal to constants in the $M$ inner product, $\calM(x)\le\calM(x-b\one)$ for all $b$. The last part of \eqref{energy} and the preceding Poincaré estimate prove $\calM(x)\lesssim\calA(x)$ on this complement. This proves the lower spectral bound.
+
+\section{Localization and the easy directions}
+Let $n$ be the outward normal. A finite covering of the closure uses interior patches and boundary patches of the following types, each with room for a slightly larger patch:
+\begin{itemize}
+\item inflow, $n_1+n_2<0$,
+\item outflow, $n_1+n_2>\eta>0$ for a fixed local $\eta$,
+\item nearly tangent, after possibly exchanging the axes, $y<g(x)$ with $3/4\le g'\le5/4$.
+\end{itemize}
+These cover since at zero normal sum the two components have opposite signs and equal magnitude. A fixed smooth partition of unity on a neighborhood of $\overline\Omega$ gives localized arrays $X=\phi x$ supported strictly inside the respective patches. All retained centers are covered for small $h$. For each such array
+\begin{equation}\label{local}
+ \calM(X)\lesssim \calM(x)+h^2\calN(x),\qquad \calN(X)\lesssim\calN(x).
+\end{equation}
+Indeed in the factor formula the error from commuting $\phi$ with the forward sum has squared magnitude divided by $e_p$ bounded by $C h^2\sum_{p\to q}w_{pq}x_q^2$, since $s_p\le e_p$. Sum this bound.
+
+\newpage
+On an interior or inflow patch $s_p\ge a_p-s_p$ wherever $X_p\ne0$. For inflow, each segment of slope one entering the cell through a backward face inside $\Omega$ stays inside until it exits the cell. A boundary crossing outward is impossible because $n_1+n_2<0$. Projection perpendicular to this slope scales face length equally for all faces, so incoming total length is at most outgoing total length. For an interior cell the two lengths agree. Consequently
+\[
+ \calA(X)\le 2\sum_p X_p\sum_{p\to q}w_{pq}(X_p-X_q)
+       \le 2\sqrt{\calN(X)\calM(X)}.
+\]
+The first difference between the middle expression and the energy is $\sum_p(2s_p-a_p)X_p^2$, and the second inequality uses \eqref{energy}.
+
+\section{Outflow}
+We prove $\lambda_p\gtrsim h$ on the support of an outflow patch and its immediate neighbors. Then $\calA(X)\lesssim h^{-1}\calM(X)$ follows directly from \eqref{energy}. Shrink the patch as needed. Let $d$ be smooth signed distance, positive inside. In a larger patch $-\partial_1 d-\partial_2 d\ge\eta/2$. Write $u_1,u_2$ for the coordinate unit vectors and choose a Lipschitz cutoff $0\le \xi\le1$ supported there, identically one in a neighborhood of the smaller patch. For all vertices put
+\[
+ b_p=\gamma h\,\xi(p)\,[1-\exp(-\beta(d(p)/h-6))]_+
+\]
+with value zero off the cutoff support. Take $\beta>0$ sufficiently small and then $\gamma>0$ small. We claim $\lambda_p\ge b_p$.
+
+If $b_p>0$ both predecessors exist with unit weights and $s_p=2$. For the uniform choice of predecessor $q$, the change $Z=(d(q)-d(p))/h$ has $|Z|\le1$ and mean at least $\eta/8$ for small $h$ by Taylor's theorem. Thus $\E e^{-\beta Z}\le1$ for fixed sufficiently small $\beta$ by the exponential series. Taking positive parts can only raise the average from the untruncated formula. The cutoff changes by $O(h)$, so
+\[
+  \sum_{q\to p} b_q\ge 2b_p-C\gamma h^2.
+\]
+By \eqref{bounds}, choosing $\gamma$ small makes $\delta_p+\sum b_q\ge 2b_p/(1-b_p)$ since $2b_p^2/(1-b_p)\le4\gamma^2h^2$. Induction in \eqref{rec} proves the claim, using $\lambda_p=k_p/(2+k_p)$ here. Thus $\lambda_p\gtrsim h$ where $\xi=1$ and $d\ge7h$.
+
+For the shallow cells take a coordinate with outward component uniformly positive throughout the patch. The inward path from Section 2, continued to depth $7h$, now runs \emph{backwards}. Along it the inward weight at each step dominates the local $a_p$ up to a fixed factor. In reverse, \eqref{rec} and $e_p\le2a_p$ propagate the lower bound with only a fixed loss per step. The path has bounded length. This proves the asserted outflow estimate.
+\newpage
+\section{Tangency and the elimination of thin cells}
+In this patch use grid units and write $y<g(x)$ again for the rescaled graph. The slope bounds are unchanged. Extend $g$ by affine continuations with the same bounds. We can work on the grid in this entire subgraph with $X=0$ outside its original support. Only a bounded number of grid steps around that support will enter the local energies, so all relevant face fractions agree with the original ones. No pivot is computed on the extension.
+
+Here the right face always has positive fraction at a retained center. A positive top fraction implies a full right face, by monotonicity of $g$. Use the notation
+\[
+ \calE(X)=\sum_p s_p(X_p-\bar X_p)^2 \le \calM(X)
+\]
+for the local forward error. We first replace $X$ by $Y$ so that the \emph{unweighted} forward error is controlled. At cells with $s_p<1/2$ take $Y_p=X_{p+u_1}$, leaving the other entries unchanged. At a changed cell the top fraction is zero, the right one is $s_p$, and the right neighbor has right fraction at least $3/4$ and so is unchanged, because $g$ rises by at least $3/4$ in one step. The left face is empty, and the bottom fraction is at most $4s_p/3$ by the same slope bound. Thus $a_p\lesssim s_p$ there. It follows that
+\begin{equation}\label{thin}
+ \calA(X-Y)\lesssim\calE(X),\qquad
+ \sum_p |F_p|^2\lesssim\calE(X),\qquad F_p=Y_p-\bar Y_p .
+\end{equation}
+Indeed $\sum a_p(X_p-Y_p)^2\lesssim\calE(X)$ implies the first estimate. The new error is zero at changed vertices. At unchanged vertices use $s_p\ge1/2$, the old error bound, and
+$|\overline{X-Y}_p|^2\le s_p^{-1}\sum_{p\to q}w_{pq}|X_q-Y_q|^2$.
+This proves the second estimate. Both arrays have finite support.
+
+Index grid centers by $(i,t-i)$ on level $t\in\mathbb Z$. Let $j_t$ be the smallest $i$ at which the top face has positive fraction. Equivalently,
+\[
+                       g(i+1/2)>t-i+1/2 .
+\]
+Thus $j_{t+1}\in\{j_t,j_t+1\}$, and if it increases the top face at the new index is full, since its left end is the former right end at unchanged height. Put $p_i$ equal to the right fraction divided by $s$ on level $t$. With $j=j_t$, these probabilities are
+\begin{equation}\label{prob}
+  p_i=1\ (i<j),\qquad p_j=a\in[1/2,1),\qquad p_i=1/2\ (i>j)
+\end{equation}
+on retained cells. If $a>3/4$, the top fraction at $j$ is $<1/3$, so the graph at its right end exceeds the top by at most $5/12<1$. Hence $j_{t+1}=j+1$ and its new probability is $1/2$.
+\newpage
+\section{The transverse difference estimate}
+Write $Y_{t,i}$ for the values on level $t$, and let $z_t$ consist of
+\[
+                   z_{t,i}=Y_{t,i+1}-Y_{t,i},\qquad i\ge j_{t-1}.
+\]
+Both values exist since they are the children of a branching cell on the preceding level. Only these differences enter the forward variances, with coefficient at most one per difference.
+
+Set $l=j_{t-1}$, $j=j_t$, $z=z_{t+1}$. Subtracting adjacent forward equations gives
+\begin{align}
+ z_t &= R_t z+\nabla F_t,\qquad (\nabla F_t)_i=F_{t,i+1}-F_{t,i}\quad(i\ge l),\nonumber\\
+ w_i&=(R_t z)_i=(1-p_i)z_i+p_{i+1}z_{i+1}\quad(i\ge l).
+ \label{R}
+\end{align}
+If $l=j-1$, $w_{j-1}=a z_j$ with no need to define $z_{j-1}$. Each column sum of $R_t$ is at most one, and row sums are at most one by \eqref{prob}. Put $D_t=\|z_{t+1}\|^2-\|R_t z_{t+1}\|^2$. Throughout this section norms are Euclidean.
+
+\begin{lemma}
+With $w=R_tz_{t+1}$ as in \eqref{R},
+\begin{align}
+ D_t&\ge a(1-a)z_j^2+
+ (a-\tfrac12)\tfrac12 z_{j+1}^2+\tfrac12(1-a)(z_j-z_{j+1})^2
+     +\tfrac14\sum_{i\ge j+1}(z_i-z_{i+1})^2,\label{loss}\\
+ |\langle w,\nabla F_t\rangle|&\le C\|F_t\|
+             \big(\sqrt{D_t}+\sqrt{D_{t+1}}+\|F_{t+1}\|\big).
+ \label{cross}
+\end{align}
+\end{lemma}
+\begin{proof}
+The loss in replacing $b u^2+d v^2$ by $(bu+dv)^2$ is
+\[
+ bd(u-v)^2+(1-b-d)(b u^2+d v^2).
+\]
+Sum over the rows with $b=1-p_i$, $d=p_{i+1}$. The missing weight on column $j$ if $l=j$ is $a$, at least $a(1-a)$. If $l=j-1$ the extra row loses exactly $a(1-a)z_j^2$. The row at $j$ and the interior rows give the other terms of \eqref{loss}.
+
+The bound controls $z_{j+1}^2$ uniformly: for $a\le3/4$ it controls both $z_j^2$ and $(z_j-z_{j+1})^2$, and otherwise the second term suffices. Only $z_j^2$ at $a>3/4$ needs more work. Then at the next level the first branching index is $j+1$ with probability $1/2$. Apply \eqref{R} there at output index $j$ to obtain
+\[
+ z_j=z_{t+1,j}=\tfrac12 z_{t+2,j+1}+F_{t+1,j+1}-F_{t+1,j}.
+\]
+By \eqref{loss} at that level, $z_{t+2,j+1}^2\le4D_{t+1}$.
+\newpage
+Thus in all cases $z_j^2+z_{j+1}^2\lesssim D_t+D_{t+1}+\|F_{t+1}\|^2$. Summation by parts in $\langle w,\nabla F_t\rangle$ leaves the coefficients $-w_l$ and $w_{i-1}-w_i$ for $i>l$. Their sum of squares is at most a constant times
+\[
+ z_j^2+z_{j+1}^2+\sum_{i\ge j+1}(z_i-z_{i+1})^2,
+\]
+since $w_i=(z_i+z_{i+1})/2$ for $i\ge j+1$ and the first at most two rows use only $z_j,z_{j+1}$. This gives \eqref{cross}.
+\end{proof}
+
+Squaring \eqref{R} and using the lemma, $2uv\le \epsilon u^2+v^2/\epsilon$ and $\|\nabla F_t\|\le 2\|F_t\|$ gives
+\[
+ \|z_t\|^2\le\|z_{t+1}\|^2-\tfrac34 D_t+\tfrac14 D_{t+1}
+                           +C(\|F_t\|^2+\|F_{t+1}\|^2).
+\]
+Sum from any $t$ to the end of the support. The net loss terms are nonpositive, so $\|z_t\|^2\lesssim\sum_s\|F_s\|^2$. Only $O(h^{-1})$ levels have nonzero $z_t$ because the original domain is bounded and the modification moves support by at most one step. Thus \eqref{thin} gives
+\[
+ \calA(Y)=\sum_p(s_p F_p^2+V_p(Y))
+   \ \lesssim\ \sum_t(\|F_t\|^2+\|z_{t+1}\|^2)
+   \ \lesssim\ h^{-1}\calE(X).
+\]
+Using \eqref{thin} again yields $\calA(X)\lesssim h^{-1}\calM(X)$ on the tangent patch.
+
+\section{Assembly}
+Every local estimate, including the inflow bound by Young's inequality, gives
+$\calA(X)\lesssim h^{-1}\calM(X)+h\calN(X)$. Sum over the fixed partition and apply Cauchy--Schwarz to each edge of $x=\sum X$. By \eqref{local} and \eqref{mass},
+\[
+ \calA(x)\lesssim h^{-1}\calM(x)+h\calN(x)
+             \lesssim h^{-1}\calM(x)+h\calA(x).
+\]
+Absorb the last term for small $h$. This proves the upper bound and completes the theorem. \hfill$\square$
+
+\paragraph{Sources and scope.}
+The recurrences are those of \sourcelink{linear-systems-and-elimination} and
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/a80a92e75fe1cc51c038c1cc9e572ef7860f09eb/linear-systems-and-elimination/IE-25/README.md}{IE-25}
+in Townsend's collection, following Lee and Min, \emph{Optimal preconditioners on solving the Poisson equation with Neumann boundary conditions}, Definitions 4 and 5. Sections 1--2 reproduce the pivot and lower-bound arguments from the catalog and set up the energy identity. Sections 3--7 establish the missing upper bound in the plane.
+\end{document}
