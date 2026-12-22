@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "math",
+ "name": "«nla-ie-24»",
  "lakeDir": ".lake",
  "fixedToolchain": true
 }

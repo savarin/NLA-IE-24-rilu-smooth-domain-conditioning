@@ -1,4 +1,4 @@
-name = "math"
+name = "nla-ie-24"
 version = "0.1.0"
 fixedToolchain = true
 keywords = ["math"]
