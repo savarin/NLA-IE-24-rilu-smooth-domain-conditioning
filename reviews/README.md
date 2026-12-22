@@ -23,7 +23,8 @@ RILU on a disk and an ellipse down to h = 1/2048, are supporting evidence only. 
 
 Every revision it read is kept byte for byte in [revisions/](revisions/): the first revision at the top level,
 the second in `fixes-1/`, and the two split papers in `split-1/`, with the author's frozen sources in
-`split-1/frozen/`. The report's first table names the first revision by the paths it had when read
+`split-1/frozen/`, except files identical to ones now in `paper/`: the first revision's `refs.bib`, and the
+split's `refs.bib`, `style.sty` and figure of this paper and `style.sty` of the IE-25 paper. The report's first table names the first revision by the paths it had when read
 (`paper/preprint.tex` and so on); the copies are those files. `IE-24.tex` and `IE-25.tex` are the earlier proofs the
 preprint was written from, by GPT 6.3 Astra; the report notes that the files themselves do not name their writer. The author's
 logs (`changes.md` in each folder) name the folders they were written in: `second-pass/proofs/` held those two
@@ -46,8 +47,6 @@ source, before the references. Nothing else in the paper, `paper/refs.bib`, `pap
 |---|---|---|
 | `399fa7aa3d510b2ca9a090302a749eb836e54db40ebc9ed6fa652cdcfb4f07b6` | IE-24 `README.md`, the catalog question | [OpenProblemsInNLA at `2276c87c`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/2276c87c04c85b6ecf18a35b2acc8a8a99266e57/linear-systems-and-elimination/IE-24/README.md) |
 | `f75eb637b2e1519233a7745086622db7bffca8dd77c2c369898b57d827b61e8f` | IE-25 `README.md`, the catalog question | [OpenProblemsInNLA at `2276c87c`](https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/2276c87c04c85b6ecf18a35b2acc8a8a99266e57/linear-systems-and-elimination/IE-25/README.md) |
-| `a1959868a97e717d68882128349d1b387bafe2e8dc778b4fd88bf1a0d4bdcf18` | Park, Kim, Jung, Lee and Min (2018), the publisher's PDF | not published: the publisher's copyright; [doi:10.1016/j.jcp.2017.11.028](https://doi.org/10.1016/j.jcp.2017.11.028) |
-| `81f2e94732fb2c860e83b8d4b89634c3403bda4d8c0d7396ce1542b4d17fd773` | the same, as extracted text | not published: the publisher's copyright |
-| `668bd8fc8f1261670ffc40aa819aa36247ad351c18128919a40e552e486fbe44` | Hwang, Park, Lee, Hahn and Kang, arXiv:2501.00245v1 | not published: arXiv's licence does not allow it; [arXiv:2501.00245v1](https://arxiv.org/abs/2501.00245v1) |
-| `0cb23155ba331486cb5f97907bc4f0a1f1009313d45c1252864452065ada5d9f` | the same, as extracted text | not published: arXiv's licence does not allow it |
+| `a1959868a97e717d68882128349d1b387bafe2e8dc778b4fd88bf1a0d4bdcf18` | Park, Kim, Jung, Lee and Min (2018), the publisher's PDF, and its text extraction (`81f2e947…`) | not published: the publisher's copyright; [doi:10.1016/j.jcp.2017.11.028](https://doi.org/10.1016/j.jcp.2017.11.028) |
+| `668bd8fc8f1261670ffc40aa819aa36247ad351c18128919a40e552e486fbe44` | Hwang, Park, Lee, Hahn and Kang, arXiv:2501.00245v1, and its text extraction (`0cb23155…`) | not published: arXiv's licence does not allow it; [arXiv:2501.00245v1](https://arxiv.org/abs/2501.00245v1) |
 | `0d95aa92e488ec649bb2d3256150f397b17c84e0b4c8e3d9570fe75caf8e6b1e` | Lee and Min (2021), the authors' copy | not published: the authors' copy; [doi:10.1016/j.jcp.2021.110189](https://doi.org/10.1016/j.jcp.2021.110189) |

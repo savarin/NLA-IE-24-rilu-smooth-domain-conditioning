@@ -38,8 +38,7 @@ the eigenvalue bounds are not formalized.
 
 ## Main results
 
-Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `NLA.IE24`; one line for each theorem Comparator
-checks.
+Stated in [lean/Challenge.lean](lean/Challenge.lean), namespace `NLA.IE24`; one line for each theorem Comparator checks.
 
 - `rilu_pivot_recurrence`: for `N ≥ 2` cells with symmetric weights `w ≥ 0`, zero diagonal and positive row sums,
   `0 < r < 1`, and a branching path into every cell whose forward sum is zero, the RILU recurrence has a solution,

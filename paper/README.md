@@ -38,6 +38,7 @@ A preprint dated 22 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | [preprint.tex](preprint.tex) | its source, SHA-256 `6363abb7…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
+| [figures/idea.tex](figures/idea.tex) | a figure's source |
 
 Build the PDF here with `latexmk -pdf preprint.tex`.
 
