@@ -30,15 +30,16 @@ second in `fixes-1/`, the two split papers in `split-1/`, with the author's froz
 revision before publication in `revision-1/`, and the edits after it in `revision-2/`. Files identical to ones now in
 `paper/` are left out: the first revision's `refs.bib`; the split's `refs.bib` and `style.sty` of this paper;
 `revision-1/`'s `refs.bib`, `style.sty` and figure of this paper; all of `revision-2/`'s copy of this paper; and every
-copy of the IE-25 paper's `style.sty`, which is this paper's. The report's first table names the first revision by the
-paths it had when read (`paper/preprint.tex` and so on); the copies are those files. `IE-24.tex` and `IE-25.tex` are the
-earlier proofs the preprint was written from, by GPT 6.3 Astra; the report notes that the files themselves do not name
-their writer. The author's logs (`changes.md` in each folder) name the folders they were written in:
-`second-pass/proofs/` held those two proofs, `../ie2425-sources/` held the Lee–Min authors' copy listed below,
-`ie2425-paper/` held the papers while they were revised, and `ie2425-referee/` holds the report, here
-`2026-12-21-ai-referee.md`. Entries C57–C98 cite rows (`P3.R4` and so on) of the naming and style review and follow the
-author's rulings on it; both are working notes and are not kept here. The logs call their writer "Codex (GPT-6)"; it is
-GPT 6.1 Sol. The report and every kept file are unchanged.
+copy of the IE-25 paper's `style.sty`, which is this paper's. The split's figure of this paper is the one `paper/` held
+until the revision, at commit `0d18e17`. The report's first table names the first revision by the paths it had when read
+(`paper/preprint.tex` and so on); the copies are those files. `IE-24.tex` and `IE-25.tex` are the earlier proofs the
+preprint was written from, by GPT 6.3 Astra; the report notes that the files themselves do not name their writer. The
+author's logs (`changes.md` in each folder) name the folders they were written in: `second-pass/proofs/` held those two
+proofs, `../ie2425-sources/` held the Lee–Min authors' copy listed below, `ie2425-paper/` held the papers while they
+were revised, and `ie2425-referee/` holds the report, here `2026-12-21-ai-referee.md`. Entries C57–C98 cite rows
+(`P3.R4` and so on) of the naming and style review and follow the author's rulings on it; both are working notes and are
+not kept here. The logs call their writer "Codex (GPT-6)"; it is GPT 6.1 Sol. The report and every kept file are
+unchanged.
 
 ## What changed since the last audit
 
